@@ -594,3 +594,25 @@ describe("HostLobbyModal nation counts", () => {
     expect(modal.defaultNationCount).toBe(20);
   });
 });
+
+describe("HostLobbyModal Atlas setup summary", () => {
+  it("reflects the selected map, mode, difficulty, player limit, and privacy", () => {
+    const modal = new HostLobbyModal() as any;
+    modal.selectedMap = GameMapType.World;
+    modal.gameMode = GameMode.FFA;
+    modal.selectedDifficulty = Difficulty.Hard;
+    modal.playerLimit = true;
+    modal.playerLimitValue = 80;
+    modal.clients = [{ spectator: false }, { spectator: true }];
+
+    const container = document.createElement("div");
+    render(modal.renderAtlasLobbySummary(), container);
+
+    expect(container.querySelector("[data-atlas-lobby-summary]")).not.toBeNull();
+    expect(container.querySelector("[data-atlas-summary-map]")?.textContent).toContain("World");
+    expect(container.querySelector("[data-atlas-summary-mode]")?.textContent).toContain("Free for All");
+    expect(container.querySelector("[data-atlas-summary-difficulty]")?.textContent).toContain("Hard");
+    expect(container.querySelector("[data-atlas-summary-players]")?.textContent).toContain("1 / 80");
+    expect(container.querySelector("[data-atlas-summary-visibility]")?.textContent).toContain("Private");
+  });
+});

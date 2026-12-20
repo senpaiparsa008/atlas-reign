@@ -4,6 +4,7 @@ import {
   GameMapSize,
   GameMapType,
   GameMode,
+  GameType,
   UnitType,
 } from "@openfront/engine-api/game/GameTypes";
 import {
@@ -27,6 +28,8 @@ import { ClientEnv } from "src/client/ClientEnv";
 import {
   calculateServerTimeOffset,
   getSecondsUntilServerTimestamp,
+  getGameModeLabel,
+  getMapName,
   renderDuration,
   showToast,
   translateText,
@@ -678,6 +681,86 @@ export class HostLobbyModal extends BaseModal {
       ></scenario-browser-picker>`;
   }
 
+  private renderAtlasLobbySummary() {
+    const scenario = this.shownScenario();
+    const customMap = this.shownCustomMap();
+    const mapLabel =
+      scenario !== null
+        ? translateText("map.scenario")
+        : customMap !== null
+          ? translateText("public_lobby.custom")
+          : this.useRandomMap
+            ? translateText("map.random")
+            : (getMapName(this.selectedMap) ?? translateText("map.world"));
+    const modeLabel = getGameModeLabel({
+      gameMode: this.gameMode,
+      gameType: GameType.Private,
+      playerTeams: this.teamCount,
+      maxPlayers: this.playerLimit ? this.playerLimitValue : undefined,
+    } as Parameters<typeof getGameModeLabel>[0]);
+    const difficultyLabel = translateText(
+      `difficulty.${this.selectedDifficulty.toLowerCase()}`,
+    );
+    const playerLimit = this.playerLimit
+      ? this.playerLimitValue
+      : scenario !== null
+        ? this.scenarioSeats
+        : undefined;
+    const playerLabel =
+      playerLimit === undefined
+        ? String(this.seatedPlayerCount())
+        : `${this.seatedPlayerCount()} / ${playerLimit}`;
+    const visibilityLabel = translateText(
+      this.publiclyListed
+        ? "host_modal.visibility_public"
+        : "host_modal.visibility_private",
+    );
+
+    const metric = (key: string, label: string, value: string) => html`
+      <div class="min-w-0 px-4 py-3" data-atlas-summary-${key}>
+        <p class="mb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">
+          ${label}
+        </p>
+        <p class="truncate text-sm font-semibold text-white" title=${value}>
+          ${value}
+        </p>
+      </div>
+    `;
+
+    return html`
+      <section
+        data-atlas-lobby-summary
+        aria-label=${translateText("host_modal.atlas_summary_title")}
+        class="mb-6 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-malibu-blue/15 via-surface to-surface shadow-[var(--shadow-malibu-blue-soft)]"
+      >
+        <div class="flex items-start justify-between gap-3 border-b border-white/10 px-4 py-3">
+          <div class="min-w-0">
+            <p class="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-aquarius">
+              ATLAS REIGN
+            </p>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-white">
+              ${translateText("host_modal.atlas_summary_title")}
+            </h3>
+            <p class="mt-1 text-xs text-white/50">
+              ${translateText("host_modal.atlas_summary_description")}
+            </p>
+          </div>
+          <span
+            data-atlas-summary-visibility
+            class="shrink-0 rounded-full border border-white/10 bg-black/20 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white/80"
+          >
+            ${visibilityLabel}
+          </span>
+        </div>
+        <div class="grid grid-cols-2 divide-x divide-y divide-white/10 sm:grid-cols-4 sm:divide-y-0">
+          ${metric("map", translateText("map.map"), mapLabel)}
+          ${metric("mode", translateText("host_modal.mode"), modeLabel)}
+          ${metric("difficulty", translateText("difficulty.difficulty"), difficultyLabel)}
+          ${metric("players", translateText("host_modal.players"), playerLabel)}
+        </div>
+      </section>
+    `;
+  }
   protected renderBody() {
     const secondsRemaining =
       this.lobbyStartAt !== null
@@ -911,6 +994,7 @@ export class HostLobbyModal extends BaseModal {
                 </div>`
               : nothing
           }
+          ${this.renderAtlasLobbySummary()}
           ${this.renderScenario()} ${this.renderCustomMap()}
           <!-- Players joined a listed lobby for its advertised settings, so
                they are frozen (the server rejects changes too). A scenario's

@@ -1745,7 +1745,9 @@
     "view_subscriptions": "مشاهده اشتراک ها",
     "visibility_private": "خصوصی",
     "visibility_public": "عمومی",
-    "waiting": "در انتظار برای بازیکن ها..."
+    "waiting": "در انتظار برای بازیکن ها...",
+    "atlas_summary_title": "خلاصه مسابقه",
+    "atlas_summary_description": "پیش از شروع، تنظیمات اصلی مسابقه را بررسی کنید."
   },
   "inventory": {
     "equipped": "مجهز شده",

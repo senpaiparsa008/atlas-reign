@@ -1859,7 +1859,9 @@
     "view_subscriptions": "View Subscriptions",
     "visibility_private": "Private",
     "visibility_public": "Public",
-    "waiting": "Waiting for players..."
+    "waiting": "Waiting for players...",
+    "atlas_summary_title": "Match Overview",
+    "atlas_summary_description": "Review the key settings before starting."
   },
   "inventory": {
     "browse_store": "Browse the Store",
