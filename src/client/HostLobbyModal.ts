@@ -717,7 +717,7 @@ export class HostLobbyModal extends BaseModal {
     );
 
     const metric = (key: string, label: string, value: string) => html`
-      <div class="min-w-0 px-4 py-3" data-atlas-summary-${key}>
+      <div class="min-w-0 px-4 py-3" data-atlas-summary=${key}>
         <p class="mb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">
           ${label}
         </p>
