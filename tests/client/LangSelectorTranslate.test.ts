@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import en from "../../resources/lang/en.json";
+import fa from "../../resources/lang/fa.json";
 import { LangSelector } from "../../src/client/LangSelector";
 
 // applyTranslation/changeLanguage are private; drive them through a cast, the
@@ -17,6 +19,44 @@ afterEach(() => {
   document.documentElement.lang = "";
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+});
+
+function flattenLocale(
+  obj: Record<string, unknown>,
+  prefix = "",
+  result: Record<string, string> = {},
+): Record<string, string> {
+  for (const [key, value] of Object.entries(obj)) {
+    const fullKey = prefix ? `${prefix}.${key}` : key;
+    if (typeof value === "string") {
+      result[fullKey] = value;
+    } else if (value && typeof value === "object" && !Array.isArray(value)) {
+      flattenLocale(value as Record<string, unknown>, fullKey, result);
+    }
+  }
+  return result;
+}
+
+describe("Persian locale coverage", () => {
+  const english = flattenLocale(en);
+  const persian = flattenLocale(fa);
+
+  it("provides a Persian entry for every English translation key", () => {
+    expect(Object.keys(english).filter((key) => !(key in persian))).toEqual([]);
+  });
+
+  it("preserves every named interpolation and ICU variable", () => {
+    for (const [key, englishText] of Object.entries(english)) {
+      const persianText = persian[key];
+      if (persianText === undefined) continue;
+      const variables = (text: string) =>
+        [...text.matchAll(/\\{([a-zA-Z_][\\w]*)/g)]
+          .map((match) => match[1])
+          .sort();
+
+      expect(variables(persianText), key).toEqual(variables(englishText));
+    }
+  });
 });
 
 describe("LangSelector applyTranslation", () => {
