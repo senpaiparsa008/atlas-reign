@@ -5,6 +5,7 @@ import { UserSettings } from "../UserSettings";
 import { translateText } from "../Utils";
 import { BaseModal } from "./BaseModal";
 import "./GraphicsAdvancedSettings";
+import "./AtlasPanelStudio";
 import "./GraphicsPresetSelector";
 import "./GraphicsPresetTools";
 import { hudOpacitySetting } from "./ui/HudOpacitySetting";
@@ -60,6 +61,7 @@ export class GraphicsSettingsModal extends BaseModal {
     if (!this.isOpen()) return html``;
     return html`
       <div class="graphics-settings-panel flex flex-col px-4 pb-4">
+        <atlas-panel-studio></atlas-panel-studio>
         ${reduceMotionSetting(this.userSettings)}
         ${hudOpacitySetting(this.userSettings)}
         ${hudScaleSetting(this.userSettings)}
