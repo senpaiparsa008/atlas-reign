@@ -41,6 +41,7 @@ const EN_JSON_META_KEYS = new Set([
   "random",
   "atlas",
   "scenario",
+  "recent",
 ]);
 
 /** Get an en.json section. */
