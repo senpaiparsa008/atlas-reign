@@ -11,6 +11,11 @@ on:
 
 permissions: {}
 
+# Keep only the newest CI run for each branch; newer pushes supersede older commits.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: 🏗️ Build
