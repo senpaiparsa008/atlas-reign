@@ -7,7 +7,11 @@
   {
     "nameKey": "graphics_setting.preset_night",
     "descKey": "graphics_setting.preset_night_desc",
-    "overrides": { "lighting": { "ambient": 0.36 } }
+    "overrides": {
+      "lighting": {
+        "ambient": 0.36
+      }
+    }
   },
   {
     "nameKey": "graphics_setting.preset_evans_pick",
@@ -56,6 +60,18 @@
         "embargoTintColor": "#d55e00",
         "friendlyTintRatio": 0.85,
         "embargoTintRatio": 0.85
+      }
+    }
+  },
+  {
+    "nameKey": "graphics_setting.preset_atlas_classic",
+    "descKey": "graphics_setting.preset_atlas_classic_desc",
+    "overrides": {
+      "mapOverlay": {
+        "territorySaturation": 0.9,
+        "territoryAlpha": 0.588,
+        "coordinateGridOpacity": 0.35,
+        "highlightThicken": 1.15
       }
     }
   }
