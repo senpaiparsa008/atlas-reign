@@ -27,6 +27,11 @@ import { modalHeader } from "./ui/ModalHeader";
 export class RankedModal extends BaseModal {
   protected routerName = "ranked";
 
+  /** Use Atlas Reign glass styling for the ranked lobby. */
+  protected modalConfig() {
+    return { glass: true };
+  }
+
   @state() private elo: number | string = "...";
   @state() private elo2v2: number | string = "...";
   @state() private userMeResponse: UserMeResponse | false = false;
