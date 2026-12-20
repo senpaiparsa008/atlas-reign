@@ -1,6 +1,10 @@
 import { GameMapType } from "@openfront/engine-api/game/GameTypes";
 import { afterEach, describe, expect, it } from "vitest";
-import { getRecentMaps, RECENT_MAP_LIMIT, recordRecentMap } from "../../src/client/components/map/MapRecents";
+import {
+  getRecentMaps,
+  RECENT_MAP_LIMIT,
+  recordRecentMap,
+} from "../../src/client/components/map/MapRecents";
 
 describe("MapRecents", () => {
   afterEach(() => localStorage.clear());

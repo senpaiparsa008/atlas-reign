@@ -1,4 +1,4 @@
-import { CustomGameMap } from "@openfront/engine-api/game/GameTypes";
+import { CustomGameMap, GameMapType } from "@openfront/engine-api/game/GameTypes";
 import { html } from "lit";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MapPicker } from "../../../src/client/components/map/MapPicker";
@@ -44,11 +44,15 @@ describe("MapPicker", () => {
     await el.updateComplete;
     expect(el.querySelector("[data-custom-content]")).not.toBeNull();
   });
+
   it("adds a selected map to the Recent tab", async () => {
     const el = await mount();
-    (el as unknown as { handleMapSelection(map: import("@openfront/engine-api/game/GameTypes").GameMapType): void })
-      .handleMapSelection("World" as never);
-    (el as unknown as { activeTab: string }).activeTab = "recent";
+    const access = el as unknown as {
+      handleMapSelection(map: GameMapType): void;
+      activeTab: string;
+    };
+    access.handleMapSelection(GameMapType.World);
+    access.activeTab = "recent";
     await el.updateComplete;
 
     const recentMap = el.querySelector("map-display") as
@@ -57,5 +61,4 @@ describe("MapPicker", () => {
     expect(recentMap).not.toBeNull();
     expect(recentMap?.mapKey).toBe("world");
   });
-
 });

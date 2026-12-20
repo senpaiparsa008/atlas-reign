@@ -288,7 +288,17 @@ export class MapPicker extends LitElement {
       return html`<div
         class="w-full flex flex-col items-center justify-center gap-3 py-12 px-4 text-center rounded-xl border border-dashed border-white/10 bg-black/20"
       >
-        <div class="text-white/30">${starIcon(false, "w-8 h-8")}</div>
+        <svg
+          class="w-8 h-8 text-white/30"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path stroke-linecap="round" d="M12 7v5l3 2" />
+        </svg>
         <p class="text-sm text-white/50 leading-relaxed max-w-xs">
           ${translateText("map_component.favorites_empty")}
         </p>
@@ -322,6 +332,7 @@ export class MapPicker extends LitElement {
       ${this.renderMapGrid(recent)}
     </div>`;
   }
+
   private renderAtlasTab() {
     return html`<atlas-map
       class="block"
