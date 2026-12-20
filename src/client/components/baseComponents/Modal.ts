@@ -68,6 +68,9 @@ export class OModal extends LitElement {
   public onTabChange?: (key: string) => void;
 
   @property({ type: Boolean }) public showScrollToTop = false;
+
+  /** iOS-inspired translucent glass surface for selected lobby modals. */
+  @property({ type: Boolean }) public glass = false;
   @state() private showScrollTopButton = false;
   private scrollingToTop = false;
   private lastScrollTop = 0;
@@ -278,7 +281,7 @@ export class OModal extends LitElement {
       ? "relative z-10 w-full h-full flex items-stretch bg-transparent"
       : this.sidePanel
         ? "pointer-events-none fixed inset-0 z-[9999] flex items-stretch justify-start overflow-hidden p-2 sm:p-4"
-        : "fixed inset-0 z-[9999] bg-black/60 flex items-center justify-center overflow-hidden";
+        : `fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden ${this.glass ? "bg-slate-950/35 backdrop-blur-md" : "bg-black/60"}`;
 
     const wrapperClass = this.inline
       ? "relative flex flex-col w-full h-full m-0 max-w-full max-h-none shadow-none"
@@ -300,7 +303,11 @@ export class OModal extends LitElement {
     // its page is open anyway.
     const sectionClass = this.sidePanel
       ? "graphics-panel-surface relative flex-1 min-h-0 flex flex-col text-white rounded-lg border overflow-hidden"
-      : `relative flex-1 min-h-0 flex flex-col text-white bg-black/70 backdrop-blur-xl lg:rounded-2xl lg:border border-white/10 overflow-hidden ${
+      : `relative flex-1 min-h-0 flex flex-col text-white ${
+          this.glass
+            ? "bg-white/[0.09] backdrop-blur-2xl border border-white/20 shadow-[0_24px_80px_rgba(0,0,0,0.38)] ring-1 ring-white/10 lg:rounded-3xl"
+            : "bg-black/70 backdrop-blur-xl lg:rounded-2xl border border-white/10"
+        } overflow-hidden ${
           this.inline ? "compact:rounded-none! compact:border-0!" : ""
         } ${this.fitContent ? "rounded-2xl border" : ""} ${
           // On compact screens body.page-open drops its bottom padding so the
