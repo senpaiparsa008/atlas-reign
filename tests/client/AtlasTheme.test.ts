@@ -41,6 +41,31 @@ describe("Atlas Reign theme application", () => {
     modal.remove();
   });
 
+  it.each([
+    ["emerald", "#16A085", "#103B35"],
+    ["crimson", "#E05260", "#191B22"],
+    ["amethyst", "#B99AE8", "#241638"],
+  ] as const)(
+    "stores and restores the %s preset",
+    (theme, accent, surface) => {
+      const settings = new UserSettings();
+      settings.setAtlasTheme(theme);
+      settings.setAtlasThemeAccent(accent);
+      settings.setAtlasThemeSurface(surface);
+
+      initializeAtlasTheme();
+
+      expect(settings.atlasTheme()).toBe(theme);
+      expect(document.documentElement.dataset.atlasTheme).toBe(theme);
+      expect(
+        document.documentElement.style.getPropertyValue("--color-malibu-blue"),
+      ).toBe(accent);
+      expect(
+        document.documentElement.style.getPropertyValue("--color-surface"),
+      ).toBe(surface);
+    },
+  );
+
   it("restores the saved theme during client initialization", () => {
     const settings = new UserSettings();
     settings.setAtlasTheme("verdant");
