@@ -1465,7 +1465,9 @@
     "starting_gold": "طلایه اولیه (میلیون)",
     "water_nukes": "بمب‌های هسته‌ای آبی",
     "win_threshold": "آستانه پیروزی (%)",
-    "options": "تنظیمات"
+    "options": "تنظیمات",
+    "advanced_settings": "تنظیمات پیشرفته",
+    "crowd_control": "Crowd Control"
   },
   "game_starting_modal": {
     "code_license": "کد تحت مجوز AGPL-3.0 است (بدون تضمین)",
@@ -1951,7 +1953,12 @@
     "troubleshooting": "عیب یابی",
     "tutorial": "آموزش",
     "user_avatar_alt": "آواتار {username}",
-    "wiki": "ویکی"
+    "wiki": "ویکی",
+    "christmas_gift_aria": "هدیه ویژه تعطیلات",
+    "christmas_gift_toast": "تعطیلات مبارک از طرف تیم Atlas: Reign",
+    "login_apple": "ورود با Apple",
+    "new_badge": "جدید",
+    "scenarios": "سناریوها"
   },
   "map": {
     "achiran": "آچی‌ران",
@@ -2109,7 +2116,14 @@
     "yangtzeriver": "رودخانه یانگ تسه",
     "yellowsea": "دریای زرد",
     "yenisei": "ینی‌سئی",
-    "zealandia": "زیلندیا"
+    "zealandia": "زیلندیا",
+    "americas": "قاره آمریکا",
+    "california": "کالیفرنیا",
+    "galapagos": "جزایر گالاپاگوس",
+    "indochina": "هندوچین",
+    "tongass": "جنگل ملی تونگاس",
+    "torngat": "کوه‌های تورنگات",
+    "valdespeninsula": "شبه‌جزیره والدس"
   },
   "map_categories": {
     "africa": "آفریقا",
@@ -2320,7 +2334,11 @@
     "log_out": "خروج از حساب",
     "log_out_confirm": "از این حساب خارج شوید؟",
     "title": "منوی حساب",
-    "view_account": "مشاهده حساب"
+    "view_account": "مشاهده حساب",
+    "feedback": "ارسال بازخورد",
+    "feedback_waiting": "نظرسنجی بازخورد باز است",
+    "prestige": "پرستیژ",
+    "prestige_ready": "پرستیژ آماده است"
   },
   "new_lobby_prompt": {
     "confirm": "آیا می‌خواهید یک لابی جدید ایجاد کنید؟ تمام بازیکنان برای پیوستن دعوت خواهند شد.",
@@ -3671,7 +3689,31 @@
     "territory_pattern": "یک پوستهٔ سرزمین بخرید تا از تبلیغات رها شوید!",
     "you_won": "شما بردید!",
     "your_team": "تیم شما پیروز شد!",
-    "youtube_tutorial": "نیاز به کمک دارید؟"
+    "youtube_tutorial": "نیاز به کمک دارید؟",
+    "edit_card": "ویرایش کارت من",
+    "eliminated_by": "حذف‌شده توسط",
+    "get_look_players": "{n, plural, one {# بازیکن} other {# بازیکن}}",
+    "get_the_look": "دریافت این ظاهر",
+    "loadout_type_cardBackground": "پس‌زمینه",
+    "loadout_type_cardTitle": "عنوان",
+    "loadout_type_cardTracker": "ردیاب",
+    "loadout_type_playerCard": "کارت بازیکن",
+    "look_owned": "در اختیار شماست ✓",
+    "nemesis": "رقیب اصلی شما · {n} بار در این هفته",
+    "nemesis_short": "رقیب اصلی ×{n}",
+    "purchase_failed_not_charged": "خرید ناموفق بود؛ مبلغی از شما کسر نشد.",
+    "purchase_unconfirmed": "نتوانستیم خرید را تأیید کنیم. پیش از تلاش دوباره، موجودی خود را بررسی کنید.",
+    "rate_map": "به این نقشه امتیاز بدهید",
+    "rate_scenario": "به این سناریو امتیاز بدهید",
+    "server_unreachable": "ارتباط با سرور برقرار نشد. دوباره تلاش کنید.",
+    "sign_in_leaves_game": "با ورود به حساب، از بازی خارج می‌شوید. برای خرید وارد حساب شوید؟",
+    "sign_in_to_buy": "برای خرید وارد حساب شوید",
+    "stat_land": "زمین تحت مالکیت",
+    "stat_rank": "رتبه",
+    "stat_rank_value": "#{rank}/{players}",
+    "stat_team_land": "زمین تحت مالکیت تیم شما",
+    "stat_team_rank": "رتبه در تیم شما",
+    "stat_time": "مدت زمان بازی"
   },
   "atlas_command": {
     "status": "شبکه راهبردی جهانی",
@@ -3714,5 +3756,13 @@
     "time_utc": "{time} به وقت UTC",
     "wait_hours_minutes": "{h} ساعت و {m} دقیقه",
     "wait_minutes": "{m} دقیقه"
+  },
+  "warning_notice": {
+    "acknowledge": "متوجه شدم",
+    "consequence": "تکرار تخلف از قوانین ممکن است باعث مسدودشدن حساب شما شود. پس از تأیید این اخطار می‌توانید دوباره بازی کنید.",
+    "failed": "درخواست انجام نشد. اتصال اینترنت خود را بررسی و دوباره تلاش کنید.",
+    "map_removed": "نقشه یا سناریوی «{name}» شما حذف شده است.",
+    "message_label": "پیام ناظران",
+    "title": "اخطاری دریافت کرده‌اید"
   }
 }
