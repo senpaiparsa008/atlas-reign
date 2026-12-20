@@ -25,6 +25,7 @@ html[dir="rtl"]
     input[type="email"],
     input[type="url"],
     input[type="tel"],
+    input[type="range"],
     code,
     pre,
     kbd,
