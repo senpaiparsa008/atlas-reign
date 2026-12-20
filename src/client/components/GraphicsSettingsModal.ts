@@ -5,6 +5,7 @@ import { UserSettings } from "../UserSettings";
 import { translateText } from "../Utils";
 import { BaseModal } from "./BaseModal";
 import "./GraphicsAdvancedSettings";
+import "./GraphicsPerformanceMode";
 import "./AtlasPanelStudio";
 import "./GraphicsPresetSelector";
 import "./GraphicsPresetTools";
@@ -66,10 +67,19 @@ export class GraphicsSettingsModal extends BaseModal {
         ${hudOpacitySetting(this.userSettings)}
         ${hudScaleSetting(this.userSettings)}
         ${notificationScaleSetting(this.userSettings)}
-        <graphics-advanced-settings
-          class="flex flex-col"
-          .mapLayers=${this.mapLayers}
-        ></graphics-advanced-settings>
+        <graphics-performance-mode class="block mb-3"></graphics-performance-mode>
+        <details class="rounded-xl border border-white/10 bg-white/5">
+          <summary class="cursor-pointer select-none px-4 py-3 text-sm font-semibold text-white">
+            تنظیمات پیشرفته گرافیک
+            <span class="block pt-1 text-xs font-normal text-white/50">تنظیمات جزئی نور، نقشه، افکت‌ها و جزئیات بصری</span>
+          </summary>
+          <div class="flex flex-col px-3 pb-3">
+            <graphics-advanced-settings
+              class="flex flex-col"
+              .mapLayers=${this.mapLayers}
+            ></graphics-advanced-settings>
+          </div>
+        </details>
         <div
           class="text-slate-400 text-xs font-semibold uppercase tracking-wider pt-4 pb-2"
         >
