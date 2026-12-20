@@ -211,8 +211,8 @@ import "./UserMeBroadcast";
 // The UsernameInput class is used as a type; retain this for registration.
 // oxlint-disable-next-line import/no-duplicates -- Required custom-element registration.
 import "./UsernameInput";
-import { initializeAtlasTheme } from "./AtlasTheme";
 import { initializeAtlasPanelStyle } from "./AtlasPanelStyle";
+import { initializeAtlasTheme } from "./AtlasTheme";
 import {
   promotionsPromptDue,
   promotionsPromptStringsReady,

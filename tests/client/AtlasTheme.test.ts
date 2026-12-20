@@ -34,9 +34,7 @@ describe("Atlas Reign theme application", () => {
     expect(
       document.documentElement.style.getPropertyValue("--color-deep-navy"),
     ).toBe("#211A25");
-    expect(modal.style.getPropertyValue("--color-malibu-blue")).toBe(
-      "#F0B35B",
-    );
+    expect(modal.style.getPropertyValue("--color-malibu-blue")).toBe("#F0B35B");
     expect(modal.style.getPropertyValue("--color-deep-navy")).toBe("#211A25");
     expect(document.documentElement.dataset.atlasTheme).toBe("solaris");
 
@@ -47,26 +45,23 @@ describe("Atlas Reign theme application", () => {
     ["emerald", "#16A085", "#103B35"],
     ["crimson", "#E05260", "#191B22"],
     ["amethyst", "#B99AE8", "#241638"],
-  ] as const)(
-    "stores and restores the %s preset",
-    (theme, accent, surface) => {
-      const settings = new UserSettings();
-      settings.setAtlasTheme(theme);
-      settings.setAtlasThemeAccent(accent);
-      settings.setAtlasThemeSurface(surface);
+  ] as const)("stores and restores the %s preset", (theme, accent, surface) => {
+    const settings = new UserSettings();
+    settings.setAtlasTheme(theme);
+    settings.setAtlasThemeAccent(accent);
+    settings.setAtlasThemeSurface(surface);
 
-      initializeAtlasTheme();
+    initializeAtlasTheme();
 
-      expect(settings.atlasTheme()).toBe(theme);
-      expect(document.documentElement.dataset.atlasTheme).toBe(theme);
-      expect(
-        document.documentElement.style.getPropertyValue("--color-malibu-blue"),
-      ).toBe(accent);
-      expect(
-        document.documentElement.style.getPropertyValue("--color-surface"),
-      ).toBe(surface);
-    },
-  );
+    expect(settings.atlasTheme()).toBe(theme);
+    expect(document.documentElement.dataset.atlasTheme).toBe(theme);
+    expect(
+      document.documentElement.style.getPropertyValue("--color-malibu-blue"),
+    ).toBe(accent);
+    expect(
+      document.documentElement.style.getPropertyValue("--color-surface"),
+    ).toBe(surface);
+  });
 
   it("restores the saved theme during client initialization", () => {
     const settings = new UserSettings();

@@ -54,7 +54,9 @@ export class AtlasPanelStudio extends LitElement {
       <label
         class="flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3"
       >
-        <span class="flex items-center justify-between gap-3 text-sm text-white/85">
+        <span
+          class="flex items-center justify-between gap-3 text-sm text-white/85"
+        >
           <span>${label}</span>
           <strong class="tabular-nums text-white"
             >${this.panelStyle[key]}${suffix}</strong

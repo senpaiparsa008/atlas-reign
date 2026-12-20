@@ -86,7 +86,7 @@
 }
 
 /* Match the in-game HUD surface; opacity affects the surface, not the controls. */
- .graphics-panel-surface {
+.graphics-panel-surface {
   background-color: color-mix(
     in srgb,
     var(--color-hud-panel),
