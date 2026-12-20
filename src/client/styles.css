@@ -729,3 +729,50 @@ unit-display .tutorial-highlight::after {
 .unit-display-more-end::after {
   opacity: 1;
 }
+
+
+/* Atlas Reign — original cartographic identity */
+:root {
+  --color-malibu-blue: #35c5bd;
+  --color-aquarius: #8be5dc;
+  --color-bright-blue: #43d5cb;
+  --color-deep-navy: #07131f;
+  --color-hex-cyan: #54d9d0;
+  --color-surface: #0b1b2a;
+  --primaryColorHover: #35c5bd;
+  --secondaryColor: #35c5bd;
+  --secondaryColorHover: #8be5dc;
+  --primaryColorHoverDark: #35c5bd;
+  --secondaryColorDark: #35c5bd;
+  --secondaryColorHoverDark: #8be5dc;
+}
+body {
+  background-color: #07131f;
+  background-image:
+    radial-gradient(ellipse at 50% -18%, rgba(32, 132, 145, .22), transparent 55%),
+    linear-gradient(135deg, rgba(8, 24, 38, .98), rgba(5, 14, 24, .98));
+}
+desktop-nav-bar nav {
+  background: linear-gradient(105deg, rgba(7, 19, 31, .97), rgba(13, 37, 51, .94)) !important;
+  border-bottom: 1px solid rgba(75, 204, 194, .24);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, .22);
+}
+desktop-nav-bar .nav-menu-item:hover,
+desktop-nav-bar .nav-menu-item.active {
+  color: #63ded3 !important;
+  text-shadow: 0 0 18px rgba(53, 197, 189, .28);
+}
+#page-play .bg-surface {
+  background-color: rgba(10, 28, 42, .94);
+}
+#page-play .border-white\/10 {
+  border-color: rgba(104, 190, 190, .18);
+}
+#hamburger-btn:hover {
+  color: #71e1d8;
+  background: rgba(53, 197, 189, .12);
+}
+::selection {
+  color: #07131f;
+  background: #75e2d9;
+}
