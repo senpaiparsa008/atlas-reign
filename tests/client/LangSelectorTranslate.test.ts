@@ -13,11 +13,23 @@ function makeSelector(translations: Record<string, string>): LangSelector {
 
 afterEach(() => {
   document.body.innerHTML = "";
+  document.documentElement.dir = "ltr";
+  document.documentElement.lang = "";
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 
 describe("LangSelector applyTranslation", () => {
+  it("sets the document language and direction for Persian", () => {
+    const selector = makeSelector({ "main.title": "اطلس ریجن" });
+    selector.currentLang = "fa";
+
+    (selector as unknown as { applyTranslation(): void }).applyTranslation();
+
+    expect(document.documentElement.lang).toBe("fa");
+    expect(document.documentElement.dir).toBe("rtl");
+  });
+
   it("writes resolved data-i18n keys and skips unresolvable ones", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     document.body.innerHTML = `
