@@ -215,8 +215,6 @@ async function runNationGame(minutes: number): Promise<{
 
 describe("nation gold per minute", () => {
   test("world map, impossible nations, 20 minutes", async () => {
-    const result = await runNationGame(20);
-    console.log("[NATION_GAME_SNAPSHOT]", JSON.stringify(result, null, 2));
-    expect(result).toMatchSnapshot();
+    expect(await runNationGame(20)).toMatchSnapshot();
   }, 600_000);
 });
