@@ -1120,7 +1120,9 @@
     "failed": "نتوانست به‌روزرسانی را دانلود کند",
     "ready": "به‌روزرسانی آماده است",
     "reload": "بارگذاری مجدد",
-    "retry": "تلاش مجدد"
+    "retry": "تلاش مجدد",
+    "blocked_app_store": "برای استفاده از آخرین نسخه، باید برنامه را از App Store به‌روزرسانی کنی",
+    "blocked_play_store": "برای استفاده از آخرین نسخه، باید برنامه را از Play Store به‌روزرسانی کنی"
   },
   "desktop_webgl_gate": {
     "intro": "اپن‌فرانت نتوانست از کارت گرافیک شما استفاده کند، بنابراین بازی اجرا نمی‌شود. این مشکل معمولاً موقتی است. برای رفع آن:",
@@ -1170,7 +1172,9 @@
     "tab_all": "همه",
     "team_count": "تعداد تیم ها",
     "team_size": "سایز تیم",
-    "title": "نمای دقیق"
+    "title": "نمای دقیق",
+    "maps": "نقشه‌ها",
+    "more_maps": "+‏{count} نقشه دیگر"
   },
   "difficulty": {
     "difficulty": "سختی ملت ها",
@@ -1226,7 +1230,9 @@
       "train": "قطار",
       "transportShipTrail": "رد قایق",
       "warship": "کشتی جنگی"
-    }
+    },
+    "openfront_blue_structure": "ساختمان‌های آبی OpenFront",
+    "openfront_blue_trail": "رد کشتی آبی OpenFront"
   },
   "emoji_table": {
     "diplomacy": "دیپلماسی",
@@ -1238,7 +1244,8 @@
     "favorites_hint_touch": "ایموجی‌ها را به اینجا بکشید تا همیشه در دسترس باشند",
     "gestures": "اشارات",
     "ranks": "رتبه‌ها",
-    "things": "اشیا"
+    "things": "اشیا",
+    "title": "شکلک‌ها"
   },
   "error_modal": {
     "connection_error": "خطای اتصال!",
@@ -1258,7 +1265,8 @@
       "title": "اسپاون شکست خورد"
     },
     "turnstile_challenge_label": "نیاز به تأیید",
-    "turnstile_error": "خطا در اعتبارسنجی: {code}. لطفاً صفحه را تازه‌سازی (Refresh) کرده و دوباره تلاش کنید."
+    "turnstile_error": "خطا در اعتبارسنجی: {code}. لطفاً صفحه را تازه‌سازی (Refresh) کرده و دوباره تلاش کنید.",
+    "exit_game": "خروج از بازی"
   },
   "events_display": {
     "about_to_expire": "اتحاد شما با {name} در حال انقضا است!",
@@ -1969,7 +1977,13 @@
     "win_loss_ratio": "برد/باخت",
     "win_score": "امتیاز برد",
     "win_score_tooltip": "بردهای وزن‌دار شده بر اساس مشارکت قبیله و سختی مسابقه است",
-    "your_ranking": "رتبه شما"
+    "your_ranking": "رتبه شما",
+    "current_season": "فصل جاری",
+    "loading": "در حال بارگذاری…",
+    "past_season": "نتایج فصل {n}",
+    "past_season_error": "بارگذاری نتایج این فصل انجام نشد.",
+    "past_season_none": "هنوز نتیجه‌ای برای این فصل ثبت نشده است.",
+    "past_season_title": "رتبه‌بندی نهایی فصل {n}"
   },
   "legend_ceremony": {
     "continue": "ادامه",
@@ -1992,7 +2006,8 @@
       "saved": "پیش‌تنظیم ذخیره شد",
       "select": "یک پیش‌تنظیم انتخاب کنید...",
       "select_label": "پیش‌تنظیم‌های ذخیره‌شده",
-      "title": "پیش‌تنظیم‌ها"
+      "title": "پیش‌تنظیم‌ها",
+      "no_custom_map": "بدون نقشه سفارشی"
     }
   },
   "main": {
@@ -2346,7 +2361,10 @@
     "w2kland": "2K-خشکی",
     "w2kwater": "2K-آب",
     "w4kland": "4K-خشکی",
-    "w4kwater": "4K-آب"
+    "w4kwater": "4K-آب",
+    "background": "پس‌زمینه",
+    "impassable": "غیرقابل عبور",
+    "star": "ستاره"
   },
   "marketing_consent": {
     "body": "اخبار و به‌روزرسانی‌ها از طریق ایمیل. هر زمان که بخواهید می‌توانید آن را در حساب کاربری خود تغییر دهید.",
@@ -2379,7 +2397,10 @@
     "title": "بازی رنک 1 در برابر 1 (آزامایشی)",
     "title_2v2": "بازی رنک 2 در برابر 2 (آزامایشی)",
     "title_clanwars": "همتاسازی رتبه‌بندی‌شده جنگ‌های کلنی (آلفا)",
-    "waiting_for_game": "در انتظار شروع بازی..."
+    "waiting_for_game": "در انتظار شروع بازی...",
+    "casual_unrated": "تفریحی: بدون تغییر امتیاز",
+    "title_casual_1v1": "مسابقه‌یابی تفریحی 1v1",
+    "title_casual_2v2": "مسابقه‌یابی تفریحی 2v2"
   },
   "mode_selector": {
     "lobbies_unreachable": "در حال حاضر امکان دسترسی به لابی‌های عمومی وجود ندارد",
@@ -2726,7 +2747,13 @@
     "listing_crowd_control_enabled": "برای نمایش عمومی لابی، قابلیت Crowd Control را خاموش کنید."
   },
   "profile_card": {
-    "lifetime_xp": "مجموع امتیاز تجربه (XP)"
+    "lifetime_xp": "مجموع امتیاز تجربه (XP)",
+    "ladder_1v1": "1v1",
+    "ladder_2v2": "2v2",
+    "ladder_ffa": "آزاد برای همه",
+    "past_seasons": "فصل‌های گذشته",
+    "season_result": "فصل {season} · {ladder}: رتبه #{rank}، امتیاز {rating}",
+    "season_result_rank": "فصل {season} · {ladder}: رتبه #{rank}"
   },
   "progression": {
     "awaiting_end": "امتیاز تجربه (XP) پس از پایان بازی اعطا می‌شود.",
@@ -2987,7 +3014,8 @@
     "you": "شما"
   },
   "rewards_modal": {
-    "title": "پاداش‎​ها"
+    "title": "پاداش‎​ها",
+    "claimed": "‏{count} جایزه دریافت شد!"
   },
   "saved_games": {
     "code_placeholder": "یک لینک یا کد بازی به اشتراک گذاشته شده را جای‌گذاری کنید",
@@ -3161,7 +3189,8 @@
     "reason_steam_has_progress": "این حساب Steam دارای پیشرفت مجزا است و امکان ادغام آن وجود ندارد.",
     "reason_steam_linked_elsewhere": "این حساب Steam از قبل به یک حساب OpenFront دیگر متصل شده است.",
     "success": "حساب Steam شما متصل شد.",
-    "title": "اتصال حساب Steam"
+    "title": "اتصال حساب Steam",
+    "login_required": "برای پیوند دادن حساب Steam، ابتدا وارد حساب کاربری شو."
   },
   "steam_notices": {
     "conversion_body": "شما اوپن‌فرانت را در استیم خریداری کرده‌اید؛ بنابراین اشتراک شما را به استیم پلاس تغییر داده‌ایم.",
@@ -3363,9 +3392,13 @@
   },
   "territory_patterns": {
     "pattern": {
-      "default": "پیش فرض"
+      "default": "پیش فرض",
+      "openfront_blue": "آبی OpenFront"
     },
-    "select_skin": "انتخاب پوسته"
+    "select_skin": "انتخاب پوسته",
+    "color_palette": {
+      "openfront_blue": "آبی OpenFront"
+    }
   },
   "token_login_modal": {
     "success": "با موفقیت وارد شدید به عنوان {email}!",
@@ -3714,7 +3747,25 @@
     "panel_fill": "شفافیت پنل",
     "panel_blur": "محو شدن پس‌زمینه",
     "panel_radius": "گردی گوشه‌ها",
-    "panel_tint": "رنگ تأکیدی"
+    "panel_tint": "رنگ تأکیدی",
+    "anonymize_cosmetics_disable": "غیرفعال‌کردن همه",
+    "anonymize_cosmetics_mode_desc": "انتخاب کن هنگام فعال‌بودن حالت ناشناس از کدام آیتم‌های ظاهری استفاده شود.",
+    "anonymize_cosmetics_mode_label": "ناشناس‌سازی آیتم‌های ظاهری",
+    "anonymize_cosmetics_random": "آیتم‌های ظاهری تصادفی",
+    "anonymize_cosmetics_random_loadouts": "چیدمان‌های تصادفی",
+    "anonymize_cosmetics_unchanged": "بدون تغییر",
+    "anonymize_hide_clan_tag_teams_desc": "هنگام فعال‌بودن حالت ناشناس، برچسب قبیله‌ات را در بازی‌های تیمی از دیگر بازیکنان پنهان کن؛ درحالی‌که همچنان در کنار اعضای قبیله‌ات قرار می‌گیری.",
+    "anonymize_hide_clan_tag_teams_label": "پنهان‌کردن برچسب قبیله در بازی تیمی",
+    "christmas_theme_desc": "نمایش ظاهر کریسمسی در صفحه اصلی.",
+    "christmas_theme_label": "تم کریسمس",
+    "hud_scale_auto": "خودکار",
+    "hud_scale_desc": "اندازه پنل‌های داخل بازی، جدول رتبه‌بندی و منوها را بزرگ یا کوچک می‌کند. در نمایشگرهای بزرگ، حالت خودکار اندازه آن‌ها را افزایش می‌دهد؛ اما هرگز از فضای قابل‌نمایش صفحه بزرگ‌تر نمی‌شوند.",
+    "hud_scale_label": "اندازه HUD",
+    "notification_scale_desc": "اندازه فهرست رویدادها، پیام‌های چت و درخواست‌های اتحاد را تغییر می‌دهد. حالت خودکار در نمایشگرهای بزرگ آن‌ها را کمی بزرگ‌تر از HUD می‌کند؛ اما هرگز از فضای قابل‌نمایش صفحه بزرگ‌تر نمی‌شوند.",
+    "notification_scale_label": "اندازه اعلان‌ها",
+    "reduce_motion_desc": "عناصر به‌جای لغزیدن، در جای خود ظاهر می‌شوند و جلوه‌های ضربانی نمایشی غیرفعال می‌شوند. مقدار اولیه از تنظیمات سیستم گرفته می‌شود.",
+    "reduce_motion_label": "کاهش حرکات",
+    "tab_crowd_control": "Crowd Control"
   },
   "username": {
     "account_invalid_chars": "نام کاربری فقط می‌تواند شامل حروف، اعداد، خط زیر (_)، خط تیره (-) و یک فاصله بین کلمات باشد.",
@@ -3753,7 +3804,8 @@
     "verified_sub_required_confirm": "مشاهده فروشگاه",
     "verified_use": "استفاده از تأییدشده",
     "verified_use_custom": "بازگشت به نام سفارشی",
-    "verified_use_hint": "بازی با نام حساب تأییدشده شما"
+    "verified_use_hint": "بازی با نام حساب تأییدشده شما",
+    "random_name_label": "حالت ناشناس"
   },
   "win_modal": {
     "died": "شما کشته شدید",
@@ -4131,5 +4183,31 @@
     "view_label": "کدام کارت نمایش داده شود",
     "view_saved": "ذخیره‌شده",
     "was": "قبلاً {name} بود · ذخیره نشد"
+  },
+  "promotions_prompt": {
+    "body": "می‌توانی بنرهای فروش و پیشنهادهای آیتم‌های ظاهری پس از هر بازی را غیرفعال کنی. فروشگاه همچنان هر زمان بخواهی در دسترس است، اما ممکن است بعضی تخفیف‌ها را از دست بدهی. هر زمان خواستی می‌توانی این گزینه را در تنظیمات حساب تغییر دهی.",
+    "heading": "پیشنهادهای فروشگاه غیرفعال شوند؟",
+    "hide": "غیرفعال‌کردن آن‌ها",
+    "keep": "فعال نگه‌داشتن"
+  },
+  "steam_skin_drop": {
+    "claim": "دریافت",
+    "claim_equip": "دریافت و انتخاب",
+    "close": "بستن",
+    "message": "ظاهر اختصاصی Steam این ماه منتشر شده است. همین حالا آن را دریافت و مشاهده کن.",
+    "preview_back": "بازگشت",
+    "preview_confirm": "پیش‌نمایش",
+    "preview_prompt": "این ظاهر را پیش‌نمایش می‌کنی؟"
+  },
+  "steam_awards": {
+    "cta": "نامزدکردن",
+    "desc": "OpenFront را برای جایزه «فقط پنج دقیقه دیگر» نامزد کن. این کار فقط ده ثانیه طول می‌کشد. مهلت نامزدی 30 نوامبر به پایان می‌رسد.",
+    "title": "جوایز Steam"
+  },
+  "my_card": {
+    "owned": "در اختیار تو"
+  },
+  "deluxe_early_access": {
+    "open_to_owners": "‏{features} در دسترسی زودهنگام قرار دارند و فعلاً برای دارندگان نسخه Deluxe باز هستند."
   }
 }
