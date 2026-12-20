@@ -1,11 +1,11 @@
-import { html, LitElement } from "lit";
+﻿import { html, LitElement } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { UserSettings } from "../UserSettings";
+import { translateText } from "../Utils";
 import type { GraphicsOverrides } from "../render/gl/GraphicsOverrides";
 
 const BACKUP_KEY = "atlas.graphics.fpsBoostBackup";
 
-/** Reversible performance preset for expensive decorative graphics. */
 @customElement("graphics-performance-mode")
 export class GraphicsPerformanceMode extends LitElement {
   private readonly settings = new UserSettings();
@@ -59,13 +59,11 @@ export class GraphicsPerformanceMode extends LitElement {
       return;
     }
 
-    // Restore the exact previous graphics profile; FPS Boost is a temporary
-    // profile, not a destructive change to the player's saved preferences.
     this.settings.setGraphicsOverrides(previous);
     try {
       localStorage.removeItem(BACKUP_KEY);
     } catch {
-      // The graphics settings are restored even if cleanup is unavailable.
+      // Graphics settings are restored even if cleanup is unavailable.
     }
     this.enabled = false;
   }
@@ -80,10 +78,11 @@ export class GraphicsPerformanceMode extends LitElement {
       <section class="rounded-xl border border-cyan-300/25 bg-cyan-300/[0.06] p-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="min-w-0 flex-1">
-            <div class="font-semibold text-white">افزایش FPS · FPS Boost</div>
+            <div class="font-semibold text-white">
+              ${translateText("graphics.fps_boost_title")}
+            </div>
             <p class="mt-1 text-xs leading-relaxed text-white/60">
-              افکت‌های ویژه، پس‌زمینه انفجار هسته‌ای، نور بازیکنان کوچک و ردّ تزئینی وسایل را موقتاً غیرفعال می‌کند.
-              با خاموش‌کردن این حالت، تنظیمات قبلی بازمی‌گردند.
+              ${translateText("graphics.fps_boost_description")}
             </p>
           </div>
           <button
@@ -95,7 +94,9 @@ export class GraphicsPerformanceMode extends LitElement {
               : "border-cyan-300/40 bg-cyan-300/10 text-cyan-100 hover:bg-cyan-300/20"}"
             @click=${this.toggle}
           >
-            ${this.enabled ? "روشن · فعال" : "خاموش · فعال‌سازی"}
+            ${this.enabled
+              ? translateText("graphics.fps_boost_enabled")
+              : translateText("graphics.fps_boost_enable")}
           </button>
         </div>
       </section>

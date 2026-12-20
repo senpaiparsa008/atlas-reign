@@ -4505,5 +4505,13 @@
     "refresh_failed": "Couldn't load your boosters. They may already be active.",
     "retry": "Retry",
     "size": "{matches, plural, one {# match} other {# matches}}"
+  },
+  "graphics": {
+    "fps_boost_title": "FPS Boost",
+    "fps_boost_description": "Temporarily disables expensive visual effects, small player glow, and decorative trails to improve performance. Your previous graphics settings are restored when you turn it off.",
+    "fps_boost_enabled": "On · Active",
+    "fps_boost_enable": "Off · Enable",
+    "advanced_title": "Advanced Graphics Settings",
+    "advanced_description": "Detailed settings for lighting, map, effects, and visual elements."
   }
 }

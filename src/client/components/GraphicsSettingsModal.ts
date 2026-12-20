@@ -70,8 +70,8 @@ export class GraphicsSettingsModal extends BaseModal {
         <graphics-performance-mode class="block mb-3"></graphics-performance-mode>
         <details class="rounded-xl border border-white/10 bg-white/5">
           <summary class="cursor-pointer select-none px-4 py-3 text-sm font-semibold text-white">
-            تنظیمات پیشرفته گرافیک
-            <span class="block pt-1 text-xs font-normal text-white/50">تنظیمات جزئی نور، نقشه، افکت‌ها و جزئیات بصری</span>
+            ${translateText("graphics.advanced_title")}
+            <span class="block pt-1 text-xs font-normal text-white/50">${translateText("graphics.advanced_description")}</span>
           </summary>
           <div class="flex flex-col px-3 pb-3">
             <graphics-advanced-settings
