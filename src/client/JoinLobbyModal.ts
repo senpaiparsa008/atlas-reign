@@ -470,6 +470,10 @@ export class JoinLobbyModal extends BaseModal {
     if (arm !== null) void recordExposure(LOBBY_STORE_TEST, "ui");
   }
 
+  protected modalConfig() {
+    return { glass: true };
+  }
+
   protected renderBody() {
     // Pre-join state: show lobby ID input form
     if (!this.currentLobbyId) {
