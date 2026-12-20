@@ -23,6 +23,8 @@ export interface ModalConfig {
   showScrollToTop?: boolean;
   /** Keep room for the scrollbar, so content doesn't shift when it comes and goes. */
   stableScrollbar?: boolean;
+  /** Use a translucent glass surface instead of the standard dark modal. */
+  glass?: boolean;
 }
 
 /**
@@ -157,6 +159,7 @@ export abstract class BaseModal extends LitElement {
         ?sidePanel=${cfg.sidePanel ?? false}
         ?showScrollToTop=${cfg.showScrollToTop ?? false}
         ?stableScrollbar=${cfg.stableScrollbar ?? false}
+        ?glass=${cfg.glass ?? false}
         .tabs=${cfg.hideTabs ? [] : tabs}
         .activeTab=${this.activeTab}
         .onTabChange=${(key: string) => this.setActiveTab(key)}
