@@ -1,64 +1,23 @@
 import { html, LitElement } from "lit";
 import { customElement } from "lit/decorators.js";
+import {
+  applyAtlasPanelStyle,
+  DEFAULT_ATLAS_PANEL_STYLE,
+  readAtlasPanelStyle,
+  saveAtlasPanelStyle,
+  type AtlasPanelStyle,
+} from "../AtlasPanelStyle";
 import { translateText } from "../Utils";
 
-interface AtlasPanelStyle {
-  fill: number;
-  blur: number;
-  radius: number;
-  tint: number;
-}
-
-const STORAGE_KEY = "settings.atlasPanelStyle";
-const DEFAULT_STYLE: AtlasPanelStyle = {
-  fill: 90,
-  blur: 4,
-  radius: 20,
-  tint: 0,
-};
-
 const PRESETS: Record<"balanced" | "glass" | "compact", AtlasPanelStyle> = {
-  balanced: DEFAULT_STYLE,
+  balanced: DEFAULT_ATLAS_PANEL_STYLE,
   glass: { fill: 58, blur: 12, radius: 24, tint: 8 },
   compact: { fill: 100, blur: 0, radius: 8, tint: 0 },
 };
 
-function clamp(value: unknown, min: number, max: number, fallback: number) {
-  return typeof value === "number" && Number.isFinite(value)
-    ? Math.max(min, Math.min(max, value))
-    : fallback;
-}
-
-function readStyle(): AtlasPanelStyle {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_STYLE };
-    const parsed = JSON.parse(raw) as Partial<AtlasPanelStyle>;
-    return {
-      fill: clamp(parsed.fill, 45, 100, DEFAULT_STYLE.fill),
-      blur: clamp(parsed.blur, 0, 16, DEFAULT_STYLE.blur),
-      radius: clamp(parsed.radius, 0, 28, DEFAULT_STYLE.radius),
-      tint: clamp(parsed.tint, 0, 16, DEFAULT_STYLE.tint),
-    };
-  } catch {
-    return { ...DEFAULT_STYLE };
-  }
-}
-
-/** Applies a validated, local-only panel appearance profile to HUD tokens. */
-export function applyAtlasPanelStyle(style: AtlasPanelStyle): void {
-  if (typeof document === "undefined") return;
-  const root = document.documentElement;
-  root.style.setProperty("--hud-panel-fill", `${style.fill}%`);
-  root.style.setProperty("--backdrop-blur-hud", `${style.blur}px`);
-  root.style.setProperty("--radius-hud-modal", `${style.radius}px`);
-  root.style.setProperty("--atlas-panel-radius", `${style.radius}px`);
-  root.style.setProperty("--atlas-panel-tint", `${style.tint}%`);
-}
-
 @customElement("atlas-panel-studio")
 export class AtlasPanelStudio extends LitElement {
-  private panelStyle: AtlasPanelStyle = { ...DEFAULT_STYLE };
+  private panelStyle: AtlasPanelStyle = { ...DEFAULT_ATLAS_PANEL_STYLE };
 
   createRenderRoot() {
     return this;
@@ -66,7 +25,7 @@ export class AtlasPanelStudio extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
-    this.panelStyle = readStyle();
+    this.panelStyle = readAtlasPanelStyle();
     applyAtlasPanelStyle(this.panelStyle);
   }
 
@@ -74,22 +33,14 @@ export class AtlasPanelStudio extends LitElement {
     const value = Number((event.target as HTMLInputElement).value);
     if (!Number.isFinite(value)) return;
     this.panelStyle = { ...this.panelStyle, [key]: value };
-    this.save();
+    saveAtlasPanelStyle(this.panelStyle);
+    this.requestUpdate();
   }
 
   private choosePreset(name: keyof typeof PRESETS): void {
     this.panelStyle = { ...PRESETS[name] };
-    this.save();
+    saveAtlasPanelStyle(this.panelStyle);
     this.requestUpdate();
-  }
-
-  private save(): void {
-    applyAtlasPanelStyle(this.panelStyle);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.panelStyle));
-    } catch {
-      // The live appearance still works when storage is unavailable.
-    }
   }
 
   private slider(
