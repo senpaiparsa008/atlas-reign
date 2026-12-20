@@ -75,6 +75,16 @@
   --animate-bounce: none;
 }
 
+.graphics-panel-surface,
+.hud-panel {
+  border-radius: var(--atlas-panel-radius, 0.75rem);
+  background-color: color-mix(
+    in srgb,
+    var(--color-hud-panel),
+    var(--atlas-theme-accent, transparent) var(--atlas-panel-tint, 0%)
+  );
+}
+
 /* Match the in-game HUD surface; opacity affects the surface, not the controls. */
 .graphics-panel-surface {
   background-color: var(--color-hud-panel);
