@@ -834,6 +834,7 @@ export class UserSettingModal extends BaseModal {
 
   protected modalConfig() {
     return {
+      glass: true,
       tabs: [
         { key: "gameplay", label: translateText("user_setting.tab_gameplay") },
         { key: "graphics", label: translateText("user_setting.tab_graphics") },
