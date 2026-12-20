@@ -98,7 +98,7 @@ describe("LangSelector language loading", () => {
     ).changeLanguage("fa");
 
     expect(selector.currentLang).toBe("fa");
-    expect(selector.translations).toEqual({ "main.title": "عنوان" };
+    expect(selector.translations).toEqual({ "main.title": "عنوان" });
     // The array value is dropped, not flattened.
     expect(warn).toHaveBeenCalledWith("Unknown type", "object", [1, 2]);
   });

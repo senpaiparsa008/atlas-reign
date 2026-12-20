@@ -113,7 +113,7 @@ describe("cosmetic presentation localization", () => {
     );
     expect(cosmeticRarityLabel(rarePattern)).toContain("کمیاب");
     expect(cosmeticDisplayName(noCrown)).toBe("هیچ");
-    expect(cosmeticDisplayName(noFlag)).toBe("Aucun");
+    expect(cosmeticDisplayName(noFlag)).toBe("هیچ");
     expect(cosmeticDisplayName(defaultEffect)).toBe("پیش فرض");
   });
 });
