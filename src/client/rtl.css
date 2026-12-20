@@ -1,0 +1,59 @@
+/* Shared bidirectional layout baseline for the Persian interface.
+   Flex rows and inline flow inherit the document direction. Components with
+   intentional physical positioning should use logical CSS properties or set
+   dir="ltr" explicitly when their content is direction-sensitive. */
+
+html[dir="rtl"],
+html[dir="rtl"] body {
+  direction: rtl;
+}
+
+html[dir="rtl"] :where(input, textarea, select) {
+  text-align: start;
+}
+
+html[dir="rtl"] :where(
+  input[type="number"],
+  input[type="email"],
+  input[type="url"],
+  input[type="tel"],
+  code,
+  pre,
+  kbd,
+  samp,
+  .lobby-id,
+  #lobbyIdInput,
+  [data-ltr],
+  [dir="ltr"]
+) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] :where(.text-left) {
+  text-align: start !important;
+}
+
+html[dir="rtl"] :where(.text-right) {
+  text-align: end !important;
+}
+
+/* Mirror the common edge-pinned Tailwind utilities without changing map
+   coordinates, chart axes, or explicitly LTR regions. */
+html[dir="rtl"] :where(.left-0) {
+  right: 0 !important;
+  left: auto !important;
+}
+
+html[dir="rtl"] :where(.right-0) {
+  left: 0 !important;
+  right: auto !important;
+}
+
+html[dir="rtl"] :where(.float-left) {
+  float: inline-start;
+}
+
+html[dir="rtl"] :where(.float-right) {
+  float: inline-end;
+}
