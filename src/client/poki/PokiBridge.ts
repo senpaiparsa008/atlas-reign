@@ -10,7 +10,6 @@ const BRIDGE_PARAM = "pokiBridge";
 const BRIDGE_SESSION_KEY = "pokiBridge";
 
 type Reply = { ofPoki: true; id: string; result?: unknown; error?: string };
-type AdStarted = { ofPoki: true; id: string; event: "commercialBreakStart" };
 
 // Same storage caveat as PokiSDK's readSession: a sandboxed frame can throw.
 function readSession(key: string): string | null {
@@ -56,7 +55,6 @@ const pending = new Map<
   {
     resolve: (value: unknown) => void;
     reject: (error: Error) => void;
-    onAdStart?: () => void;
   }
 >();
 let listening = false;
@@ -66,14 +64,10 @@ function listen(): void {
   listening = true;
   window.addEventListener("message", (event: MessageEvent) => {
     if (event.source !== window.parent) return;
-    const data = event.data as Reply | AdStarted | null;
+    const data = event.data as Reply | null;
     if (data?.ofPoki !== true) return;
     const call = pending.get(data.id);
     if (call === undefined) return;
-    if ("event" in data) {
-      call.onAdStart?.();
-      return;
-    }
     pending.delete(data.id);
     if (data.error !== undefined) {
       call.reject(new Error(data.error));
@@ -88,7 +82,6 @@ function listen(): void {
 function call<T>(
   method: string,
   args: unknown[] = [],
-  onAdStart?: () => void,
 ): Promise<T> {
   listen();
   const id = `${pageId}:${++nextId}`;
@@ -96,7 +89,6 @@ function call<T>(
     pending.set(id, {
       resolve: resolve as (value: unknown) => void,
       reject,
-      onAdStart,
     });
     window.parent.postMessage({ ofPoki: true, id, method, args }, "*");
   });
@@ -139,7 +131,6 @@ export async function connectPokiBridge(): Promise<PokiApi | null> {
     gameLoadingFinished: () => send("gameLoadingFinished"),
     gameplayStart: () => send("gameplayStart"),
     gameplayStop: () => send("gameplayStop"),
-    commercialBreak: (onStart) => call("commercialBreak", [], onStart),
     shareableURL: (params) => call("shareableURL", [params]),
     getURLParam,
     openExternalLink: (url) => send("openExternalLink", [url]),
