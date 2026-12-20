@@ -55,6 +55,32 @@ function setThemeVariables(
     "--shadow-malibu-blue-strong",
     `0 0 15px rgba(${rgb}, 0.3)`,
   );
+  element.style.setProperty(
+    "--shadow-malibu-blue-pill",
+    `0 0 6px rgba(${rgb}, 0.35)`,
+  );
+  element.style.setProperty(
+    "--shadow-malibu-blue-ring-sm",
+    `0 0 0 4px rgba(${rgb}, 0.2)`,
+  );
+  element.style.setProperty(
+    "--shadow-malibu-blue-ring-lg",
+    `0 0 0 6px rgba(${rgb}, 0.3)`,
+  );
+  element.style.setProperty(
+    "--shadow-lobby-card-hover",
+    `0 0 0 2px ${accent}, 0 0 20px rgba(${rgb}, 0.5)`,
+  );
+  element.style.setProperty(
+    "--shadow-action-card-hover",
+    `0 0 0 1px ${accent}, 0 0 12px rgba(${rgb}, 0.35)`,
+  );
+  element.style.setProperty("--primaryColorHover", accent);
+  element.style.setProperty("--secondaryColor", accent);
+  element.style.setProperty("--secondaryColorHover", accent);
+  element.style.setProperty("--primaryColorHoverDark", accent);
+  element.style.setProperty("--secondaryColorDark", accent);
+  element.style.setProperty("--secondaryColorHoverDark", accent);
 }
 
 /** Applies the palette to the page and modal hosts that carry their own theme tokens. */
