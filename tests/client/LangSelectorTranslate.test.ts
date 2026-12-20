@@ -30,6 +30,17 @@ describe("LangSelector applyTranslation", () => {
     expect(document.documentElement.dir).toBe("rtl");
   });
 
+  it("restores left-to-right direction when English is selected", () => {
+    document.documentElement.dir = "rtl";
+    const selector = makeSelector({ "main.title": "Atlas Reign" });
+    selector.currentLang = "en";
+
+    (selector as unknown as { applyTranslation(): void }).applyTranslation();
+
+    expect(document.documentElement.lang).toBe("en");
+    expect(document.documentElement.dir).toBe("ltr");
+  });
+
   it("writes resolved data-i18n keys and skips unresolvable ones", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     document.body.innerHTML = `
