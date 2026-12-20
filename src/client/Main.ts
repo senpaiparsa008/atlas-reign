@@ -212,6 +212,7 @@ import "./UserMeBroadcast";
 // oxlint-disable-next-line import/no-duplicates -- Required custom-element registration.
 import "./UsernameInput";
 import { initializeAtlasTheme } from "./AtlasTheme";
+import { initializeAtlasPanelStyle } from "./AtlasPanelStyle";
 import {
   promotionsPromptDue,
   promotionsPromptStringsReady,
@@ -257,6 +258,7 @@ import "./styles/layout/container.css";
 import "./styles/layout/header.css";
 
 initializeAtlasTheme();
+initializeAtlasPanelStyle();
 
 type RampUserProfile = { format: "UUP1"; heid: { sha256: string } };
 
