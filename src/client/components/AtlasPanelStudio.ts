@@ -29,7 +29,7 @@ export class AtlasPanelStudio extends LitElement {
     applyAtlasPanelStyle(this.panelStyle);
   }
 
-  private update(key: keyof AtlasPanelStyle, event: Event): void {
+  private updateStyle(key: keyof AtlasPanelStyle, event: Event): void {
     const value = Number((event.target as HTMLInputElement).value);
     if (!Number.isFinite(value)) return;
     this.panelStyle = { ...this.panelStyle, [key]: value };
@@ -63,7 +63,7 @@ export class AtlasPanelStudio extends LitElement {
           max=${max}
           step="1"
           .value=${String(this.panelStyle[key])}
-          @input=${(event: Event) => this.update(key, event)}
+          @input=${(event: Event) => this.updateStyle(key, event)}
         />
       </label>
     `;
