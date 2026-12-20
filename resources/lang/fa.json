@@ -3535,7 +3535,16 @@
     "theme_preview_section": "وضعیت جهانی",
     "theme_preview_progress": "نفوذ سرزمینی",
     "theme_preview_button": "آماده فرمان",
-    "theme_reset": "بازگشت به تم آماده"
+    "theme_reset": "بازگشت به تم آماده",
+    "panel_studio_title": "استودیو پنل‌ها",
+    "panel_studio_desc": "ظاهر پنل‌های شناور بازی را تنظیم کن. تغییرات روی همین دستگاه ذخیره می‌شوند.",
+    "panel_preset_balanced": "متعادل",
+    "panel_preset_glass": "شیشه‌ای",
+    "panel_preset_compact": "فشرده",
+    "panel_fill": "شفافیت پنل",
+    "panel_blur": "محو شدن پس‌زمینه",
+    "panel_radius": "گردی گوشه‌ها",
+    "panel_tint": "رنگ تأکیدی"
   },
   "username": {
     "account_invalid_chars": "نام کاربری فقط می‌تواند شامل حروف، اعداد، خط زیر (_)، خط تیره (-) و یک فاصله بین کلمات باشد.",
