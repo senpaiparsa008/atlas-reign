@@ -775,13 +775,13 @@ desktop-nav-bar nav {
     rgba(7, 19, 31, 0.97),
     rgba(13, 37, 51, 0.94)
   ) !important;
-  border-bottom: 1px solid rgba(75, 204, 194, 0.24);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-malibu-blue) 24%, transparent);
   box-shadow: 0 10px 32px rgba(0, 0, 0, 0.22);
 }
 desktop-nav-bar .nav-menu-item:hover,
 desktop-nav-bar .nav-menu-item.active {
-  color: #63ded3 !important;
-  text-shadow: 0 0 18px rgba(53, 197, 189, 0.28);
+  color: var(--color-malibu-blue) !important;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--color-malibu-blue) 28%, transparent);
 }
 #page-play .bg-surface {
   background-color: rgba(10, 28, 42, 0.94);
@@ -790,17 +790,17 @@ desktop-nav-bar .nav-menu-item.active {
   border-color: rgba(104, 190, 190, 0.18);
 }
 #hamburger-btn:hover {
-  color: #71e1d8;
-  background: rgba(53, 197, 189, 0.12);
+  color: var(--color-malibu-blue);
+  background: color-mix(in srgb, var(--color-malibu-blue) 12%, transparent);
 }
 ::selection {
   color: #07131f;
-  background: #75e2d9;
+  background: var(--color-malibu-blue);
 }
 
 /* Atlas Reign — command briefing */
 .atlas-brief {
-  --atlas-mint: #63d8ce;
+  --atlas-mint: var(--atlas-theme-accent, var(--color-malibu-blue));
   --atlas-gold: #efc77d;
   position: relative;
   isolation: isolate;
@@ -810,12 +810,12 @@ desktop-nav-bar .nav-menu-item.active {
   overflow: hidden;
   margin: 1.15rem 0 1.25rem;
   padding: clamp(1.35rem, 3.2vw, 2.8rem);
-  border: 1px solid rgba(99, 216, 206, 0.24);
+  border: 1px solid color-mix(in srgb, var(--atlas-mint) 24%, transparent);
   border-radius: 18px;
   background:
     radial-gradient(
       ellipse at 82% 50%,
-      rgba(35, 137, 143, 0.18),
+      color-mix(in srgb, var(--atlas-mint) 18%, transparent),
       transparent 38%
     ),
     linear-gradient(112deg, #0b1c2b 0%, #102b3a 54%, #0a1a29 100%);
@@ -843,7 +843,7 @@ desktop-nav-bar .nav-menu-item.active {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  color: #8ddbd4;
+  color: var(--atlas-mint);
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.2em;
@@ -853,8 +853,8 @@ desktop-nav-bar .nav-menu-item.active {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #71e1c7;
-  box-shadow: 0 0 12px rgba(113, 225, 199, 0.8);
+  background: var(--atlas-mint);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--atlas-mint) 80%, transparent);
 }
 .atlas-brief__title {
   max-width: 650px;
@@ -880,7 +880,7 @@ desktop-nav-bar .nav-menu-item.active {
   background: linear-gradient(
     90deg,
     rgba(239, 199, 125, 0.8),
-    rgba(99, 216, 206, 0.3),
+    color-mix(in srgb, var(--atlas-mint) 30%, transparent),
     transparent
   );
 }
@@ -918,12 +918,12 @@ desktop-nav-bar .nav-menu-item.active {
   width: 100%;
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 0 24px rgba(65, 205, 196, 0.12));
+  filter: drop-shadow(0 0 24px color-mix(in srgb, var(--atlas-mint) 12%, transparent));
 }
 .atlas-brief__orbit {
   position: absolute;
   inset: 8%;
-  border: 1px solid rgba(93, 211, 203, 0.16);
+  border: 1px solid color-mix(in srgb, var(--atlas-mint) 16%, transparent);
   border-radius: 50%;
   transform: rotate(-24deg) scaleY(0.35);
 }
@@ -957,7 +957,7 @@ desktop-nav-bar .nav-menu-item.active {
   background: linear-gradient(
     270deg,
     rgba(239, 199, 125, 0.8),
-    rgba(99, 216, 206, 0.3),
+    color-mix(in srgb, var(--atlas-mint) 30%, transparent),
     transparent
   );
 }
