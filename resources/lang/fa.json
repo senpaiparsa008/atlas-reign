@@ -1319,10 +1319,10 @@
     "attack_incoming": "حمله‌ای در راه است",
     "attack_outgoing": "نیروهای تو در حال حمله‌اند",
     "log_label": "گزارش رویدادها",
-    "mirv_inbound_alarm": "هشدار: کلاهک MIRV در راه است",
+    "mirv_inbound_alarm": "‏{name} - موشک MIRV در راه است",
     "other_players_count": "‏{count} بازیکن دیگر",
-    "time_to_answer": "زمان پاسخ‌گویی",
-    "trade_ships_captured": "کشتی‌های تجاری تصرف شدند"
+    "time_to_answer": "‏{seconds, plural, one {# ثانیه} other {# ثانیه}} برای پاسخ‌گویی",
+    "trade_ships_captured": "‏{count, plural, other {# کشتی تجاری}} را به {names} باختی"
   },
   "featured_stream": {
     "expand": "گسترش دادن",
@@ -1789,7 +1789,7 @@
     "atlas_summary_description": "پیش از شروع، تنظیمات اصلی مسابقه را بررسی کنید.",
     "crowd_control": "فعال‌کردن Crowd Control",
     "disable_clan_tags": "غیرفعال‌کردن برچسب قبیله‌ها",
-    "list_lobby_scenario_players": "نمایش بازیکنان سناریو در فهرست لابی",
+    "list_lobby_scenario_players": "حداکثر بازیکنان: {count}، یک بازیکن برای هر کشور سناریو",
     "teams_hidden_anonymized": "تیم‌ها پنهان و بازیکنان ناشناس شوند"
   },
   "inventory": {
@@ -4337,7 +4337,7 @@
     "close": "بستن",
     "closed": "این نظرسنجی به پایان رسیده است.",
     "failed": "ارسال پاسخ انجام نشد. دوباره تلاش کن.",
-    "headline": "نظرت را با ما در میان بگذار",
+    "headline": "‏{questions} پرسش کوتاه برای دریافت 10% XP بیشتر در {games, plural, one {بازی عمومی بعدی} other {# بازی عمومی بعدی}}",
     "not_now": "فعلاً نه",
     "optional": "اختیاری",
     "reason": "دلیل",
@@ -4347,8 +4347,8 @@
     "sending": "در حال ارسال…",
     "signed_out": "برای شرکت در نظرسنجی وارد حساب شو.",
     "submit": "ارسال",
-    "thanks": "از بازخوردت سپاسگزاریم!",
-    "thanks_queued": "سپاسگزاریم! پاسخ تو پس از اتصال دوباره ارسال می‌شود."
+    "thanks": "سپاس! برای {games, plural, one {بازی عمومی بعدی} other {# بازی عمومی بعدی}}، 10% XP بیشتر دریافت می‌کنی.",
+    "thanks_queued": "سپاس! پس از پایان تقویت‌کننده فعلی، برای {games, plural, one {# بازی عمومی} other {# بازی عمومی}}، 10% XP بیشتر دریافت می‌کنی."
   },
   "custom_maps": {
     "browse": "مرور نقشه‌ها",
@@ -4450,7 +4450,7 @@
     "owned": "در اختیار تو"
   },
   "deluxe_early_access": {
-    "open_to_owners": "‏{features} در دسترسی زودهنگام قرار دارند و فعلاً برای دارندگان نسخه Deluxe باز هستند."
+    "open_to_owners": "‏{features} {count, plural, one {است} other {هستند}} در دسترسی زودهنگام قرار دارند و فعلاً برای دارندگان نسخه Deluxe باز هستند."
   },
   "jingle_jam": {
     "approx": "حدوداً",
