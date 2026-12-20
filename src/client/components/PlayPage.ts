@@ -2,6 +2,7 @@ import { assetUrl } from "@openfront/shared/AssetUrls";
 import { LitElement, html } from "lit";
 import { customElement } from "lit/decorators.js";
 import "./CosmeticBackground";
+import "./AtlasCommandBrief";
 import "./HomeXpBooster";
 import "./JingleJamBanner";
 import "./NavAccountMenu";
@@ -140,6 +141,7 @@ export class PlayPage extends LitElement {
           ></streaming-now>
         </div>
 
+        <atlas-command-brief class="block w-full"></atlas-command-brief>
         <game-mode-selector></game-mode-selector>
         <!-- The XP booster's stand-in, under Join Lobby: shown only while an
              ad covers the corner the booster sits in. -->
