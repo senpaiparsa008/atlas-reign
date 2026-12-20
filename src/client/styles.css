@@ -1170,7 +1170,7 @@ body.in-game .hud-panel {
   backdrop-filter: saturate(150%) blur(18px);
 }
 
-#page-play .border-white\\/10 {
+#page-play [class~="border-white/10"] {
   border-color: var(--atlas-glass-border);
 }
 
