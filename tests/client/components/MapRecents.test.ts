@@ -4,7 +4,7 @@ import {
   getRecentMaps,
   RECENT_MAP_LIMIT,
   recordRecentMap,
-} from "../../src/client/components/map/MapRecents";
+} from "../../../src/client/components/map/MapRecents";
 
 describe("MapRecents", () => {
   afterEach(() => localStorage.clear());

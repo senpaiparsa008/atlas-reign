@@ -17,6 +17,7 @@ describe("MapPicker", () => {
   });
 
   afterEach(() => {
+    localStorage.removeItem("map-recent");
     document.body.innerHTML = "";
     vi.unstubAllGlobals();
   });
