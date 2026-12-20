@@ -8,7 +8,7 @@ import { UserSettings } from "../../src/client/UserSettings";
 
 afterEach(() => {
   document.documentElement.removeAttribute("style");
-  delete document.documentElement.dataset.atlasTheme;
+  document.documentElement.removeAttribute("data-atlas-theme");
   document.querySelectorAll("o-modal").forEach((modal) => {
     (modal as HTMLElement).removeAttribute("style");
   });
@@ -28,8 +28,12 @@ describe("Atlas Reign theme application", () => {
 
     applyAtlasTheme("solaris", "#F0B35B", "#211A25");
 
-    expect(document.documentElement.style.getPropertyValue("--color-malibu-blue")).toBe("#F0B35B");
-    expect(document.documentElement.style.getPropertyValue("--color-deep-navy")).toBe("#211A25");
+    expect(
+      document.documentElement.style.getPropertyValue("--color-malibu-blue"),
+    ).toBe("#F0B35B");
+    expect(
+      document.documentElement.style.getPropertyValue("--color-deep-navy"),
+    ).toBe("#211A25");
     expect(modal.style.getPropertyValue("--color-malibu-blue")).toBe("#F0B35B");
     expect(modal.style.getPropertyValue("--color-deep-navy")).toBe("#211A25");
     expect(document.documentElement.dataset.atlasTheme).toBe("solaris");
@@ -46,7 +50,11 @@ describe("Atlas Reign theme application", () => {
     initializeAtlasTheme();
 
     expect(document.documentElement.dataset.atlasTheme).toBe("verdant");
-    expect(document.documentElement.style.getPropertyValue("--color-malibu-blue")).toBe("#69D49B");
-    expect(document.documentElement.style.getPropertyValue("--color-surface")).toBe("#0B201A");
+    expect(
+      document.documentElement.style.getPropertyValue("--color-malibu-blue"),
+    ).toBe("#69D49B");
+    expect(
+      document.documentElement.style.getPropertyValue("--color-surface"),
+    ).toBe("#0B201A");
   });
 });
