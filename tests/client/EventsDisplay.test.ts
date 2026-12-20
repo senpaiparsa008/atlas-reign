@@ -1690,8 +1690,7 @@ describe("events-display", () => {
     });
 
     it("leaves out the warning emoji a language still has from the old sentence", async () => {
-      // Persian still has the old key with six ⚠️;
-      // until they translate the new one, the row falls back to English.
+      // The translated Persian warning must not retain the old warning emoji.
       const { translations: english } = langSelector as HTMLElement & {
         translations: Record<string, string>;
       };
@@ -1721,7 +1720,7 @@ describe("events-display", () => {
       expect(alarms()).toHaveLength(1);
       expect(alarms()[0].textContent).not.toContain("\u26A0");
       expect(said('[aria-live="assertive"]')).toEqual([
-        "Player2 - MIRV INBOUND",
+        fa.events_display.mirv_inbound_alarm.replace("{name}", "Player2"),
       ]);
     });
   });
