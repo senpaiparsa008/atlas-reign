@@ -379,4 +379,32 @@ describe("GameModeSelector Click-Lock & In-Lobby State", () => {
       expect(modal.open).toHaveBeenCalledTimes(1);
     },
   );
+  it("shows and updates the player total across listed lobbies", async () => {
+    const badge = selector!.querySelector("[data-lobby-player-count]");
+    expect(badge?.textContent?.trim()).toBe("10");
+    expect(badge?.getAttribute("aria-label")).toBe(
+      "10 players in listed lobbies",
+    );
+
+    selector!.setLobbiesForTest({
+      ...mockLobbies,
+      games: {
+        ...mockLobbies.games,
+        team: [
+          {
+            ...mockFfaLobby,
+            gameID: "team-game-456",
+            publicGameType: "team",
+            numClients: 7,
+          },
+        ],
+      },
+    });
+    await selector!.updateComplete;
+
+    expect(
+      selector!.querySelector("[data-lobby-player-count]")?.textContent?.trim(),
+    ).toBe("17");
+  });
+
 });

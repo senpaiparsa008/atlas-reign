@@ -949,6 +949,7 @@ export class GameModeSelector extends LitElement {
   /** Heading over the upcoming column; also the link to the lobby browser. */
   private renderUpcomingHeading() {
     const count = this.advertisedLobbyCount();
+    const playerCount = this.advertisedPlayerCount();
     const disabled = !this.inputValid || this.inLobby;
     return html`
       <h2 class="min-w-0 sm:row-start-1">
@@ -963,15 +964,34 @@ export class GameModeSelector extends LitElement {
             class="truncate text-sm font-bold uppercase tracking-widest text-white/70 group-hover/upcoming:text-white"
             >${translateText("public_lobby.upcoming")}</span
           >
-          <span
-            class="flex shrink-0 items-center gap-0.5 rounded bg-malibu-blue py-0.5 pl-2 pr-1 text-xs font-bold uppercase tracking-wider text-white group-hover/upcoming:bg-aquarius"
-          >
+          <span class="flex shrink-0 items-center gap-2">
             ${
-              count > 0
-                ? translateText("public_lobby.see_all", { count })
+              this.lobbies !== null
+                ? html`<span
+                    data-lobby-player-count
+                    aria-label=${translateText("public_lobby.listed_lobby_players", {
+                      count: playerCount,
+                    })}
+                    title=${translateText("public_lobby.listed_lobby_players", {
+                      count: playerCount,
+                    })}
+                    class="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-1 text-xs font-bold tabular-nums text-emerald-300"
+                  >
+                    <span
+                      class="size-1.5 rounded-full bg-emerald-400"
+                      aria-hidden="true"
+                    ></span>
+                    ${playerCount}
+                  </span>`
                 : nothing
             }
-            <svg
+            <span class="flex items-center gap-0.5 rounded bg-malibu-blue py-0.5 pl-2 pr-1 text-xs font-bold uppercase tracking-wider text-white group-hover/upcoming:bg-aquarius">
+              ${
+                count > 0
+                  ? translateText("public_lobby.see_all", { count })
+                  : nothing
+              }
+              <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 20 20"
               fill="currentColor"
@@ -983,7 +1003,8 @@ export class GameModeSelector extends LitElement {
                 d="M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z"
                 clip-rule="evenodd"
               />
-            </svg>
+              </svg>
+            </span>
           </span>
         </button>
       </h2>
@@ -993,6 +1014,19 @@ export class GameModeSelector extends LitElement {
   /** Every lobby the browser lists, hosted included. */
   private advertisedLobbyCount(): number {
     return Object.values(this.lobbies?.games ?? {}).flat().length;
+  }
+
+  private advertisedPlayerCount(): number {
+    return Object.values(this.lobbies?.games ?? {})
+      .flat()
+      .reduce(
+        (total, lobby) =>
+          total +
+          (Number.isFinite(lobby.numClients)
+            ? Math.max(0, Math.floor(lobby.numClients))
+            : 0),
+        0,
+      );
   }
 
   private hostedLobbyCount(): number {

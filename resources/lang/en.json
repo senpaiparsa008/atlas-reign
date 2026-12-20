@@ -3134,7 +3134,8 @@
     "trusted_tooltip_title": "Trusted lobby",
     "trusted_unlocked": "Trusted accounts only. Your account is trusted.",
     "upcoming": "Upcoming",
-    "waiting_for_players": "Waiting for players"
+    "waiting_for_players": "Waiting for players",
+    "listed_lobby_players": "{count} players in listed lobbies"
   },
   "purchase_nudge": {
     "body": "Looks like you enjoy playing OpenFront! Please consider supporting us by making a purchase — any purchase makes you ad-free for life.",
