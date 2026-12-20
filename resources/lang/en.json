@@ -2422,7 +2422,8 @@
     "yangtzeriver": "Yangtze River",
     "yellowsea": "Yellow Sea",
     "yenisei": "Yenisei",
-    "zealandia": "Zealandia"
+    "zealandia": "Zealandia",
+    "recent": "Recent"
   },
   "map_categories": {
     "africa": "Africa",
@@ -2442,7 +2443,8 @@
     "south_america": "South America",
     "special": "Special",
     "tournament": "Tournament",
-    "world": "World"
+    "world": "World",
+    "recent": "Recently selected"
   },
   "map_component": {
     "atlas_continental": "Continental",
@@ -2461,7 +2463,8 @@
     "stat_players": "~{count} players",
     "unfavorite": "Remove from favourites",
     "zoom_in": "Zoom in",
-    "zoom_out": "Zoom out"
+    "zoom_out": "Zoom out",
+    "recent_empty": "Maps you select will appear here."
   },
   "map_description": {
     "aegean": "The sea between Greece and Anatolia with a large number of islands in between, the origin of the term archipelago. Return back in time to Ancient Greece, fight against Trojans and Spartans, and most importantly, beware the island players!",

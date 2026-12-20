@@ -44,4 +44,18 @@ describe("MapPicker", () => {
     await el.updateComplete;
     expect(el.querySelector("[data-custom-content]")).not.toBeNull();
   });
+  it("adds a selected map to the Recent tab", async () => {
+    const el = await mount();
+    (el as unknown as { handleMapSelection(map: import("@openfront/engine-api/game/GameTypes").GameMapType): void })
+      .handleMapSelection("World" as never);
+    (el as unknown as { activeTab: string }).activeTab = "recent";
+    await el.updateComplete;
+
+    const recentMap = el.querySelector("map-display") as
+      | (HTMLElement & { mapKey?: string })
+      | null;
+    expect(recentMap).not.toBeNull();
+    expect(recentMap?.mapKey).toBe("world");
+  });
+
 });

@@ -23,9 +23,10 @@ import "./AtlasMap";
 import type { MapStats } from "./MapDetails";
 import "./MapDisplay";
 import { getFavoriteMaps, starIcon, toggleFavoriteMap } from "./MapFavorites";
+import { getRecentMaps, recordRecentMap } from "./MapRecents";
 const randomMap = assetUrl("images/RandomMap.webp");
 
-type MapTab = "featured" | "all" | "atlas" | "favorites" | "custom";
+type MapTab = "featured" | "all" | "atlas" | "favorites" | "recent" | "custom";
 
 // Featured grid order: ranked maps first (1 = first), unranked alphabetical.
 const featuredMaps: MapInfo[] = listedMaps
@@ -62,6 +63,7 @@ export class MapPicker extends LitElement {
   @state() private activeTab: MapTab = "featured";
   @state() private expandedCategories: Set<string> = new Set();
   @state() private favorites: GameMapType[] = getFavoriteMaps();
+  @state() private recentMaps: GameMapType[] = getRecentMaps();
 
   createRenderRoot() {
     return this;
@@ -92,6 +94,7 @@ export class MapPicker extends LitElement {
   }
 
   private handleMapSelection(mapValue: GameMapType) {
+    this.recentMaps = recordRecentMap(mapValue);
     this.onSelectMap?.(mapValue);
   }
 
@@ -300,6 +303,25 @@ export class MapPicker extends LitElement {
     </div>`;
   }
 
+  private renderRecentTab() {
+    if (this.recentMaps.length === 0) {
+      return html`<div
+        class="w-full flex flex-col items-center justify-center gap-3 py-12 px-4 text-center rounded-xl border border-dashed border-white/10 bg-black/20"
+      >
+        <div class="text-white/30">${starIcon(false, "w-8 h-8")}</div>
+        <p class="text-sm text-white/50 leading-relaxed max-w-xs">
+          ${translateText("map_component.recent_empty")}
+        </p>
+      </div>`;
+    }
+    const recent = this.recentMaps
+      .map((recent) => maps.find((map) => map.type === recent))
+      .filter((map) => map !== undefined);
+    return html`<div class="w-full">
+      ${this.renderSectionHeading(translateText("map_categories.recent"))}
+      ${this.renderMapGrid(recent)}
+    </div>`;
+  }
   private renderAtlasTab() {
     return html`<atlas-map
       class="block"
@@ -317,6 +339,8 @@ export class MapPicker extends LitElement {
         return this.renderAtlasTab();
       case "favorites":
         return this.renderFavoritesTab();
+      case "recent":
+        return this.renderRecentTab();
       case "custom":
         if (this.customTab !== undefined) return this.customTab;
         return this.renderFeaturedTab();
@@ -427,8 +451,8 @@ export class MapPicker extends LitElement {
                     aria-label="${translateText("map.map")}"
                     class="flex-1 grid ${
                       this.customTab === undefined
-                        ? "grid-cols-4"
-                        : "grid-cols-5"
+                        ? "grid-cols-5"
+                        : "grid-cols-6"
                     } gap-1 sm:gap-2 rounded-xl border border-white/10 bg-black/20 p-1"
                   >
                     ${this.renderTabButton(
@@ -440,6 +464,10 @@ export class MapPicker extends LitElement {
                     ${this.renderTabButton(
                       "favorites",
                       translateText("map.favorites"),
+                    )}
+                    ${this.renderTabButton(
+                      "recent",
+                      translateText("map.recent"),
                     )}
                     ${
                       this.customTab === undefined
