@@ -17,12 +17,12 @@
     "nameDebug": false
   },
   "terrain": {
-    "backgroundColor": "#3c3c3c",
-    "oceanColor": "#4785b5",
-    "sandColor": "#CCCB9E",
-    "plainsColor": "#BEDC8A",
-    "highlandColor": "#DCCB9E",
-    "mountainColor": "#e6e6e6"
+    "backgroundColor": "#071522",
+    "oceanColor": "#12364B",
+    "sandColor": "#C3B58F",
+    "plainsColor": "#8FAF87",
+    "highlandColor": "#A49B82",
+    "mountainColor": "#D5DCE2"
   },
   "falloutBloom": {
     "broilSpeedCold": 0.0018,
@@ -157,10 +157,10 @@
     "highlightDimAlpha": 0.3,
     "fillDarken": 0.65,
     "borderDarken": 0.1,
-    "iconAlpha": 1.0,
-    "iconR": 1.0,
-    "iconG": 1.0,
-    "iconB": 1.0,
+    "iconAlpha": 1,
+    "iconR": 1,
+    "iconG": 1,
+    "iconB": 1,
     "iconDarken": 0
   },
   "structureLevel": {
@@ -197,9 +197,9 @@
     "veterancyPipGap": 1,
     "veterancyPipOffsetX": 1.5,
     "veterancyPipOffsetY": 3.5,
-    "veterancyR": 1.0,
+    "veterancyR": 1,
     "veterancyG": 0.84,
-    "veterancyB": 0.0
+    "veterancyB": 0
   },
   "unit": {
     "unitSize": 13,
@@ -208,7 +208,7 @@
     "angryG": 0,
     "angryB": 0,
     "hBombGlowScale": 2.2,
-    "hBombGlowR": 1.0,
+    "hBombGlowR": 1,
     "hBombGlowG": 0.72,
     "hBombGlowB": 0.15,
     "hBombGlowStrength": 0.5,
@@ -222,9 +222,9 @@
     "nameScaleCap": 3,
     "troopSizeMultiplier": 0.6,
     "outlineWidth": 1.4,
-    "outlineR": 0.0,
-    "outlineG": 0.0,
-    "outlineB": 0.0,
+    "outlineR": 0,
+    "outlineG": 0,
+    "outlineB": 0,
     "outlineUsePlayerColor": true,
     "fillUsePlayerColor": false,
     "nameShadeNation": 0.3,
@@ -348,7 +348,7 @@
   },
   "spawnOverlay": {
     "highlightRadius": 9,
-    "highlightAlpha": 1.0,
+    "highlightAlpha": 1,
     "selfMinRad": 10,
     "selfMaxRad": 30,
     "mateMinRad": 5,
@@ -358,7 +358,11 @@
     "gradientSolidEnd": 0.1
   },
   "smallPlayerGlow": {
-    "color": [1.0, 0.12, 0.1],
+    "color": [
+      1,
+      0.12,
+      0.1
+    ],
     "alpha": 0.9,
     "pulseSpeed": 0.003,
     "strength": 0.35
