@@ -868,3 +868,38 @@ desktop-nav-bar .nav-menu-item.active {
 @media (prefers-reduced-motion: reduce) {
   .atlas-brief, .atlas-brief * { animation: none !important; transition: none !important; }
 }
+
+
+/* Atlas Reign Theme Studio preview and palette-aware controls. */
+.atlas-theme-preset[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--atlas-theme-accent, #37d9d0);
+}
+
+.atlas-theme-preview {
+  background:
+    radial-gradient(
+      circle at 92% 8%,
+      color-mix(in srgb, var(--atlas-preview-accent, #37d9d0) 16%, transparent),
+      transparent 42%
+    ),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--atlas-preview-surface, #071522) 92%, white),
+      var(--atlas-preview-surface, #071522)
+    );
+}
+
+.atlas-theme-studio input[type="color"] {
+  padding: 3px;
+  min-width: 44px;
+  min-height: 38px;
+}
+
+.atlas-theme-studio input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.atlas-theme-studio input[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: 6px;
+}

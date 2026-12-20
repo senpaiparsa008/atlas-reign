@@ -108,6 +108,18 @@ export const USER_SETTINGS_CHANGED_EVENT = "event:user-settings-changed";
 // index.html reads these keys directly to set the theme class before first paint.
 const HALLOWEEN_THEME_KEY = "settings.halloweenTheme";
 const CHRISTMAS_THEME_KEY = "settings.christmasTheme";
+const ATLAS_THEME_KEY = "settings.atlasTheme";
+const ATLAS_THEME_ACCENT_KEY = "settings.atlasThemeAccent";
+const ATLAS_THEME_SURFACE_KEY = "settings.atlasThemeSurface";
+
+export type AtlasThemeId = "abyss" | "tidal" | "solaris" | "verdant" | "custom";
+
+const ATLAS_THEME_DEFAULT_ACCENT = "#37D9D0";
+const ATLAS_THEME_DEFAULT_SURFACE = "#071522";
+
+function isValidAtlasColor(value: string): boolean {
+  return /^#[0-9a-f]{6}$/i.test(value);
+}
 
 /**
  * Mixer channels. Category is a pure function of the cue name (categoryOf in
@@ -823,6 +835,47 @@ export class UserSettings {
 
   toggleChristmasTheme() {
     this.setBool(CHRISTMAS_THEME_KEY, !this.christmasTheme());
+  }
+
+  atlasTheme(): AtlasThemeId {
+    const value = this.getString(ATLAS_THEME_KEY, "abyss");
+    return ["abyss", "tidal", "solaris", "verdant", "custom"].includes(value)
+      ? (value as AtlasThemeId)
+      : "abyss";
+  }
+
+  setAtlasTheme(theme: AtlasThemeId) {
+    if (["abyss", "tidal", "solaris", "verdant", "custom"].includes(theme)) {
+      this.setString(ATLAS_THEME_KEY, theme);
+    }
+  }
+
+  atlasThemeAccent(): string {
+    const value = this.getString(
+      ATLAS_THEME_ACCENT_KEY,
+      ATLAS_THEME_DEFAULT_ACCENT,
+    );
+    return isValidAtlasColor(value) ? value : ATLAS_THEME_DEFAULT_ACCENT;
+  }
+
+  setAtlasThemeAccent(value: string) {
+    if (isValidAtlasColor(value)) {
+      this.setString(ATLAS_THEME_ACCENT_KEY, value.toUpperCase());
+    }
+  }
+
+  atlasThemeSurface(): string {
+    const value = this.getString(
+      ATLAS_THEME_SURFACE_KEY,
+      ATLAS_THEME_DEFAULT_SURFACE,
+    );
+    return isValidAtlasColor(value) ? value : ATLAS_THEME_DEFAULT_SURFACE;
+  }
+
+  setAtlasThemeSurface(value: string) {
+    if (isValidAtlasColor(value)) {
+      this.setString(ATLAS_THEME_SURFACE_KEY, value.toUpperCase());
+    }
   }
 
   nukeAllianceSafetyDuration(): number {

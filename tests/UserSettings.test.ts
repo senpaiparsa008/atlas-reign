@@ -866,3 +866,38 @@ describe("UserSettings anonymize toggle and privacy options", () => {
     expect(new UserSettings().anonymizeHideClanTagInTeams()).toBe(true);
   });
 });
+
+
+describe("UserSettings Atlas Reign theme", () => {
+  beforeEach(resetUserSettingsState);
+
+  it("defaults to the Abyss palette", () => {
+    const settings = new UserSettings();
+    expect(settings.atlasTheme()).toBe("abyss");
+    expect(settings.atlasThemeAccent()).toBe("#37D9D0");
+    expect(settings.atlasThemeSurface()).toBe("#071522");
+  });
+
+  it("persists presets and custom colors across settings instances", () => {
+    const settings = new UserSettings();
+    settings.setAtlasTheme("solaris");
+    settings.setAtlasThemeAccent("#F0B35B");
+    settings.setAtlasThemeSurface("#211A25");
+
+    const next = new UserSettings();
+    expect(next.atlasTheme()).toBe("solaris");
+    expect(next.atlasThemeAccent()).toBe("#F0B35B");
+    expect(next.atlasThemeSurface()).toBe("#211A25");
+  });
+
+  it("falls back safely when stored theme values are invalid", () => {
+    localStorage.setItem("settings.atlasTheme", "unknown");
+    localStorage.setItem("settings.atlasThemeAccent", "red");
+    localStorage.setItem("settings.atlasThemeSurface", "#123");
+
+    const settings = new UserSettings();
+    expect(settings.atlasTheme()).toBe("abyss");
+    expect(settings.atlasThemeAccent()).toBe("#37D9D0");
+    expect(settings.atlasThemeSurface()).toBe("#071522");
+  });
+});

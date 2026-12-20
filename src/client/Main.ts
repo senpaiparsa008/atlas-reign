@@ -217,6 +217,7 @@ import {
 } from "./Promotions";
 import { UsernameInput } from "./UsernameInput";
 import { UserSettings } from "./UserSettings";
+import { initializeAtlasTheme } from "./AtlasTheme";
 import "./components/BannedModal";
 import "./components/WarningModal";
 import "./components/DesktopStatusBar";
@@ -254,6 +255,8 @@ import "./styles/core/typography.css";
 import "./styles/core/variables.css";
 import "./styles/layout/container.css";
 import "./styles/layout/header.css";
+
+initializeAtlasTheme();
 
 type RampUserProfile = { format: "UUP1"; heid: { sha256: string } };
 

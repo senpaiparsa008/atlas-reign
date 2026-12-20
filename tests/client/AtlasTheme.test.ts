@@ -1,0 +1,52 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it } from "vitest";
+import {
+  applyAtlasTheme,
+  initializeAtlasTheme,
+} from "../../src/client/AtlasTheme";
+import { UserSettings } from "../../src/client/UserSettings";
+
+afterEach(() => {
+  document.documentElement.removeAttribute("style");
+  delete document.documentElement.dataset.atlasTheme;
+  document.querySelectorAll("o-modal").forEach((modal) => {
+    (modal as HTMLElement).removeAttribute("style");
+  });
+  localStorage.clear();
+  const statics = UserSettings as unknown as {
+    cache: Map<string, string | null>;
+    playerId: string | null;
+  };
+  statics.cache.clear();
+  statics.playerId = null;
+});
+
+describe("Atlas Reign theme application", () => {
+  it("applies the selected palette to the page and modal hosts", () => {
+    const modal = document.createElement("o-modal") as HTMLElement;
+    document.body.appendChild(modal);
+
+    applyAtlasTheme("solaris", "#F0B35B", "#211A25");
+
+    expect(document.documentElement.style.getPropertyValue("--color-malibu-blue")).toBe("#F0B35B");
+    expect(document.documentElement.style.getPropertyValue("--color-deep-navy")).toBe("#211A25");
+    expect(modal.style.getPropertyValue("--color-malibu-blue")).toBe("#F0B35B");
+    expect(modal.style.getPropertyValue("--color-deep-navy")).toBe("#211A25");
+    expect(document.documentElement.dataset.atlasTheme).toBe("solaris");
+
+    modal.remove();
+  });
+
+  it("restores the saved theme during client initialization", () => {
+    const settings = new UserSettings();
+    settings.setAtlasTheme("verdant");
+    settings.setAtlasThemeAccent("#69D49B");
+    settings.setAtlasThemeSurface("#0B201A");
+
+    initializeAtlasTheme();
+
+    expect(document.documentElement.dataset.atlasTheme).toBe("verdant");
+    expect(document.documentElement.style.getPropertyValue("--color-malibu-blue")).toBe("#69D49B");
+    expect(document.documentElement.style.getPropertyValue("--color-surface")).toBe("#0B201A");
+  });
+});

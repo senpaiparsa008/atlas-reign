@@ -10,6 +10,7 @@ import {
 // oxlint-disable-next-line import/no-duplicates -- Required custom-element registration.
 import "./components/baseComponents/setting/SettingKeybind";
 import "./components/CrowdControlSettings";
+import "./components/AtlasThemeStudio";
 import { SettingKeybind } from "./components/baseComponents/setting/SettingKeybind";
 import "./components/baseComponents/setting/SettingNumber";
 // This type is erased at runtime; retain the import to register the setting.
@@ -836,6 +837,7 @@ export class UserSettingModal extends BaseModal {
       tabs: [
         { key: "gameplay", label: translateText("user_setting.tab_gameplay") },
         { key: "graphics", label: translateText("user_setting.tab_graphics") },
+        { key: "theme", label: translateText("user_setting.tab_theme") },
         // Desktop only, and only on a shell that actually exposes the display
         // bridge. isDesktopShell() is documentation — desktopDisplay() is
         // already null everywhere it is false — and the second condition is
@@ -945,6 +947,9 @@ export class UserSettingModal extends BaseModal {
         break;
       case "graphics":
         body = this.renderGraphicsSettings();
+        break;
+      case "theme":
+        body = html`<atlas-theme-studio></atlas-theme-studio>`;
         break;
       case "display":
         body = this.renderDisplaySettings();
