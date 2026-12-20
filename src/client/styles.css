@@ -1180,3 +1180,42 @@ body.in-game .hud-panel {
     --atlas-glass-blur: 4px;
   }
 }
+
+
+/* Atlas Reign — theme-aware hover feedback */
+:root {
+  --atlas-hover-accent: var(--atlas-theme-accent, #35c5bd);
+  --atlas-hover-glow: color-mix(in srgb, var(--atlas-hover-accent) 32%, transparent);
+}
+
+#page-play :is(button, [role="button"], a),
+o-modal :is(button, [role="button"], a) {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+#page-play :is(button, [role="button"], a):not(:disabled):hover,
+o-modal :is(button, [role="button"], a):not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--atlas-hover-accent) 62%, white 18%);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--atlas-hover-accent) 28%, transparent),
+    0 0 18px var(--atlas-hover-glow);
+}
+
+#page-play :is(button, [role="button"], a):not(:disabled):focus-visible,
+o-modal :is(button, [role="button"], a):not(:disabled):focus-visible {
+  outline: 2px solid var(--atlas-hover-accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--atlas-hover-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-play :is(button, [role="button"], a),
+  o-modal :is(button, [role="button"], a) {
+    transition: none;
+  }
+}
