@@ -3107,6 +3107,7 @@
     "custom_tooltip_title": "This is a player-created lobby",
     "invite_friends": "Invite Friends",
     "join_timeout": "You didn't enter the game in time.",
+    "listed_lobby_players": "{count} players in listed lobbies",
     "notify_armed": "Alert on: a sound will play when your game starts",
     "notify_off": "Play a sound when the game starts",
     "notify_on": "Game start alert is on",
@@ -3134,8 +3135,7 @@
     "trusted_tooltip_title": "Trusted lobby",
     "trusted_unlocked": "Trusted accounts only. Your account is trusted.",
     "upcoming": "Upcoming",
-    "waiting_for_players": "Waiting for players",
-    "listed_lobby_players": "{count} players in listed lobbies"
+    "waiting_for_players": "Waiting for players"
   },
   "purchase_nudge": {
     "body": "Looks like you enjoy playing OpenFront! Please consider supporting us by making a purchase — any purchase makes you ad-free for life.",

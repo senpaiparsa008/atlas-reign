@@ -379,6 +379,7 @@ describe("GameModeSelector Click-Lock & In-Lobby State", () => {
       expect(modal.open).toHaveBeenCalledTimes(1);
     },
   );
+
   it("shows and updates the player total across listed lobbies", async () => {
     const badge = selector!.querySelector("[data-lobby-player-count]");
     expect(badge?.textContent?.trim()).toBe("10");
@@ -406,5 +407,4 @@ describe("GameModeSelector Click-Lock & In-Lobby State", () => {
       selector!.querySelector("[data-lobby-player-count]")?.textContent?.trim(),
     ).toBe("17");
   });
-
 });
