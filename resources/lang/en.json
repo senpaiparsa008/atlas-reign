@@ -2810,7 +2810,11 @@
     "target": "Target",
     "trading": "Trading",
     "traitor": "Traitor",
-    "troops": "Troops"
+    "troops": "Troops",
+    "rail_economy": "Rail economy",
+    "rail_supply": "Factory supply",
+    "rail_demand": "City and port demand",
+    "rail_economy_hint": "Totals for this player's rail-connected buildings. Each connected rail market is priced separately."
   },
   "player_profile": {
     "current_run": "Current run",

@@ -10,6 +10,7 @@ import {
 } from "@openfront/engine-api/StatsSchemas";
 import { TradeShipExecution } from "@openfront/engine/execution/TradeShipExecution";
 import { Game, Player, Unit } from "@openfront/engine/game/Game";
+import { Cluster, TrainStation } from "@openfront/engine/game/TrainStation";
 import { PathStatus } from "@openfront/engine/pathfinding/types";
 import { setup } from "../../util/Setup";
 import { executeTicks } from "../../util/utils";
@@ -94,6 +95,8 @@ describe("TradeShipExecution", () => {
       id: vi.fn(() => 101),
       tile: vi.fn(() => 10),
       owner: vi.fn(() => origOwner),
+      type: vi.fn(() => UnitType.Port),
+      level: vi.fn(() => 1),
       isActive: vi.fn(() => true),
       isUnderConstruction: vi.fn(() => false),
       isMarkedForDeletion: vi.fn(() => false),
@@ -103,6 +106,8 @@ describe("TradeShipExecution", () => {
       id: vi.fn(() => 102),
       tile: vi.fn(() => 100),
       owner: vi.fn(() => dstOwner),
+      type: vi.fn(() => UnitType.Port),
+      level: vi.fn(() => 1),
       isActive: vi.fn(() => true),
       isUnderConstruction: vi.fn(() => false),
       isMarkedForDeletion: vi.fn(() => false),
@@ -195,6 +200,44 @@ describe("TradeShipExecution", () => {
     // A normal arrival is trade, not piracy.
     expect(origOwner.addPiracyGold).not.toHaveBeenCalled();
     expect(dstOwner.addPiracyGold).not.toHaveBeenCalled();
+  });
+
+  it("applies the combined origin and destination rail markets to sea trade", () => {
+    vi.spyOn(game.config(), "tradeShipGold").mockReturnValue(1_000n);
+
+    const factoryUnit = {
+      type: vi.fn(() => UnitType.Factory),
+      level: vi.fn(() => 1),
+      isActive: vi.fn(() => true),
+      isUnderConstruction: vi.fn(() => false),
+    } as any;
+    const sourceStation = new TrainStation(game, srcPort);
+    const factoryStation = new TrainStation(game, factoryUnit);
+    const destinationStation = new TrainStation(game, dstPort);
+
+    // The sea route connects two separate rail markets: a balanced origin
+    // market and a destination port whose demand is not yet locally supplied.
+    const originCluster = new Cluster();
+    originCluster.addStations(new Set([sourceStation, factoryStation]));
+    const destinationCluster = new Cluster();
+    destinationCluster.addStation(destinationStation);
+
+    const manager = game.railNetwork().stationManager();
+    manager.addStation(sourceStation);
+    manager.addStation(factoryStation);
+    manager.addStation(destinationStation);
+
+    tradeShipExecution["pathFinder"] = {
+      next: vi.fn(() => ({ status: PathStatus.COMPLETE, node: 32 })),
+      findPath: vi.fn((from: number) => [from]),
+      pathForTraversal: vi.fn(() => [32]),
+    } as any;
+
+    tradeShipExecution.tick(1);
+
+    // Combined supply = 2, demand = 4, so the 5% scarcity adjustment pays 1,025.
+    expect(origOwner.addGold).toHaveBeenCalledWith(1_025n, srcPort.tile());
+    expect(dstOwner.addGold).toHaveBeenCalledWith(1_025n, dstPort.tile());
   });
 
   it("should count captured-ship payout as piracy revenue only", () => {

@@ -10,6 +10,8 @@ import {
 import { findClosestBy } from "@openfront/engine-lib/Util";
 import { z } from "zod";
 import { Execution, Game, Player, Unit } from "../game/Game";
+import { applyRailMarketModifier } from "../game/RailMarket";
+import { Cluster, TrainStation } from "../game/TrainStation";
 import { WaterPathFinder } from "../pathfinding/PathFinder";
 import { PathStatus } from "../pathfinding/types";
 import { execSnapshotType } from "../snapshot/ExecutionSnapshot";
@@ -180,12 +182,40 @@ export class TradeShipExecution implements Execution {
     }
   }
 
+  /**
+   * Sea routes join the rail markets attached to their origin and destination
+   * ports. A port without a rail station contributes no extra market data.
+   */
+  private marketStations(): TrainStation[] {
+    const stationManager = this.mg.railNetwork().stationManager();
+    const clusters = new Set<Cluster>();
+
+    for (const port of [this.srcPort, this._dstPort]) {
+      const station = stationManager.findStation(port);
+      const cluster = station?.getCluster();
+      if (cluster !== null && cluster !== undefined) clusters.add(cluster);
+    }
+
+    const stations = new Set<TrainStation>();
+    for (const cluster of clusters) {
+      for (const station of cluster.stations) stations.add(station);
+    }
+    return [...stations];
+  }
+
   private complete() {
     this.active = false;
     this.tradeShip!.delete(false);
-    const gold = this.mg
+    const baseGold = this.mg
       .config()
       .tradeShipGold(this.tilesTraveled, this.tradeShip!.owner());
+    // Captured-ship rewards remain piracy rewards; only normal trade routes
+    // and ships recovered by their original owner use market pricing.
+    const isPiracyPayout =
+      this.wasCaptured && this.tradeShip!.owner() !== this.origOwner;
+    const gold = isPiracyPayout
+      ? baseGold
+      : applyRailMarketModifier(baseGold, this.marketStations());
 
     if (this.wasCaptured && this.tradeShip!.owner() === this.origOwner) {
       // Retaken by its original owner: the payout stands, but nobody pirated it.

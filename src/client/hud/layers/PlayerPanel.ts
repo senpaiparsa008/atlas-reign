@@ -6,9 +6,11 @@ import {
   PlayerProfile,
   PlayerType,
   Relation,
+  UnitType,
 } from "@openfront/engine-api/game/GameTypes";
 import { Emoji, flattenedEmojiTable } from "@openfront/engine-api/Schemas";
 import { renderNumber, renderTroops } from "@openfront/engine-lib/Format";
+import { calculateRailMarketCapacity } from "@openfront/engine/game/RailMarket";
 import type { UserMeResponse } from "@openfront/shared/ApiSchemas";
 import { assetUrl } from "@openfront/shared/AssetUrls";
 import type { Cosmetics } from "@openfront/shared/CosmeticSchemas";
@@ -971,6 +973,61 @@ export class PlayerPanel extends LitElement implements Controller {
           }
         </div>
       </div>
+
+      ${this.renderRailEconomy(other)}
+    `;
+  }
+
+  /**
+   * Aggregate the structures this player owns that participate in the rail
+   * system. The live payout is still priced per connected cluster.
+   */
+  private renderRailEconomy(player: PlayerView) {
+    const stations = player
+      .units(UnitType.Factory, UnitType.City, UnitType.Port)
+      .filter((unit) => unit.hasTrainStation());
+
+    if (stations.length === 0) return html``;
+
+    const capacity = calculateRailMarketCapacity(
+      stations.map((unit) => ({
+        unit,
+        isActive: () => unit.isActive(),
+      })),
+    );
+
+    return html`
+      <section class="mt-3 rounded-lg border border-white/10 bg-white/5 p-3">
+        <div class="mb-2 flex items-center justify-between">
+          <span class="text-sm font-semibold text-zinc-100">
+            ${translateText("player_panel.rail_economy")}
+          </span>
+          <span class="text-xs tabular-nums text-white/55">
+            ${stations.length}
+          </span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="rounded-md bg-white/5 px-2.5 py-2">
+            <div class="text-xs text-white/60">
+              ${translateText("player_panel.rail_supply")}
+            </div>
+            <div class="mt-1 text-lg font-bold tabular-nums text-emerald-300">
+              ${renderNumber(capacity.supply)}
+            </div>
+          </div>
+          <div class="rounded-md bg-white/5 px-2.5 py-2">
+            <div class="text-xs text-white/60">
+              ${translateText("player_panel.rail_demand")}
+            </div>
+            <div class="mt-1 text-lg font-bold tabular-nums text-sky-300">
+              ${renderNumber(capacity.demand)}
+            </div>
+          </div>
+        </div>
+        <p class="mt-2 text-[11px] leading-relaxed text-white/45">
+          ${translateText("player_panel.rail_economy_hint")}
+        </p>
+      </section>
     `;
   }
 
