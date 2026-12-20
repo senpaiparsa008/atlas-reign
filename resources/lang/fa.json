@@ -1577,7 +1577,9 @@
     "territory_alpha_desc": "میزان کدری پرکردن قلمرو (هرچه کمتر باشد، زمین بیشتر دیده می‌شود)",
     "territory_alpha_label": "کدری قلمرو",
     "territory_sat_desc": "میزان غلظت رنگ‌های پرکردن قلمرو (هرچه کمتر باشد، رنگ‌ها ملایم‌تر می‌شوند)",
-    "territory_sat_label": "اشباع رنگ قلمرو"
+    "territory_sat_label": "اشباع رنگ قلمرو",
+    "preset_atlas_classic": "اطلس کلاسیک",
+    "preset_atlas_classic_desc": "نقشه آشنای OpenFront با رنگ قلمروهای خواناتر و خطوط شبکه ملایم‌تر."
   },
   "heads_up_message": {
     "choose_spawn": "یک مکان شروع انتخاب کنید",
