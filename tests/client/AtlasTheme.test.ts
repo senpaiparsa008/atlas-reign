@@ -38,10 +38,14 @@ describe("Atlas Reign theme application", () => {
       document.documentElement.style.getPropertyValue("--primaryColorHover"),
     ).toBe("#F0B35B");
     expect(
-      document.documentElement.style.getPropertyValue("--shadow-malibu-blue-pill"),
+      document.documentElement.style.getPropertyValue(
+        "--shadow-malibu-blue-pill",
+      ),
     ).toContain("rgba(240, 179, 91, 0.35)");
     expect(
-      document.documentElement.style.getPropertyValue("--shadow-lobby-card-hover"),
+      document.documentElement.style.getPropertyValue(
+        "--shadow-lobby-card-hover",
+      ),
     ).toContain("#F0B35B");
     expect(modal.style.getPropertyValue("--color-malibu-blue")).toBe("#F0B35B");
     expect(modal.style.getPropertyValue("--color-deep-navy")).toBe("#211A25");
