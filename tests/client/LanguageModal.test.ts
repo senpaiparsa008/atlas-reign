@@ -9,9 +9,10 @@ vi.mock("../../src/client/Utils", () => ({
 import { LanguageModal } from "../../src/client/LanguageModal";
 
 describe("language coverage", () => {
-  it("has a percentage for every language except English", () => {
+  it("lists only English and Persian, with coverage for Persian", () => {
     const codes = metadata.map((l) => l.code).filter((c) => c !== "en");
-    expect(Object.keys(__LANG_COVERAGE__).sort()).toEqual(codes.sort());
+    expect(codes).toEqual(["en", "fa"]);
+    expect(Object.keys(__LANG_COVERAGE__)).toEqual(["fa"]);
     for (const percent of Object.values(__LANG_COVERAGE__)) {
       expect(Number.isInteger(percent)).toBe(true);
       expect(percent).toBeGreaterThanOrEqual(0);
@@ -31,7 +32,7 @@ describe("language-modal", () => {
     }
     el = document.createElement("language-modal") as LanguageModal;
     el.inline = true;
-    el.languageList = ["en", "fr"].map((code) => {
+    el.languageList = ["en", "fa"].map((code) => {
       const { native, en, svg } = metadata.find((l) => l.code === code)!;
       return { code, native, en, svg };
     });
@@ -44,7 +45,7 @@ describe("language-modal", () => {
     expect(buttons).toHaveLength(2);
     expect(buttons[0].textContent).not.toContain("select_lang.translated");
     expect(buttons[1].textContent).toContain(
-      `select_lang.translated {"percent":${__LANG_COVERAGE__.fr}}`,
+      `select_lang.translated {"percent":${__LANG_COVERAGE__.fa}}`,
     );
   });
 });

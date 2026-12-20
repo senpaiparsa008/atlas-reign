@@ -6,8 +6,7 @@ import { desktopSteamLocale } from "./DesktopShell";
 // oxlint-disable-next-line import/no-duplicates -- Required custom-element registration.
 import "./LanguageModal";
 import { LanguageModal } from "./LanguageModal";
-import { all, on, whileConnected } from "./Lifecycle";
-import { formatDebugTranslation } from "./Utils";
+import { on, whileConnected } from "./Lifecycle";
 
 import en from "../../resources/lang/en.json";
 import metadata from "../../resources/lang/metadata.json";
@@ -25,10 +24,8 @@ export class LangSelector extends LitElement {
   @state() public defaultTranslations: Record<string, string> | undefined;
   @state() public currentLang: string = "en";
   @state() private languageList: any[] = [];
-  @state() private debugMode: boolean = false;
   @state() isVisible = true;
 
-  private debugKeyPressed: boolean = false;
   private languageMetadata: LanguageMetadata[] = metadata;
   private languageCache = new Map<string, Record<string, string>>();
   private langRequestVersion = 0;
@@ -40,15 +37,7 @@ export class LangSelector extends LitElement {
   constructor() {
     super();
     whileConnected(this, () =>
-      all(
-        on(window, "language-selected", this.handleLanguageSelected),
-        on(window, "keydown", (e) => {
-          if (e.key?.toLowerCase() === "t") this.debugKeyPressed = true;
-        }),
-        on(window, "keyup", (e) => {
-          if (e.key?.toLowerCase() === "t") this.debugKeyPressed = false;
-        }),
-      ),
+      on(window, "language-selected", this.handleLanguageSelected),
     );
   }
 
@@ -65,7 +54,6 @@ export class LangSelector extends LitElement {
 
   private getClosestSupportedLang(lang: string): string {
     if (!lang) return "en";
-    if (lang === "debug") return "debug";
     const supported = new Set(this.languageMetadata.map((entry) => entry.code));
     if (supported.has(lang)) return lang;
 
@@ -83,29 +71,8 @@ export class LangSelector extends LitElement {
   }
 
   /**
-   * The locale to default to when the player has never chosen one.
-   *
-   * On the Steam desktop build the shell reports the locale the player's Steam
-   * is set to, which is a better signal than navigator.language -- there the
-   * OS locale, which ignores Steam entirely.
-   *
-   * But only when Steam actually said something. Steam offers about thirty UI
-   * languages and we ship forty, and English is ALSO Steam's fallback for a
-   * language it cannot express: a player whose system is Estonian cannot have
-   * Estonian Steam, so theirs reports English. "The player wants English" and
-   * "Steam has no way to say what this player reads" are the same answer, so
-   * an answer that lands on English is treated as no answer and the OS locale
-   * decides -- which is what this did before Steam was consulted at all.
-   *
-   * Tested on the RESOLVED language rather than the raw tag, so a Steam
-   * language we ship no translation for (Thai, Romanian, Norwegian) counts as
-   * uninformative for the same reason and by the same path.
-   *
-   * The case this deliberately gets wrong: someone who genuinely wants English
-   * while their system is German now gets German. That is exactly what they
-   * got before the shell reported anything, so it is an old imperfection left
-   * standing rather than a new one -- and the in-game picker settles it for
-   * good, because a saved choice outranks both of these.
+   * Choose Persian when the operating system or Steam is set to Persian;
+   * otherwise use English. A saved in-game choice takes precedence.
    */
   private defaultLocale(): string {
     const osLocale = navigator.language;
@@ -150,12 +117,6 @@ export class LangSelector extends LitElement {
     const cached = this.languageCache.get(lang);
     if (cached) return cached;
 
-    if (lang === "debug") {
-      const empty: Record<string, string> = {};
-      this.languageCache.set(lang, empty);
-      return empty;
-    }
-
     if (lang === "en") {
       const flat = flattenTranslations(en);
       this.languageCache.set(lang, flat);
@@ -180,72 +141,23 @@ export class LangSelector extends LitElement {
   }
 
   private async loadLanguageList() {
-    try {
-      let list: any[] = [];
-
-      const browserLang = new Intl.Locale(navigator.language).language;
-
-      let debugLang: any = null;
-      if (this.debugKeyPressed || this.currentLang === "debug") {
-        debugLang = {
-          code: "debug",
-          native: "Debug",
-          en: "Debug",
-          svg: "xx",
-        };
-        this.debugMode = true;
-      }
-
-      for (const langData of this.languageMetadata) {
-        if (langData.code === "debug" && !debugLang) continue;
-        list.push({
-          code: langData.code,
-          native: langData.native,
-          en: langData.en,
-          svg: langData.svg,
-        });
-      }
-
-      const currentLangEntry = list.find((l) => l.code === this.currentLang);
-      const browserLangEntry =
-        browserLang !== this.currentLang && browserLang !== "en"
-          ? list.find((l) => l.code === browserLang)
-          : undefined;
-      const englishEntry =
-        this.currentLang !== "en"
-          ? list.find((l) => l.code === "en")
-          : undefined;
-
-      list = list.filter(
-        (l) =>
-          l.code !== this.currentLang &&
-          l.code !== browserLang &&
-          l.code !== "en" &&
-          l.code !== "debug",
-      );
-
-      list.sort((a, b) => a.en.localeCompare(b.en));
-
-      const finalList: any[] = [];
-      if (currentLangEntry) finalList.push(currentLangEntry);
-      if (englishEntry) finalList.push(englishEntry);
-      if (browserLangEntry) finalList.push(browserLangEntry);
-      finalList.push(...list);
-      if (debugLang) finalList.push(debugLang);
-
-      this.languageList = finalList;
-    } catch (err) {
-      console.warn("Failed to load language list:", err);
-    }
+    // Metadata contains exactly the languages Atlas Reign ships.
+    this.languageList = this.languageMetadata.map((language) => ({
+      code: language.code,
+      native: language.native,
+      en: language.en,
+      svg: language.svg,
+    }));
   }
 
   private async changeLanguage(lang: string) {
+    const supportedLang = this.getClosestSupportedLang(lang);
     const requestVersion = ++this.langRequestVersion;
-    localStorage.setItem("lang", lang);
-    const translations = await this.loadLanguage(lang);
+    localStorage.setItem("lang", supportedLang);
+    const translations = await this.loadLanguage(supportedLang);
     if (requestVersion !== this.langRequestVersion) return;
     this.translations = translations;
-    this.currentLang = lang;
+    this.currentLang = supportedLang;
     this.applyTranslation();
   }
 
@@ -363,10 +275,6 @@ export class LangSelector extends LitElement {
     key: string,
     params: Record<string, string | number> = {},
   ): string {
-    if (this.currentLang === "debug") {
-      return formatDebugTranslation(key, params);
-    }
-
     let text: string | undefined;
     if (this.translations && key in this.translations) {
       text = this.translations[key];
@@ -386,7 +294,6 @@ export class LangSelector extends LitElement {
   }
 
   private async openModal() {
-    this.debugMode = this.debugKeyPressed;
     await this.loadLanguageList();
 
     const languageModal = document.getElementById(
@@ -410,20 +317,13 @@ export class LangSelector extends LitElement {
     if (!this.isVisible) {
       return html``;
     }
-    const currentLang =
-      this.languageList.find((l) => l.code === this.currentLang) ??
-      (this.currentLang === "debug"
-        ? {
-            code: "debug",
-            native: "Debug",
-            en: "Debug",
-            svg: "xx",
-          }
-        : {
-            native: "English",
-            en: "English",
-            svg: "uk_us_flag",
-          });
+    const currentLang = this.languageList.find(
+      (language) => language.code === this.currentLang,
+    ) ?? {
+      native: "English",
+      en: "English",
+      svg: "uk_us_flag",
+    };
 
     return html`
       <button

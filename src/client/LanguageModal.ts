@@ -46,17 +46,13 @@ export class LanguageModal extends BaseModal {
         >
           ${this.languageList.map((lang) => {
             const isActive = this.currentLang === lang.code;
-            const isDebug = lang.code === "debug";
-            // English and debug have no entry.
+            // English is the built-in fallback and has no coverage entry.
             const coverage: number | undefined = __LANG_COVERAGE__[lang.code];
 
             let buttonClasses =
               "relative group rounded-xl border transition-all duration-200 flex items-center p-3 gap-3 w-full cursor-pointer";
 
-            if (isDebug) {
-              buttonClasses +=
-                " animate-pulse font-bold text-white border-2 border-dashed border-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.2)] bg-gradient-to-r from-red-600 via-yellow-600 via-green-600 via-blue-600 to-purple-600";
-            } else if (isActive) {
+            if (isActive) {
               buttonClasses += " bg-malibu-blue/20 border-malibu-blue/50";
             } else {
               buttonClasses +=
