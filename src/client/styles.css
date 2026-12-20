@@ -903,3 +903,50 @@ desktop-nav-bar .nav-menu-item.active {
   border: 0;
   border-radius: 6px;
 }
+
+
+/* Atlas Reign — in-match command HUD skin.
+   Visual-only overrides: game state, hit targets, layout and event flow remain
+   owned by the original OpenFront components. */
+body.in-game #game-bottom-hud .hud-panel,
+body.in-game #game-right-hud .hud-panel,
+body.in-game player-info-overlay .hud-panel {
+  border: 1px solid color-mix(in srgb, var(--color-malibu-blue) 28%, transparent);
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--color-surface) 94%, white 6%),
+      var(--color-surface)
+    );
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.28),
+    inset 0 1px rgba(255, 255, 255, 0.055);
+}
+
+body.in-game #game-bottom-hud .hud-panel {
+  border-top-color: color-mix(in srgb, var(--color-malibu-blue) 42%, transparent);
+}
+
+body.in-game #game-bottom-hud .hud-panel :is(button, [role="button"]):focus-visible,
+body.in-game #game-right-hud :is(button, [role="button"]):focus-visible,
+body.in-game player-info-overlay :is(button, [role="button"]):focus-visible {
+  outline: 2px solid var(--color-aquarius);
+  outline-offset: 2px;
+}
+
+body.in-game #game-bottom-hud .hud-panel :is(button, [role="button"]):not(:disabled):active,
+body.in-game #game-right-hud :is(button, [role="button"]):not(:disabled):active {
+  filter: brightness(1.12);
+}
+
+body.in-game .unit-display-root {
+  border-color: color-mix(in srgb, var(--color-malibu-blue) 24%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.in-game #game-bottom-hud .hud-panel,
+  body.in-game #game-right-hud .hud-panel,
+  body.in-game player-info-overlay .hud-panel {
+    transition: none !important;
+  }
+}
