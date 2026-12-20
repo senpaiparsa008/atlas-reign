@@ -132,11 +132,6 @@
               dispatchEvent(new PointerEvent("pointerdown"));
             }
           },
-          commercialBreak: function (args, id) {
-            return PokiSDK.commercialBreak(function () {
-              reply({ ofPoki: true, id: id, event: "commercialBreakStart" });
-            });
-          },
           shareableURL: function (args) {
             return PokiSDK.shareableURL(args[0]);
           },
