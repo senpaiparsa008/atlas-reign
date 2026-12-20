@@ -86,8 +86,12 @@
 }
 
 /* Match the in-game HUD surface; opacity affects the surface, not the controls. */
-.graphics-panel-surface {
-  background-color: var(--color-hud-panel);
+ .graphics-panel-surface {
+  background-color: color-mix(
+    in srgb,
+    var(--color-hud-panel),
+    var(--atlas-theme-accent, transparent) var(--atlas-panel-tint, 0%)
+  );
   border-color: var(--color-hud-line);
   backdrop-filter: var(--hud-backdrop, blur(var(--backdrop-blur-hud)));
   box-shadow: var(--shadow-hud-panel);
