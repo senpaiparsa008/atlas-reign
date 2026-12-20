@@ -1828,7 +1828,37 @@
     "troops": "سربازان",
     "type": "نوع",
     "warships": "کشتی های جنگی",
-    "configure_columns": "پیکربندی ستون‌ها"
+    "configure_columns": "پیکربندی ستون‌ها",
+    "columns_hint": "برای نمایش یا پنهان‌کردن ستون‌ها کلیک راست کنید",
+    "desc_goldIncomePerMin": "مقدار طلای به‌دست‌آمده در هر دقیقه از همه منابع، با میانگین‌گیری در 2 دقیقه",
+    "desc_maxtroops": "بیشترین تعداد نیروهایی که می‌توانند نگه دارند. این مقدار با افزایش قلمرو و شهرها بیشتر می‌شود.",
+    "desc_owned": "سهم از خشکی نقشه",
+    "desc_piracyGoldPerMin": "طلای به‌دست‌آمده در هر دقیقه از تصرف کشتی‌های تجاری، با میانگین‌گیری در 2 دقیقه",
+    "desc_playerType": "بازیکن، ملت (کشور تحت کنترل هوش مصنوعی) یا قبیله (ربات)",
+    "desc_shipTradeGoldPerMin": "طلای به‌دست‌آمده در هر دقیقه از کشتی‌های تجاری، با میانگین‌گیری در 2 دقیقه",
+    "desc_trainTradeGoldPerMin": "طلای به‌دست‌آمده در هر دقیقه از قطارها، با میانگین‌گیری در 2 دقیقه",
+    "fewer_rows": "ردیف‌های کمتر",
+    "group_diplomacy": "دیپلماسی",
+    "group_economy": "اقتصاد",
+    "group_identity": "هویت",
+    "group_military": "نظامی",
+    "group_rows": "ردیف‌ها",
+    "group_units": "واحدها",
+    "mark_ally": "متحد شما",
+    "mark_attacking_you": "در حال حمله به شما",
+    "mark_disconnected": "قطع ارتباط",
+    "mark_embargo": "تحریم علیه شما",
+    "mark_traitor": "خائن",
+    "more_rows": "ردیف‌های بیشتر",
+    "players_alive": "بازیکنان باقی‌مانده",
+    "players_table": "بازیکنان",
+    "rows": "تعداد ردیف‌های نمایش‌داده‌شده",
+    "rows_auto": "خودکار",
+    "settings": "تنظیمات جدول رتبه‌بندی",
+    "show_neighbours": "بازیکنان هم‌رتبه با خود را نمایش بده",
+    "teams_table": "تیم‌ها",
+    "trend_down": "در 30 ثانیه گذشته پایین‌تر آمده",
+    "trend_up": "در 30 ثانیه گذشته بالاتر رفته"
   },
   "leaderboard_modal": {
     "clan": "کلن",
@@ -2422,7 +2452,12 @@
     "rail_economy": "اقتصاد ریلی",
     "rail_supply": "عرضهٔ کارخانه‌ها",
     "rail_demand": "تقاضای شهرها و بندرها",
-    "rail_economy_hint": "مجموع ساختمان‌های ریلی متعلق به این بازیکن است؛ بازار هر شبکهٔ متصل جداگانه محاسبه می‌شود."
+    "rail_economy_hint": "مجموع ساختمان‌های ریلی متعلق به این بازیکن است؛ بازار هر شبکهٔ متصل جداگانه محاسبه می‌شود.",
+    "cooldown": "{action} (در حالت انتظار)",
+    "get_the_look": "دریافت این ظاهر",
+    "get_the_look_hint": "ظاهر {name} را ذخیره کنید تا پس از بازی بخرید",
+    "look_saved": "ذخیره شد",
+    "look_saved_hint": "ظاهر {name} برای خرید پس از بازی ذخیره شده است. برای حذف آن کلیک کنید"
   },
   "player_profile": {
     "current_run": "دور فعلی",
@@ -2582,7 +2617,10 @@
     "spectating": "در حال تماشا! در حال بارگذاری بازی...",
     "starting_gold": "طلای اولیه",
     "title": "پیوستن به لابی خصوصی",
-    "version_mismatch": "این بازی با نسخه‌ای متفاوت ساخته شده است. امکان پیوستن وجود ندارد."
+    "version_mismatch": "این بازی با نسخه‌ای متفاوت ساخته شده است. امکان پیوستن وجود ندارد.",
+    "clan_team_full": "ظرفیت تیم قبیله شما تکمیل است. اگر جای خالی ایجاد شود، به‌طور خودکار به تیم اضافه می‌شوید.",
+    "clan_team_promoted": "یک جای خالی ایجاد شد؛ اکنون در حال بازی هستید!",
+    "listing_crowd_control_enabled": "برای نمایش عمومی لابی، قابلیت Crowd Control را خاموش کنید."
   },
   "profile_card": {
     "lifetime_xp": "مجموع امتیاز تجربه (XP)"
@@ -2663,7 +2701,11 @@
     "xp_minus": "−{xp}",
     "xp_plus": "+{xp}",
     "xp_progress": "{current} / {next} امتیاز تجربه (XP)",
-    "xp_total": "+{xp} امتیاز تجربه (XP)"
+    "xp_total": "+{xp} امتیاز تجربه (XP)",
+    "booster_line": "+{xp} XP (تقویت‌کننده {multiplier}x)",
+    "caps_booster_line": "+{caps} Caps (تقویت‌کننده Caps با ضریب {multiplier}x)",
+    "multiplier_booster": "تقویت‌کننده XP",
+    "prestige_waiting": "از این پس XP فقط به مجموع XP تمام عمر شما اضافه می‌شود"
   },
   "public_game_modifier": {
     "compact_map": "نقشه فشرده",
@@ -2730,7 +2772,10 @@
     "trusted_tooltip_title": "لابی معتبر",
     "trusted_unlocked": "فقط حساب‌های تاییدشده. حساب شما تایید شده است.",
     "upcoming": "موارد پیش‌رو",
-    "waiting_for_players": "در انتظار برای بازیکن ها"
+    "waiting_for_players": "در انتظار برای بازیکن ها",
+    "store_row_next": "آیتم‌های بعدی",
+    "store_row_previous": "آیتم‌های قبلی",
+    "store_row_title": "از فروشگاه"
   },
   "purchase_nudge": {
     "body": "به نظر می‌رسد از بازی OpenFront لذت می‌برید! لطفاً با انجام خرید از ما حمایت کنید — هر خریدی حساب شما را برای همیشه بدون تبلیغات می‌کند.",
@@ -3638,5 +3683,36 @@
   },
   "card_preview": {
     "sample_name": "نام شما"
+  },
+  "player_card": {
+    "items": {
+      "openfront_blue": "OpenFront Blue"
+    },
+    "members_alive": "زنده",
+    "territory": "قلمرو",
+    "the_card": "کارت بازیکن",
+    "tracker_best_elo": "بهترین Elo",
+    "tracker_conquests": "تصرف‌ها",
+    "tracker_ffa_peak_rating": "بالاترین امتیاز FFA",
+    "tracker_games_played": "بازی‌ها",
+    "tracker_nukes_launched": "Nukes",
+    "tracker_peak_elo_1v1": "بالاترین امتیاز 1v1",
+    "tracker_peak_elo_2v2": "بالاترین امتیاز 2v2",
+    "tracker_win_rate": "درصد برد",
+    "tracker_wins": "پیروزی‌ها",
+    "winner": "برنده"
+  },
+  "ranked_modal": {
+    "casual_1v1": "1v1 غیررقابتی",
+    "casual_2v2": "2v2 غیررقابتی",
+    "casual_closed": "در حال حاضر بسته است",
+    "casual_open_until": "تا {time} باز است",
+    "casual_opens_in": "{time} دیگر باز می‌شود",
+    "casual_title": "بازی غیررقابتی (بدون رتبه، در ساعت‌های اوج)",
+    "season_days_left": "فصل {n}: {days} روز باقی مانده",
+    "season_running": "فصل {n}",
+    "time_utc": "{time} به وقت UTC",
+    "wait_hours_minutes": "{h} ساعت و {m} دقیقه",
+    "wait_minutes": "{m} دقیقه"
   }
 }
