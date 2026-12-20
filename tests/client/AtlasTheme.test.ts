@@ -34,7 +34,9 @@ describe("Atlas Reign theme application", () => {
     expect(
       document.documentElement.style.getPropertyValue("--color-deep-navy"),
     ).toBe("#211A25");
-    expect(modal.style.getPropertyValue("--color-malibu-blue")).toBe("#F0B35B");
+    expect(modal.style.getPropertyValue("--color-malibu-blue")).toBe(
+      "#F0B35B",
+    );
     expect(modal.style.getPropertyValue("--color-deep-navy")).toBe("#211A25");
     expect(document.documentElement.dataset.atlasTheme).toBe("solaris");
 
