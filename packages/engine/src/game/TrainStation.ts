@@ -15,6 +15,7 @@ import type {
 } from "../snapshot/SnapshotContext";
 import { Game, Player, Unit } from "./Game";
 import { Railroad } from "./Railroad";
+import { applyRailMarketModifier } from "./RailMarket";
 
 /**
  * Handle train stops at various station types
@@ -31,13 +32,19 @@ class TradeStationStopHandler implements TrainStopHandler {
   ): void {
     const stationOwner = station.unit.owner();
     const trainOwner = trainExecution.owner();
-    const gold = mg
+    const baseGold = mg
       .config()
       .trainGold(
         rel(trainOwner, stationOwner),
         trainExecution.tradeStopsVisited(),
         trainOwner,
       );
+    // The connected rail cluster is the local market; no extra state needs
+    // to be persisted because capacity is derived from its live stations.
+    const gold = applyRailMarketModifier(
+      baseGold,
+      station.getCluster()?.stations ?? [],
+    );
     // Share revenue with the station owner if it's not the current player
     if (trainOwner !== stationOwner) {
       stationOwner.addGold(gold, station.tile());
