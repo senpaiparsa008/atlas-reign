@@ -50,7 +50,7 @@ describe("Persian locale coverage", () => {
       const persianText = persian[key];
       if (persianText === undefined) continue;
       const variables = (text: string) =>
-        [...text.matchAll(/\\{([a-zA-Z_][\\w]*)/g)]
+        [...text.matchAll(/\{([a-zA-Z_][\w]*)/g)]
           .map((match) => match[1])
           .sort();
 
