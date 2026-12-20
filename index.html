@@ -32,92 +32,16 @@
         opacity: 0;
       }
 
-      /* iOS safe area support. Playwire's site stylesheet
-         (config.playwire.com/.../styles.css, loaded by ramp.js after this)
-         sets body { padding-bottom: 105px !important }, which leaves a blank
-         band under the footer whenever ads load. Both rules being
-         !important, the later stylesheet would win at equal specificity, so
-         this one uses html body to win regardless of load order. */
+      /* iOS safe area support. */
       html body {
         padding-top: env(safe-area-inset-top);
         padding-right: env(safe-area-inset-right);
         padding-bottom: env(safe-area-inset-bottom) !important;
         padding-left: env(safe-area-inset-left);
       }
-      /* Playwire flex leaderboard (header ad): Playwire inlines
-         z-index 2147483647 on it — cap it below modals and the mobile drawer,
-         like the gutter rails. The sticky nav shifts below it via
-         --top-ad-height, and page content via --top-ad-pad, both measured by
-         HomepagePromos, so it never covers the menu bar. */
-      #pw-oop-flex,
-      #adBanner.leaderboard_ad {
-        z-index: 150 !important;
-      }
+      
 
-      /* Gutter rails (left/right) get the same inline max z-index, which put
-         them over the featured Twitch player (z-[45000]) and its close
-         button. Cap them like the other units. */
-      [id^="pw-oop-left_rail"],
-      [id^="pw-oop-right_rail"] {
-        z-index: 150 !important;
-      }
-
-      /* The flex unit's inline (expanded) state renders into
-         #pw-oop-flex_container, a direct <body> child. Body is a flex row,
-         which squeezed it to width 0 — the unit could never show its
-         expanded state or sense scrolling, so it latched permanently into
-         the docked leaderboard. Give it its own full-width line at the top
-         of the page (body wraps; the content area follows on the next
-         line), so it expands at the top and docks once scrolled past.
-         HomepagePromos locks its min-height to the expanded ad height once
-         seen, so dock/undock never changes the document height (which would
-         jump the scroll position mid-scroll). */
-      #pw-oop-flex_container {
-        order: -1;
-        flex-basis: 100%;
-        width: 100%;
-      }
-      /* While an inline page (store, settings, ...) is open the document is
-         locked at scroll 0 (see styles.css), so the unit would sit expanded
-         (350px tall) in flow above the modal for as long as the page is open,
-         squeezing the modal to a sliver. Playwire docks the unit through an
-         IntersectionObserver on this container, so park the container just
-         above the viewport instead: the unit then collapses to its fixed
-         leaderboard (measured into --top-ad-height, which pads the content
-         area below), and re-expands in flow when the page closes. No
-         transform here — the docked unit is position: fixed and must keep
-         the viewport as its containing block. */
-      body.page-open #pw-oop-flex_container {
-        position: fixed;
-        bottom: 100%;
-        left: 0;
-        width: 100%;
-      }
-      /* Playwire docks the unit with position: fixed and top: auto, i.e. at
-         its static (in-flow) position — which is now above the viewport. */
-      body.page-open #pw-oop-flex {
-        top: 0;
-      }
-      /* Celtra-built skins (served in the flex slot) render outside
-         #pw-oop-flex: side panels pinned behind the page, plus a 250px
-         header band inserted in flow above <main>. With the document locked
-         while a page is open, that band squeezed the page into a strip.
-         Hide just the band there; it returns on the homepage, which scrolls. */
-      body.page-open #celtra-skin-container-top {
-        display: none !important;
-      }
-
-      /* Google Funding Choices CCPA link override */
-      .fc-dns-link,
-      .fc-ccpa-root,
-      .fc-consent-root {
-        position: fixed !important;
-        z-index: 999999 !important;
-      }
-      .fc-dns-link {
-        bottom: 15px !important;
-        left: 15px !important;
-      }
+      
 
       /* Ensure full viewport height on iOS; body grows with content so the
          document scrolls (see styles.css) */
