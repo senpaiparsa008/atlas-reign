@@ -1,4 +1,3 @@
-import { Howler } from "howler";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PokiSDK } from "../../../src/client/poki/PokiSDK";
 
@@ -10,7 +9,6 @@ function fakePoki(overrides: Partial<FakePoki> = {}): FakePoki {
     gameLoadingFinished: vi.fn(),
     gameplayStart: vi.fn(),
     gameplayStop: vi.fn(),
-    commercialBreak: vi.fn(async () => {}),
     shareableURL: vi.fn(async () => "https://poki.com/en/g/openfront"),
     getURLParam: vi.fn(() => ""),
     openExternalLink: vi.fn(),
@@ -61,11 +59,6 @@ function fakeWrapper(
     received(method, ...args);
     const run = async (): Promise<unknown> => {
       if (method === "hello") return available;
-      if (method === "commercialBreak") {
-        return poki.commercialBreak(() =>
-          answer({ ofPoki: true, id, event: "commercialBreakStart" }),
-        );
-      }
       return (poki[method as keyof FakePoki] as (...a: unknown[]) => unknown)(
         ...args,
       );
@@ -216,27 +209,6 @@ describe("PokiSDK", () => {
       await sdk.gameplayStop();
       expect(poki.gameplayStart).toHaveBeenCalledOnce();
       expect(poki.gameplayStop).toHaveBeenCalledOnce();
-    });
-
-    it("stops gameplay and mutes audio for a commercial break", async () => {
-      const mute = vi.spyOn(Howler, "mute");
-      poki.commercialBreak = vi.fn(async (onStart?: () => void) => {
-        onStart?.();
-        expect(mute).toHaveBeenLastCalledWith(true);
-      });
-      await sdk.gameplayStart();
-      await sdk.requestMidgameAd();
-      expect(poki.gameplayStop).toHaveBeenCalledOnce();
-      expect(mute).toHaveBeenLastCalledWith(false);
-    });
-
-    it("unmutes even when the commercial break fails", async () => {
-      const mute = vi.spyOn(Howler, "mute");
-      poki.commercialBreak = vi.fn(async () => {
-        throw new Error("ad error");
-      });
-      await sdk.requestMidgameAd();
-      expect(mute).toHaveBeenLastCalledWith(false);
     });
 
     it("reads the invite game id from the Poki URL param", async () => {
@@ -454,21 +426,6 @@ describe("PokiSDK", () => {
 
     it("reads invite params from our own URL", async () => {
       expect(await sdk.getInviteGameId()).toBe("ab12");
-    });
-
-    it("mutes only once the wrapper's ad starts, and unmutes after", async () => {
-      const mute = vi.spyOn(Howler, "mute");
-      let started = () => {};
-      poki.commercialBreak = vi.fn(async (onStart) => {
-        expect(mute).not.toHaveBeenCalled();
-        onStart?.();
-        await new Promise<void>((resolve) => (started = resolve));
-      });
-      const ad = sdk.requestMidgameAd();
-      await vi.waitFor(() => expect(mute).toHaveBeenCalledWith(true));
-      started();
-      await ad;
-      expect(mute).toHaveBeenLastCalledWith(false);
     });
 
     // A fresh module, so only sessionStorage carries the flag, as on a reload.
