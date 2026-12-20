@@ -49,10 +49,28 @@ describe("Persian locale coverage", () => {
     for (const [key, englishText] of Object.entries(english)) {
       const persianText = persian[key];
       if (persianText === undefined) continue;
-      const variables = (text: string) =>
-        [...text.matchAll(/\{([a-zA-Z_][\w]*)/g)]
-          .map((match) => match[1])
-          .sort();
+      const variables = (text: string) => {
+        const names: string[] = [];
+        for (let index = 0; index < text.length; index++) {
+          if (text[index] !== "{") continue;
+
+          const match = /^\{\s*([a-zA-Z_][\w]*)/.exec(text.slice(index));
+          if (!match) continue;
+          names.push(match[1]);
+
+          // Treat an ICU expression as one interpolation. Its plural/select
+          // branch labels and literal text are not additional variables.
+          let depth = 1;
+          let cursor = index + 1;
+          while (cursor < text.length && depth > 0) {
+            if (text[cursor] === "{") depth++;
+            if (text[cursor] === "}") depth--;
+            cursor++;
+          }
+          index = cursor - 1;
+        }
+        return names.sort();
+      };
 
       expect(variables(persianText), key).toEqual(variables(englishText));
     }
