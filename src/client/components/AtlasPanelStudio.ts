@@ -58,7 +58,7 @@ export function applyAtlasPanelStyle(style: AtlasPanelStyle): void {
 
 @customElement("atlas-panel-studio")
 export class AtlasPanelStudio extends LitElement {
-  private style: AtlasPanelStyle = { ...DEFAULT_STYLE };
+  private panelStyle: AtlasPanelStyle = { ...DEFAULT_STYLE };
 
   createRenderRoot() {
     return this;
@@ -66,27 +66,27 @@ export class AtlasPanelStudio extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
-    this.style = readStyle();
-    applyAtlasPanelStyle(this.style);
+    this.panelStyle = readStyle();
+    applyAtlasPanelStyle(this.panelStyle);
   }
 
   private update(key: keyof AtlasPanelStyle, event: Event): void {
     const value = Number((event.target as HTMLInputElement).value);
     if (!Number.isFinite(value)) return;
-    this.style = { ...this.style, [key]: value };
+    this.panelStyle = { ...this.panelStyle, [key]: value };
     this.save();
   }
 
   private choosePreset(name: keyof typeof PRESETS): void {
-    this.style = { ...PRESETS[name] };
+    this.panelStyle = { ...PRESETS[name] };
     this.save();
     this.requestUpdate();
   }
 
   private save(): void {
-    applyAtlasPanelStyle(this.style);
+    applyAtlasPanelStyle(this.panelStyle);
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.style));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.panelStyle));
     } catch {
       // The live appearance still works when storage is unavailable.
     }
@@ -103,7 +103,7 @@ export class AtlasPanelStudio extends LitElement {
       <label class="flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3">
         <span class="flex items-center justify-between gap-3 text-sm text-white/85">
           <span>${label}</span>
-          <strong class="tabular-nums text-white">${this.style[key]}${suffix}</strong>
+          <strong class="tabular-nums text-white">${this.panelStyle[key]}${suffix}</strong>
         </span>
         <input
           class="w-full accent-malibu-blue"
@@ -111,7 +111,7 @@ export class AtlasPanelStudio extends LitElement {
           min=${min}
           max=${max}
           step="1"
-          .value=${String(this.style[key])}
+          .value=${String(this.panelStyle[key])}
           @input=${(event: Event) => this.update(key, event)}
         />
       </label>
