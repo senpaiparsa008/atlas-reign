@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 116" role="img" aria-labelledby="title desc">
+  <title id="title">Atlas Reign</title>
+  <desc id="desc">Original Atlas Reign emblem: an abstract world grid crowned by a compass star, beside the Atlas Reign wordmark.</desc>
+  <defs>
+    <linearGradient id="ar-teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7ce7df"/><stop offset=".52" stop-color="#28b9b1"/><stop offset="1" stop-color="#167b91"/>
+    </linearGradient>
+    <linearGradient id="ar-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8d98b"/><stop offset="1" stop-color="#d89a43"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8 8)">
+    <circle cx="50" cy="50" r="43" fill="#0b1725" stroke="url(#ar-teal)" stroke-width="2.5"/>
+    <path d="M17 50h66M50 17v66M25 25l50 50M75 25 25 75" stroke="#6bd8d0" stroke-opacity=".25" stroke-width="1.2"/>
+    <path d="M50 9c-12 11-18 25-18 41s6 30 18 41M50 9c12 11 18 25 18 41s-6 30-18 41" fill="none" stroke="#55cfc6" stroke-opacity=".55" stroke-width="1.6"/>
+    <path d="M12 38c12 7 25 10 38 10s26-3 38-10M12 62c12-7 25-10 38-10s26 3 38 10" fill="none" stroke="#55cfc6" stroke-opacity=".38" stroke-width="1.4"/>
+    <path d="M50 17 57 43 50 38 43 43Z" fill="url(#ar-gold)"/>
+    <path d="M50 83 43 57 50 62 57 57Z" fill="#58d5ce"/>
+    <path d="M17 50 43 43 38 50 43 57Z" fill="#58d5ce" fill-opacity=".85"/>
+    <path d="M83 50 57 57 62 50 57 43Z" fill="#58d5ce" fill-opacity=".85"/>
+    <path d="m50 33 8 17-8 17-8-17Z" fill="#102c3c" stroke="url(#ar-teal)" stroke-width="1.5"/>
+    <path d="M50 39 55 50 50 61 45 50Z" fill="url(#ar-gold)"/>
+    <circle cx="50" cy="50" r="3" fill="#f7e6bd"/>
+  </g>
+  <g font-family="Inter,Montserrat,Arial,sans-serif">
+    <text x="116" y="58" fill="#f4f7f8" font-size="43" font-weight="800" letter-spacing="3.2">ATLAS</text>
+    <text x="294" y="58" fill="url(#ar-teal)" font-size="43" font-weight="800" letter-spacing="3.2">REIGN</text>
+    <path d="M118 73h394" stroke="#3bbdb7" stroke-opacity=".55" stroke-width="1.4"/>
+    <path d="M118 73h72" stroke="url(#ar-gold)" stroke-width="2.4"/>
+    <text x="119" y="94" fill="#91a9b5" font-size="10.5" font-weight="600" letter-spacing="4.3">COMMAND THE WORLD</text>
+  </g>
+</svg>
