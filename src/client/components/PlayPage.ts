@@ -61,8 +61,8 @@ export class PlayPage extends LitElement {
               class="col-start-2 flex items-center justify-center text-malibu-blue min-w-0"
             >
               <img
-                src=${assetUrl("images/OpenFrontLogo.svg")}
-                alt="OpenFront"
+                src=${assetUrl("images/AtlasReignLogo.svg")}
+                alt="Atlas Reign"
                 class="h-full w-auto"
               />
             </div>
