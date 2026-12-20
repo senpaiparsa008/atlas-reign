@@ -61,8 +61,8 @@ export class GraphicsSettingsModal extends BaseModal {
     if (!this.isOpen()) return html``;
     return html`
       <div class="graphics-settings-panel flex flex-col px-4 pb-4">
-        <atlas-panel-studio></atlas-panel-studio>
         ${reduceMotionSetting(this.userSettings)}
+        <atlas-panel-studio></atlas-panel-studio>
         ${hudOpacitySetting(this.userSettings)}
         ${hudScaleSetting(this.userSettings)}
         ${notificationScaleSetting(this.userSettings)}
