@@ -11,7 +11,7 @@ import { findClosestBy } from "@openfront/engine-lib/Util";
 import { z } from "zod";
 import { Execution, Game, Player, Unit } from "../game/Game";
 import { applyRailMarketModifier } from "../game/RailMarket";
-import { Cluster, TrainStation } from "../game/TrainStation";
+import type { Cluster, TrainStation } from "../game/TrainStation";
 import { WaterPathFinder } from "../pathfinding/PathFinder";
 import { PathStatus } from "../pathfinding/types";
 import { execSnapshotType } from "../snapshot/ExecutionSnapshot";
