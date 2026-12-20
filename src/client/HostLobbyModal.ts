@@ -718,7 +718,9 @@ export class HostLobbyModal extends BaseModal {
 
     const metric = (key: string, label: string, value: string) => html`
       <div class="min-w-0 px-4 py-3" data-atlas-summary=${key}>
-        <p class="mb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">
+        <p
+          class="mb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/45"
+        >
           ${label}
         </p>
         <p class="truncate text-sm font-semibold text-white" title=${value}>
@@ -733,9 +735,13 @@ export class HostLobbyModal extends BaseModal {
         aria-label=${translateText("host_modal.atlas_summary_title")}
         class="mb-6 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-malibu-blue/15 via-surface to-surface shadow-[var(--shadow-malibu-blue-soft)]"
       >
-        <div class="flex items-start justify-between gap-3 border-b border-white/10 px-4 py-3">
+        <div
+          class="flex items-start justify-between gap-3 border-b border-white/10 px-4 py-3"
+        >
           <div class="min-w-0">
-            <p class="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-aquarius">
+            <p
+              class="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-aquarius"
+            >
               ATLAS REIGN
             </p>
             <h3 class="text-sm font-bold uppercase tracking-wider text-white">
@@ -752,7 +758,9 @@ export class HostLobbyModal extends BaseModal {
             ${visibilityLabel}
           </span>
         </div>
-        <div class="grid grid-cols-2 divide-x divide-y divide-white/10 sm:grid-cols-4 sm:divide-y-0">
+        <div
+          class="grid grid-cols-2 divide-x divide-y divide-white/10 sm:grid-cols-4 sm:divide-y-0"
+        >
           ${metric("map", translateText("map.map"), mapLabel)}
           ${metric("mode", translateText("host_modal.mode"), modeLabel)}
           ${metric("difficulty", translateText("difficulty.difficulty"), difficultyLabel)}
@@ -994,8 +1002,8 @@ export class HostLobbyModal extends BaseModal {
                 </div>`
               : nothing
           }
-          ${this.renderAtlasLobbySummary()}
-          ${this.renderScenario()} ${this.renderCustomMap()}
+          ${this.renderAtlasLobbySummary()} ${this.renderScenario()}
+          ${this.renderCustomMap()}
           <!-- Players joined a listed lobby for its advertised settings, so
                they are frozen (the server rejects changes too). A scenario's
                snapshot has its own, so the lobby's don't apply. -->

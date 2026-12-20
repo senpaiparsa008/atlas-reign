@@ -1,6 +1,7 @@
 import { TileRef } from "@openfront/engine-api/game/GameMap";
 import { UnitType } from "@openfront/engine-api/game/GameTypes";
 import { GameUpdateType } from "@openfront/engine-api/game/GameUpdates";
+import { applyRailMarketModifier } from "@openfront/engine-api/game/RailMarket";
 import { PseudoRandom } from "@openfront/engine-lib/PseudoRandom";
 import {
   snapshotType,
@@ -15,7 +16,6 @@ import type {
 } from "../snapshot/SnapshotContext";
 import { Game, Player, Unit } from "./Game";
 import { Railroad } from "./Railroad";
-import { applyRailMarketModifier } from "@openfront/engine-api/game/RailMarket";
 
 /**
  * Handle train stops at various station types

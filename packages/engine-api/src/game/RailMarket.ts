@@ -80,8 +80,7 @@ export function railMarketMultiplierBps(
   }
 
   if (demand <= supply) {
-    const multiplier =
-      MIN_MARKET_BPS + Math.floor(1_500 * (demand / supply));
+    const multiplier = MIN_MARKET_BPS + Math.floor(1_500 * (demand / supply));
     return Math.max(
       MIN_MARKET_BPS,
       Math.min(RAIL_MARKET_NEUTRAL_BPS, multiplier),

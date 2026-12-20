@@ -867,7 +867,6 @@ describe("UserSettings anonymize toggle and privacy options", () => {
   });
 });
 
-
 describe("UserSettings Atlas Reign theme", () => {
   beforeEach(resetUserSettingsState);
 

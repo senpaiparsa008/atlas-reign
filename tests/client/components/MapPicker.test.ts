@@ -1,4 +1,7 @@
-import { CustomGameMap, GameMapType } from "@openfront/engine-api/game/GameTypes";
+import {
+  CustomGameMap,
+  GameMapType,
+} from "@openfront/engine-api/game/GameTypes";
 import { html } from "lit";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MapPicker } from "../../../src/client/components/map/MapPicker";

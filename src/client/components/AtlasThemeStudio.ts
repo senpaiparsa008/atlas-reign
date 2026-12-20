@@ -1,20 +1,12 @@
 import { html, LitElement } from "lit";
 import { customElement, state } from "lit/decorators.js";
-import { translateText } from "../Utils";
-import {
-  applyAtlasTheme,
-  ATLAS_THEME_PRESETS,
-} from "../AtlasTheme";
+import { applyAtlasTheme, ATLAS_THEME_PRESETS } from "../AtlasTheme";
 import { UserSettings, type AtlasThemeId } from "../UserSettings";
+import { translateText } from "../Utils";
 
 type PresetId = Exclude<AtlasThemeId, "custom">;
 
-const PRESET_ORDER: PresetId[] = [
-  "abyss",
-  "tidal",
-  "solaris",
-  "verdant",
-];
+const PRESET_ORDER: PresetId[] = ["abyss", "tidal", "solaris", "verdant"];
 
 @customElement("atlas-theme-studio")
 export class AtlasThemeStudio extends LitElement {
@@ -94,9 +86,11 @@ export class AtlasThemeStudio extends LitElement {
               return html`
                 <button
                   type="button"
-                  class="atlas-theme-preset rounded-xl border p-3 text-left transition-all ${selected
-                    ? "border-white/45 bg-white/10"
-                    : "border-white/10 bg-white/[0.03] hover:bg-white/[0.07]"}"
+                  class="atlas-theme-preset rounded-xl border p-3 text-left transition-all ${
+                    selected
+                      ? "border-white/45 bg-white/10"
+                      : "border-white/10 bg-white/[0.03] hover:bg-white/[0.07]"
+                  }"
                   aria-pressed=${String(selected)}
                   @click=${() => this.choosePreset(theme)}
                 >
@@ -105,16 +99,29 @@ export class AtlasThemeStudio extends LitElement {
                       ${translateText(`user_setting.theme_${theme}`)}
                     </span>
                     <span class="flex items-center gap-1.5" aria-hidden="true">
-                      <span class="w-4 h-4 rounded-full border border-white/20" style=${`background:${palette.accent}`}></span>
-                      <span class="w-4 h-4 rounded-full border border-white/20" style=${`background:${palette.surface}`}></span>
+                      <span
+                        class="w-4 h-4 rounded-full border border-white/20"
+                        style=${`background:${palette.accent}`}
+                      ></span>
+                      <span
+                        class="w-4 h-4 rounded-full border border-white/20"
+                        style=${`background:${palette.surface}`}
+                      ></span>
                     </span>
                   </span>
-                  <span class="block mt-1 text-xs text-white/55 leading-relaxed">
+                  <span
+                    class="block mt-1 text-xs text-white/55 leading-relaxed"
+                  >
                     ${translateText(`user_setting.theme_${theme}_desc`)}
                   </span>
-                  ${selected
-                    ? html`<span class="block mt-2 text-[10px] uppercase tracking-[0.18em] text-white/65">${translateText("user_setting.theme_selected")}</span>`
-                    : ""}
+                  ${
+                    selected
+                      ? html`<span
+                          class="block mt-2 text-[10px] uppercase tracking-[0.18em] text-white/65"
+                          >${translateText("user_setting.theme_selected")}</span
+                        >`
+                      : ""
+                  }
                 </button>
               `;
             })}
@@ -122,7 +129,9 @@ export class AtlasThemeStudio extends LitElement {
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <label class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+          <label
+            class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4"
+          >
             <span class="min-w-0">
               <span class="block text-sm font-bold text-white">
                 ${translateText("user_setting.theme_accent_label")}
@@ -139,7 +148,9 @@ export class AtlasThemeStudio extends LitElement {
               class="h-10 w-12 shrink-0 cursor-pointer rounded-lg border border-white/20 bg-transparent"
             />
           </label>
-          <label class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+          <label
+            class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4"
+          >
             <span class="min-w-0">
               <span class="block text-sm font-bold text-white">
                 ${translateText("user_setting.theme_surface_label")}
@@ -166,32 +177,54 @@ export class AtlasThemeStudio extends LitElement {
             <div class="text-sm font-bold text-white">
               ${translateText("user_setting.theme_preview_title")}
             </div>
-            <span class="text-[10px] tracking-[0.16em] font-semibold" style=${`color:${this.accent}`}>
+            <span
+              class="text-[10px] tracking-[0.16em] font-semibold"
+              style=${`color:${this.accent}`}
+            >
               ${translateText("user_setting.theme_preview_section")}
             </span>
           </div>
-          <div class="rounded-xl p-4 sm:p-5" style=${`background:${this.surface};border:1px solid color-mix(in srgb,${this.accent} 28%,transparent)`}>
+          <div
+            class="rounded-xl p-4 sm:p-5"
+            style=${`background:${this.surface};border:1px solid color-mix(in srgb,${this.accent} 28%,transparent)`}
+          >
             <div class="flex items-center justify-between gap-3">
               <div>
-                <div class="text-xs font-black tracking-[0.22em]" style=${`color:${this.accent}`}>ATLAS REIGN</div>
+                <div
+                  class="text-xs font-black tracking-[0.22em]"
+                  style=${`color:${this.accent}`}
+                >
+                  ATLAS REIGN
+                </div>
                 <div class="mt-1 text-white font-semibold">
                   ${translateText("user_setting.theme_preview_desc")}
                 </div>
               </div>
-              <div class="h-10 w-10 rounded-full border flex items-center justify-center" style=${`border-color:${this.accent};color:${this.accent}`}>
+              <div
+                class="h-10 w-10 rounded-full border flex items-center justify-center"
+                style=${`border-color:${this.accent};color:${this.accent}`}
+              >
                 <span class="text-lg">✦</span>
               </div>
             </div>
             <div class="mt-5">
               <div class="flex justify-between text-[11px] text-white/55 mb-2">
-                <span>${translateText("user_setting.theme_preview_progress")}</span>
+                <span
+                  >${translateText("user_setting.theme_preview_progress")}</span
+                >
                 <span>68%</span>
               </div>
               <div class="h-2 overflow-hidden rounded-full bg-white/10">
-                <div class="h-full rounded-full" style=${`width:68%;background:${this.accent}`}></div>
+                <div
+                  class="h-full rounded-full"
+                  style=${`width:68%;background:${this.accent}`}
+                ></div>
               </div>
             </div>
-            <div class="mt-5 inline-flex rounded-lg px-4 py-2 text-xs font-bold tracking-wide" style=${`background:${this.accent};color:${this.surface}`}>
+            <div
+              class="mt-5 inline-flex rounded-lg px-4 py-2 text-xs font-bold tracking-wide"
+              style=${`background:${this.accent};color:${this.surface}`}
+            >
               ${translateText("user_setting.theme_preview_button")}
             </div>
           </div>

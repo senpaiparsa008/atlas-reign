@@ -969,9 +969,12 @@ export class GameModeSelector extends LitElement {
               this.lobbies !== null
                 ? html`<span
                     data-lobby-player-count
-                    aria-label=${translateText("public_lobby.listed_lobby_players", {
-                      count: playerCount,
-                    })}
+                    aria-label=${translateText(
+                      "public_lobby.listed_lobby_players",
+                      {
+                        count: playerCount,
+                      },
+                    )}
                     title=${translateText("public_lobby.listed_lobby_players", {
                       count: playerCount,
                     })}
@@ -985,7 +988,9 @@ export class GameModeSelector extends LitElement {
                   </span>`
                 : nothing
             }
-            <span class="flex items-center gap-0.5 rounded bg-malibu-blue py-0.5 pl-2 pr-1 text-xs font-bold uppercase tracking-wider text-white group-hover/upcoming:bg-aquarius">
+            <span
+              class="flex items-center gap-0.5 rounded bg-malibu-blue py-0.5 pl-2 pr-1 text-xs font-bold uppercase tracking-wider text-white group-hover/upcoming:bg-aquarius"
+            >
               ${
                 count > 0
                   ? translateText("public_lobby.see_all", { count })
