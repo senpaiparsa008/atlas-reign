@@ -1687,7 +1687,9 @@
     "territory_alpha_desc": "How opaque the territory fill is (lower lets terrain show through)",
     "territory_alpha_label": "Territory opacity",
     "territory_sat_desc": "How vivid the territory fill colors are (lower mutes them)",
-    "territory_sat_label": "Territory saturation"
+    "territory_sat_label": "Territory saturation",
+    "preset_atlas_classic": "Atlas Classic",
+    "preset_atlas_classic_desc": "The familiar OpenFront map, with clearer territory colors and subtler grid lines."
   },
   "heads_up_message": {
     "choose_spawn": "Choose a starting location",
