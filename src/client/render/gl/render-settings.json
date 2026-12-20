@@ -217,7 +217,7 @@
   },
   "name": {
     "lerpSpeed": 10,
-    "cullThreshold": 0.008,
+    "cullThreshold": 0.009,
     "nameScaleFactor": 0.4,
     "nameScaleCap": 3,
     "troopSizeMultiplier": 0.6,
