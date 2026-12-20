@@ -10,7 +10,7 @@ import { LanguageModal } from "../../src/client/LanguageModal";
 
 describe("language coverage", () => {
   it("lists only English and Persian, with coverage for Persian", () => {
-    const codes = metadata.map((l) => l.code).filter((c) => c !== "en");
+    const codes = metadata.map((l) => l.code);
     expect(codes).toEqual(["en", "fa"]);
     expect(Object.keys(__LANG_COVERAGE__)).toEqual(["fa"]);
     for (const percent of Object.values(__LANG_COVERAGE__)) {
