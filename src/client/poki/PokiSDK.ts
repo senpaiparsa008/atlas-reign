@@ -18,7 +18,6 @@ declare global {
       gameLoadingFinished(): void;
       gameplayStart(): void;
       gameplayStop(): void;
-      commercialBreak(onStart?: () => void): Promise<void>;
       shareableURL(params: Record<string, string>): Promise<string>;
       getURLParam(name: string): string;
       openExternalLink(url: string): void;
