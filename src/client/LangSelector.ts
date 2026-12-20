@@ -7,6 +7,7 @@ import { desktopSteamLocale } from "./DesktopShell";
 import "./LanguageModal";
 import { LanguageModal } from "./LanguageModal";
 import { on, whileConnected } from "./Lifecycle";
+import { isRTL } from "./Translate";
 
 import en from "../../resources/lang/en.json";
 import metadata from "../../resources/lang/metadata.json";
@@ -162,6 +163,11 @@ export class LangSelector extends LitElement {
   }
 
   private applyTranslation() {
+    // Keep document-level language and direction in sync so every page element,
+    // including native controls and custom elements, inherits the active locale.
+    document.documentElement.lang = this.currentLang;
+    document.documentElement.dir = isRTL(this.currentLang) ? "rtl" : "ltr";
+
     const components = [
       "banned-modal",
       "warning-modal",

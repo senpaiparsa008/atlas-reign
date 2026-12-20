@@ -1,0 +1,89 @@
+/* Shared bidirectional layout baseline for the Persian interface.
+   Flex rows and inline flow inherit the document direction. Components with
+   intentional physical positioning should use logical CSS properties or set
+   dir="ltr" explicitly when their content is direction-sensitive. */
+
+html[dir="rtl"],
+html[dir="rtl"] body {
+  direction: rtl;
+}
+
+/* Do not impose Persian text alignment inside explicitly LTR islands. */
+html[dir="rtl"]
+  :where(input, textarea, select):not(
+    [dir="ltr"],
+    [dir="ltr"] *,
+    [data-ltr],
+    [data-ltr] *
+  ) {
+  text-align: start;
+}
+
+html[dir="rtl"]
+  :where(
+    input[type="number"],
+    input[type="email"],
+    input[type="url"],
+    input[type="tel"],
+    code,
+    pre,
+    kbd,
+    samp,
+    .lobby-id,
+    #lobbyIdInput,
+    [data-ltr],
+    [dir="ltr"]
+  ) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Keep directional utility overrides out of explicitly LTR subtrees. */
+html[dir="rtl"]
+  :where(.text-left):not([dir="ltr"], [dir="ltr"] *, [data-ltr], [data-ltr] *) {
+  text-align: start !important;
+}
+
+html[dir="rtl"]
+  :where(.text-right):not(
+    [dir="ltr"],
+    [dir="ltr"] *,
+    [data-ltr],
+    [data-ltr] *
+  ) {
+  text-align: end !important;
+}
+
+/* Mirror common edge-pinned utilities only in RTL content. This deliberately
+   leaves map coordinates, chart axes, and explicitly LTR regions untouched. */
+html[dir="rtl"]
+  :where(.left-0):not([dir="ltr"], [dir="ltr"] *, [data-ltr], [data-ltr] *) {
+  right: 0 !important;
+  left: auto !important;
+}
+
+html[dir="rtl"]
+  :where(.right-0):not([dir="ltr"], [dir="ltr"] *, [data-ltr], [data-ltr] *) {
+  left: 0 !important;
+  right: auto !important;
+}
+
+html[dir="rtl"]
+  :where(.float-left):not(
+    [dir="ltr"],
+    [dir="ltr"] *,
+    [data-ltr],
+    [data-ltr] *
+  ) {
+  float: inline-start;
+}
+
+html[dir="rtl"]
+  :where(.float-right):not(
+    [dir="ltr"],
+    [dir="ltr"] *,
+    [data-ltr],
+    [data-ltr] *
+  ) {
+  float: inline-end;
+}
