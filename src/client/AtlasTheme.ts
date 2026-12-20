@@ -13,6 +13,9 @@ export const ATLAS_THEME_PRESETS: Record<
   tidal: { accent: "#3FA9F5", surface: "#081A2B" },
   solaris: { accent: "#F0B35B", surface: "#211A25" },
   verdant: { accent: "#69D49B", surface: "#0B201A" },
+  emerald: { accent: "#16A085", surface: "#103B35" },
+  crimson: { accent: "#E05260", surface: "#191B22" },
+  amethyst: { accent: "#B99AE8", surface: "#241638" },
 };
 
 function isHexColor(value: string): boolean {
