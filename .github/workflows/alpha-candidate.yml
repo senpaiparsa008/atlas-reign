@@ -1,0 +1,94 @@
+name: 🧪 Alpha candidate
+
+run-name: Alpha ${{ inputs.version }} on ${{ github.ref_name }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Alpha candidate version tag"
+        required: true
+        default: "0.1.0-alpha.1"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alpha-candidate-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: 🐳 Build and package candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Validate release target
+        env:
+          CANDIDATE_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF_NAME" != "world-dominion" ]]; then
+            echo "::error::Alpha candidates must be built from world-dominion."
+            exit 1
+          fi
+          if [[ ! "$CANDIDATE_VERSION" =~ ^[0-9A-Za-z][0-9A-Za-z._-]{0,63}$ ]]; then
+            echo "::error::Version must contain only letters, digits, dot, underscore, or hyphen."
+            exit 1
+          fi
+          echo "IMAGE_TAG=atlas-reign:$CANDIDATE_VERSION" >> "$GITHUB_ENV"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build production container
+        run: |
+          set -euo pipefail
+          docker buildx build \
+            --load \
+            --build-arg "GIT_COMMIT=$GITHUB_SHA" \
+            --tag "$IMAGE_TAG" \
+            .
+
+      - name: Verify container contents
+        run: |
+          set -euo pipefail
+          docker run --rm --entrypoint /bin/sh "$IMAGE_TAG" -ec '
+            test -s /usr/src/app/static/index.html
+            test -s /usr/src/app/static/commit.txt
+            test -x /usr/local/bin/start.sh
+            test -s /etc/nginx/conf.d/default.conf
+          '
+
+      - name: Package image and build metadata
+        env:
+          CANDIDATE_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          docker save "$IMAGE_TAG" | gzip -1 > atlas-reign-alpha-image.tar.gz
+          {
+            echo "candidate_version=$CANDIDATE_VERSION"
+            echo "image_tag=$IMAGE_TAG"
+            echo "git_commit=$GITHUB_SHA"
+            echo "source_branch=$GITHUB_REF_NAME"
+            echo "workflow_run=$GITHUB_RUN_ID"
+            echo "built_at_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "container_smoke_check=passed"
+            echo "deployment=not_performed"
+          } > alpha-candidate-manifest.txt
+
+      - name: Upload candidate artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: atlas-reign-alpha-${{ inputs.version }}
+          path: |
+            atlas-reign-alpha-image.tar.gz
+            alpha-candidate-manifest.txt
+          if-no-files-found: error
+          retention-days: 7

@@ -58,3 +58,7 @@ Do not replace `npm run inst` with an unrestricted `npm install` / `npm i`; foll
 ## Atlas Reign development roadmap
 
 See [docs/ATLAS_REIGN_ROADMAP.md](docs/ATLAS_REIGN_ROADMAP.md) for the planned development sequence and compatibility principles.
+
+## Alpha candidate
+
+The first controlled Alpha candidate is tracked in [docs/ALPHA_RELEASE.md](docs/ALPHA_RELEASE.md). It documents the validated baseline, candidate-image workflow, deployment prerequisites, and pre-release acceptance checklist. A successful CI run is not the same as a public deployment.
