@@ -51,10 +51,14 @@ export class AtlasPanelStudio extends LitElement {
     suffix: string,
   ) {
     return html`
-      <label class="flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3">
+      <label
+        class="flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3"
+      >
         <span class="flex items-center justify-between gap-3 text-sm text-white/85">
           <span>${label}</span>
-          <strong class="tabular-nums text-white">${this.panelStyle[key]}${suffix}</strong>
+          <strong class="tabular-nums text-white"
+            >${this.panelStyle[key]}${suffix}</strong
+          >
         </span>
         <input
           class="w-full accent-malibu-blue"
@@ -82,20 +86,48 @@ export class AtlasPanelStudio extends LitElement {
         </div>
 
         <div class="grid grid-cols-3 gap-2">
-          ${(["balanced", "glass", "compact"] as const).map((preset) => html`
-            <button
-              type="button"
-              class="rounded-lg border border-white/10 bg-white/5 px-2 py-2 text-xs font-semibold text-white/80 transition-colors hover:bg-white/10"
-              @click=${() => this.choosePreset(preset)}
-            >${translateText(`user_setting.panel_preset_${preset}`)}</button>
-          `)}
+          ${(["balanced", "glass", "compact"] as const).map(
+            (preset) => html`
+              <button
+                type="button"
+                class="rounded-lg border border-white/10 bg-white/5 px-2 py-2 text-xs font-semibold text-white/80 transition-colors hover:bg-white/10"
+                @click=${() => this.choosePreset(preset)}
+              >
+                ${translateText(`user_setting.panel_preset_${preset}`)}
+              </button>
+            `,
+          )}
         </div>
 
         <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          ${this.slider("fill", translateText("user_setting.panel_fill"), 45, 100, "%")}
-          ${this.slider("blur", translateText("user_setting.panel_blur"), 0, 16, "px")}
-          ${this.slider("radius", translateText("user_setting.panel_radius"), 0, 28, "px")}
-          ${this.slider("tint", translateText("user_setting.panel_tint"), 0, 16, "%")}
+          ${this.slider(
+            "fill",
+            translateText("user_setting.panel_fill"),
+            45,
+            100,
+            "%",
+          )}
+          ${this.slider(
+            "blur",
+            translateText("user_setting.panel_blur"),
+            0,
+            16,
+            "px",
+          )}
+          ${this.slider(
+            "radius",
+            translateText("user_setting.panel_radius"),
+            0,
+            28,
+            "px",
+          )}
+          ${this.slider(
+            "tint",
+            translateText("user_setting.panel_tint"),
+            0,
+            16,
+            "%",
+          )}
         </div>
       </section>
     `;
