@@ -6,8 +6,8 @@ import { desktopSteamLocale } from "./DesktopShell";
 // oxlint-disable-next-line import/no-duplicates -- Required custom-element registration.
 import "./LanguageModal";
 import { LanguageModal } from "./LanguageModal";
-import { isRTL } from "./Translate";
 import { on, whileConnected } from "./Lifecycle";
+import { isRTL } from "./Translate";
 
 import en from "../../resources/lang/en.json";
 import metadata from "../../resources/lang/metadata.json";
