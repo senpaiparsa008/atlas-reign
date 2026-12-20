@@ -769,6 +769,10 @@ export class HostLobbyModal extends BaseModal {
       </section>
     `;
   }
+  protected modalConfig() {
+    return { glass: true };
+  }
+
   protected renderBody() {
     const secondsRemaining =
       this.lobbyStartAt !== null
