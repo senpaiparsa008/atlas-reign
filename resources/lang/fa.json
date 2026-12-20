@@ -781,7 +781,7 @@
     "history_today": "امروز",
     "history_today_at": "امروز در {time}",
     "history_type_duos": "دو نفره",
-    "history_type_ffa": "FFA",
+    "history_type_ffa": "آزاد برای همه",
     "history_type_hvn": "انسان‌ها در برابر ملت‌ها",
     "history_type_n_teams": "{count, plural, one {# تیم} other {# تیم}}",
     "history_type_quads": "چهارنفره",
@@ -1147,7 +1147,7 @@
     "max": "حداکثر",
     "min": "دقیقه",
     "mode": "نوع لابی",
-    "mode_ffa": "FFA",
+    "mode_ffa": "آزاد برای همه",
     "mode_hvn": "انسان‌ها در برابر ملت‌ها",
     "mode_teams": "تیم ها",
     "no_default_profile": "بدون پروفایل پیش‌فرض",
@@ -2531,7 +2531,7 @@
     "tick_layers_header": "تیک زدن لایه‌ها",
     "tick_layers_summary": "آخرین تیک: {count} لایه، {ms}ms",
     "tick_layers_table_header": "میانگین / حداکثر",
-    "tps": "TPS:",
+    "tps": "تیک در ثانیه:",
     "tps_avg_60s": "میانگین:"
   },
   "player_panel": {
@@ -4107,7 +4107,7 @@
   },
   "player_card": {
     "items": {
-      "openfront_blue": "OpenFront Blue"
+      "openfront_blue": "آبی OpenFront"
     },
     "members_alive": "زنده",
     "territory": "قلمرو",
@@ -4116,7 +4116,7 @@
     "tracker_conquests": "تصرف‌ها",
     "tracker_ffa_peak_rating": "بالاترین امتیاز FFA",
     "tracker_games_played": "بازی‌ها",
-    "tracker_nukes_launched": "Nukes",
+    "tracker_nukes_launched": "موشک‌های هسته‌ای",
     "tracker_peak_elo_1v1": "بالاترین امتیاز 1v1",
     "tracker_peak_elo_2v2": "بالاترین امتیاز 2v2",
     "tracker_win_rate": "درصد برد",
