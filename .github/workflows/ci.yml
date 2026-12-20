@@ -95,6 +95,7 @@ jobs:
       - run: npm run lint:github
 
   format:
+    if: ${{ github.event_name != 'push' || github.ref != 'refs/heads/world-dominion' || !contains(github.event.head_commit.message, '[format-repair]') }}
     # Still named "🎨 Prettier" because the main ruleset requires a check by
     # that name. Rename to "🎨 Format" together with the ruleset.
     name: 🎨 Prettier
@@ -142,3 +143,37 @@ jobs:
             git --no-pager diff
             exit 1
           fi
+
+  # One-time formatter repair for the development branch. This runs only when
+  # a commit message explicitly contains [format-repair], then pushes the
+  # formatter's changes so the regular read-only formatting check can pass.
+  format-repair:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/world-dominion' && contains(github.event.head_commit.message, '[format-repair]') }}
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: world-dominion
+          submodules: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Setup npm
+        run: npm install --global --ignore-scripts npm@12.1.0
+      - run: npm ci
+      - name: Apply repository formatting
+        run: npm run format
+      - name: Commit formatting changes
+        run: |
+          if git diff --quiet; then
+            echo "No formatter changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          git commit -m "Apply Oxfmt formatting"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

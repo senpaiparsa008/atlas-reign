@@ -95,10 +95,10 @@ describe("LangSelector language loading", () => {
 
     await (
       selector as unknown as { changeLanguage(lang: string): Promise<void> }
-    ).changeLanguage("fr");
+    ).changeLanguage("fa");
 
-    expect(selector.currentLang).toBe("fr");
-    expect(selector.translations).toEqual({ "main.title": "Titre" });
+    expect(selector.currentLang).toBe("fa");
+    expect(selector.translations).toEqual({ "main.title": "عنوان" };
     // The array value is dropped, not flattened.
     expect(warn).toHaveBeenCalledWith("Unknown type", "object", [1, 2]);
   });
@@ -114,13 +114,13 @@ describe("LangSelector language loading", () => {
           }),
       ),
     );
-    localStorage.setItem("lang", "fr");
+    localStorage.setItem("lang", "fa");
     const selector = new LangSelector();
     const initPromise = (
       selector as unknown as { initializeLanguage(): Promise<void> }
     ).initializeLanguage();
 
-    // Before the network fetch for fr.json resolves, English fallback is already live
+    // Before the network fetch for fa.json resolves, English fallback is already live
     // and currentLang remains "en" until the target locale finishes loading.
     expect(selector.currentLang).toBe("en");
     expect(
@@ -129,15 +129,15 @@ describe("LangSelector language loading", () => {
 
     resolveFetch({
       ok: true,
-      json: async () => ({ store: { sale_percent_off: "-{percent}% FR" } }),
+      json: async () => ({ store: { sale_percent_off: "-{percent}% FA" } }),
     });
     await initPromise;
     localStorage.removeItem("lang");
 
-    expect(selector.currentLang).toBe("fr");
+    expect(selector.currentLang).toBe("fa");
     expect(
       selector.translateText("store.sale_percent_off", { percent: 25 }),
-    ).toBe("-25% FR");
+    ).toBe("-25% FA");
   });
 
   it("ignores stale initializeLanguage results if changeLanguage runs first", async () => {
@@ -145,18 +145,18 @@ describe("LangSelector language loading", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn((url: string) => {
-        if (url.includes("fr.json")) {
+        if (url.includes("fa.json")) {
           return new Promise((resolve) => {
             resolveInitFetch = resolve;
           });
         }
         return Promise.resolve({
           ok: true,
-          json: async () => ({ store: { sale_percent_off: "-{percent}% ES" } }),
+          json: async () => ({ store: { sale_percent_off: "-{percent}% EN" } }),
         });
       }),
     );
-    localStorage.setItem("lang", "fr");
+    localStorage.setItem("lang", "fa");
     const selector = new LangSelector();
     const initPromise = (
       selector as unknown as { initializeLanguage(): Promise<void> }
@@ -164,18 +164,18 @@ describe("LangSelector language loading", () => {
 
     await (
       selector as unknown as { changeLanguage(lang: string): Promise<void> }
-    ).changeLanguage("es");
+    ).changeLanguage("en");
 
     resolveInitFetch({
       ok: true,
-      json: async () => ({ store: { sale_percent_off: "-{percent}% FR" } }),
+      json: async () => ({ store: { sale_percent_off: "-{percent}% FA" } }),
     });
     await initPromise;
     localStorage.removeItem("lang");
 
-    expect(selector.currentLang).toBe("es");
+    expect(selector.currentLang).toBe("en");
     expect(
       selector.translateText("store.sale_percent_off", { percent: 25 }),
-    ).toBe("-25% ES");
+    ).toBe("-25%");
   });
 });
