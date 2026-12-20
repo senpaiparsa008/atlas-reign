@@ -6,7 +6,15 @@ import { translateText } from "../Utils";
 
 type PresetId = Exclude<AtlasThemeId, "custom">;
 
-const PRESET_ORDER: PresetId[] = ["abyss", "tidal", "solaris", "verdant"];
+const PRESET_ORDER: PresetId[] = [
+  "abyss",
+  "tidal",
+  "solaris",
+  "verdant",
+  "emerald",
+  "crimson",
+  "amethyst",
+];
 
 @customElement("atlas-theme-studio")
 export class AtlasThemeStudio extends LitElement {
