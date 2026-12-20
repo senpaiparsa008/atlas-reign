@@ -12,20 +12,21 @@ html[dir="rtl"] :where(input, textarea, select) {
   text-align: start;
 }
 
-html[dir="rtl"] :where(
-  input[type="number"],
-  input[type="email"],
-  input[type="url"],
-  input[type="tel"],
-  code,
-  pre,
-  kbd,
-  samp,
-  .lobby-id,
-  #lobbyIdInput,
-  [data-ltr],
-  [dir="ltr"]
-) {
+html[dir="rtl"]
+  :where(
+    input[type="number"],
+    input[type="email"],
+    input[type="url"],
+    input[type="tel"],
+    code,
+    pre,
+    kbd,
+    samp,
+    .lobby-id,
+    #lobbyIdInput,
+    [data-ltr],
+    [dir="ltr"]
+  ) {
   direction: ltr;
   unicode-bidi: isolate;
 }
