@@ -36,7 +36,6 @@ describe("Poki wrapper page", () => {
       gameLoadingFinished: vi.fn(),
       gameplayStart: vi.fn(),
       gameplayStop: vi.fn(),
-      commercialBreak: vi.fn(async (onStart?: () => void) => onStart?.()),
       shareableURL: vi.fn(async () => ""),
       getURLParam: vi.fn(() => ""),
       openExternalLink: vi.fn(),
@@ -139,14 +138,6 @@ describe("Poki wrapper page", () => {
     expect(poki.gameplayStop).toHaveBeenCalledOnce();
     await fromGame("gameplayStart");
     expect(poki.gameplayStart).toHaveBeenCalledTimes(2);
-  });
-
-  it("tells the game when an ad starts, then when the break ends", async () => {
-    await fromGame("commercialBreak", [], { id: "ad" });
-    expect(replies.mock.calls.map(([message]) => message)).toEqual([
-      { ofPoki: true, id: "ad", event: "commercialBreakStart" },
-      { ofPoki: true, id: "ad", result: undefined },
-    ]);
   });
 
   it("replays the game's input where the SDK listens for it", async () => {
