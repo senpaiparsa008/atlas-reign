@@ -1394,7 +1394,7 @@ export class SinglePlayerModal extends BaseModal {
    * or startSoloWithGuide()
    * down with it on the re-entrancy guard.
    *
-   * The midgame ad is deliberately not part of this — see awaitMidgameAd.
+   * Starting a game is independent of any advertising integration.
    */
   private async resolveNameAndCosmetics(
     usernameInput: UsernameInput | null,
