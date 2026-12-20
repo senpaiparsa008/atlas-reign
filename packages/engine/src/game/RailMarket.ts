@@ -82,10 +82,13 @@ export function railMarketMultiplierBps(
   if (demand <= supply) {
     const multiplier =
       MIN_MARKET_BPS + Math.floor(1_500 * (demand / supply));
-    return Math.max(MIN_MARKET_BPS, Math.min(RAIL_MARKET_NEUTRAL_BPS, multiplier));
+    return Math.max(
+      MIN_MARKET_BPS,
+      Math.min(RAIL_MARKET_NEUTRAL_BPS, multiplier),
+    );
   }
 
-  const scarcityBonus = Math.floor(500 * ((demand - supply) / demand));
+  const scarcityBonus = Math.round(500 * ((demand - supply) / demand));
   return Math.min(MAX_MARKET_BPS, RAIL_MARKET_NEUTRAL_BPS + scarcityBonus);
 }
 

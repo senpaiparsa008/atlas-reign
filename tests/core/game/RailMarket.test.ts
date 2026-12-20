@@ -63,7 +63,7 @@ describe("RailMarket", () => {
   });
 
   it("caps the scarcity bonus", () => {
-    expect(railMarketMultiplierBps(1, 100)).toBe(10_495);
+    expect(railMarketMultiplierBps(1, 1_000)).toBe(10_500);
   });
 
   it("weights factories, cities and ports by level and market role", () => {
