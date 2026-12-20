@@ -38,11 +38,12 @@ describe("page-footer version line", () => {
     return footer;
   }
 
-  it("renders no version line on the web", async () => {
+  it("renders no version line on the web and no Steam purchase promo", async () => {
     window.openfrontDesktop = undefined;
     await mount();
 
     expect(footer.querySelector(".footer-version")).toBeNull();
+    expect(footer.querySelector("steam-wishlist-button")).toBeNull();
   });
 
   it("renders the game version alone when the shell reports no version", async () => {
