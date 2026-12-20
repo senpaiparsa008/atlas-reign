@@ -60,6 +60,6 @@ describe("MapPicker", () => {
       | (HTMLElement & { mapKey?: string })
       | null;
     expect(recentMap).not.toBeNull();
-    expect(recentMap?.mapKey).toBe("world");
+    expect(recentMap?.mapKey).toBe(GameMapType.World);
   });
 });

@@ -282,6 +282,7 @@ describe("Keybinds tab on touch devices", () => {
     expect(tabKeys(el)).toEqual([
       "gameplay",
       "graphics",
+      "theme",
       "audio",
       "crowd_control",
     ]);
@@ -296,6 +297,7 @@ describe("Keybinds tab on touch devices", () => {
     expect(tabKeys(el)).toEqual([
       "gameplay",
       "graphics",
+      "theme",
       "display",
       "audio",
       "crowd_control",

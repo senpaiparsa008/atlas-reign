@@ -865,8 +865,10 @@ desktop-nav-bar .nav-menu-item.active {
   .atlas-brief__coordinates { display: none; }
   .atlas-brief__title { max-width: 95%; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .atlas-brief, .atlas-brief * { animation: none !important; transition: none !important; }
+:where(:root.reduce-motion) .atlas-brief,
+:where(:root.reduce-motion) .atlas-brief * {
+  animation: none !important;
+  transition: none !important;
 }
 
 
@@ -943,10 +945,8 @@ body.in-game .unit-display-root {
   border-color: color-mix(in srgb, var(--color-malibu-blue) 24%, transparent);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  body.in-game #game-bottom-hud .hud-panel,
-  body.in-game #game-right-hud .hud-panel,
-  body.in-game player-info-overlay .hud-panel {
-    transition: none !important;
-  }
+:where(:root.reduce-motion) body.in-game #game-bottom-hud .hud-panel,
+:where(:root.reduce-motion) body.in-game #game-right-hud .hud-panel,
+:where(:root.reduce-motion) body.in-game player-info-overlay .hud-panel {
+  transition: none !important;
 }

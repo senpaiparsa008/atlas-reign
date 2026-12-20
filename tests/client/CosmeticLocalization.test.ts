@@ -64,10 +64,10 @@ describe("cosmetic presentation localization", () => {
         async () =>
           new Response(
             JSON.stringify({
-              common: { none: "Aucun" },
-              cosmetics: { rare: "Rare FR" },
-              inventory: { equipped: "Équipé" },
-              territory_patterns: { pattern: { default: "Par défaut" } },
+              common: { none: "هیچ" },
+              cosmetics: { rare: "کمیاب" },
+              inventory: { equipped: "مجهز شده" },
+              territory_patterns: { pattern: { default: "پیش فرض" } },
             }),
             { status: 200, headers: { "Content-Type": "application/json" } },
           ),
@@ -102,18 +102,18 @@ describe("cosmetic presentation localization", () => {
     expect(cosmeticRarityLabel(rarePattern)).toContain("Rare");
 
     window.dispatchEvent(
-      new CustomEvent("language-selected", { detail: { lang: "fr" } }),
+      new CustomEvent("language-selected", { detail: { lang: "fa" } }),
     );
 
-    await vi.waitFor(() => expect(selector!.currentLang).toBe("fr"));
+    await vi.waitFor(() => expect(selector!.currentLang).toBe("fa"));
     await vi.waitFor(() =>
       expect(
         card!.querySelector("[data-cosmetic-equipped]")?.textContent,
-      ).toContain("Équipé"),
+      ).toContain("مجهز شده"),
     );
-    expect(cosmeticRarityLabel(rarePattern)).toContain("Rare FR");
-    expect(cosmeticDisplayName(noCrown)).toBe("Aucun");
+    expect(cosmeticRarityLabel(rarePattern)).toContain("کمیاب");
+    expect(cosmeticDisplayName(noCrown)).toBe("هیچ");
     expect(cosmeticDisplayName(noFlag)).toBe("Aucun");
-    expect(cosmeticDisplayName(defaultEffect)).toBe("Par défaut");
+    expect(cosmeticDisplayName(defaultEffect)).toBe("پیش فرض");
   });
 });

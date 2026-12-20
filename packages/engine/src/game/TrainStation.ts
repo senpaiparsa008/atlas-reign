@@ -15,7 +15,7 @@ import type {
 } from "../snapshot/SnapshotContext";
 import { Game, Player, Unit } from "./Game";
 import { Railroad } from "./Railroad";
-import { applyRailMarketModifier } from "./RailMarket";
+import { applyRailMarketModifier } from "@openfront/engine-api/game/RailMarket";
 
 /**
  * Handle train stops at various station types

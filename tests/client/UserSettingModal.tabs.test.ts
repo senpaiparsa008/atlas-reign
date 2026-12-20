@@ -61,11 +61,12 @@ describe("user-setting tabs", () => {
     vi.unstubAllGlobals();
   });
 
-  it("groups the settings as Gameplay, Graphics, Audio, Keybinds and Crowd Control, in that order", async () => {
+  it("groups the settings as Gameplay, Graphics, Theme, Audio, Keybinds and Crowd Control, in that order", async () => {
     const el = await mount(false);
     expect(el.modalConfig().tabs?.map((t) => t.key)).toEqual([
       "gameplay",
       "graphics",
+      "theme",
       "audio",
       "keybinds",
       "crowd_control",

@@ -10,7 +10,7 @@ import {
 } from "@openfront/engine-api/game/GameTypes";
 import { Emoji, flattenedEmojiTable } from "@openfront/engine-api/Schemas";
 import { renderNumber, renderTroops } from "@openfront/engine-lib/Format";
-import { calculateRailMarketCapacity } from "@openfront/engine/game/RailMarket";
+import { calculateRailMarketCapacity } from "@openfront/engine-api/game/RailMarket";
 import type { UserMeResponse } from "@openfront/shared/ApiSchemas";
 import { assetUrl } from "@openfront/shared/AssetUrls";
 import type { Cosmetics } from "@openfront/shared/CosmeticSchemas";

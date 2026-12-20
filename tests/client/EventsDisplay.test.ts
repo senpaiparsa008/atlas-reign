@@ -12,7 +12,7 @@ import {
 } from "@openfront/engine-api/game/GameUpdates";
 import { EventBus } from "@openfront/shared/EventBus";
 import en from "../../resources/lang/en.json";
-import fr from "../../resources/lang/fr.json";
+import fa from "../../resources/lang/fa.json";
 import { OF_ICONS } from "../../src/client/components/OfIcon";
 // Side-effect import: the @customElement decorator registers <events-display>.
 import "../../src/client/hud/layers/EventsDisplay";
@@ -1690,15 +1690,15 @@ describe("events-display", () => {
     });
 
     it("leaves out the warning emoji a language still has from the old sentence", async () => {
-      // fr, fa, pt-BR, ro, uk and vi translated the old key with six ⚠️;
+      // Persian still has the old key with six ⚠️;
       // until they translate the new one, the row falls back to English.
       const { translations: english } = langSelector as HTMLElement & {
         translations: Record<string, string>;
       };
       Object.assign(langSelector, {
-        currentLang: "fr",
+        currentLang: "fa",
         translations: Object.fromEntries(
-          Object.entries(fr.events_display).map(([key, text]) => [
+          Object.entries(fa.events_display).map(([key, text]) => [
             `events_display.${key}`,
             text,
           ]),

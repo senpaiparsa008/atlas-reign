@@ -25,7 +25,7 @@ describe("LangSelector applyTranslation", () => {
       <span data-i18n="test.bogus">untouched</span>
     `;
     const selector = makeSelector({
-      "main.title": "OpenFront",
+      "main.title": "Atlas Reign",
       "test.hello": "Hello",
       // Malformed map value: translateText hands it back as null, which the
       // loop must skip with a warning instead of blanking the node.
@@ -41,7 +41,7 @@ describe("LangSelector applyTranslation", () => {
       document.querySelector('[data-i18n="test.bogus"]')!.textContent,
     ).toBe("untouched");
     expect(warn).toHaveBeenCalledWith("Translation key not found: test.bogus");
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Atlas Reign");
   });
 
   it("re-renders the homepage booster cards", () => {
@@ -50,7 +50,7 @@ describe("LangSelector applyTranslation", () => {
     const requestUpdate = vi.fn();
     Object.assign(card, { requestUpdate });
     document.body.appendChild(card);
-    const selector = makeSelector({ "main.title": "OpenFront" });
+    const selector = makeSelector({ "main.title": "Atlas Reign" });
 
     (selector as unknown as { applyTranslation(): void }).applyTranslation();
 
@@ -86,7 +86,7 @@ describe("LangSelector language loading", () => {
       vi.fn(async () => ({
         ok: true,
         json: async () => ({
-          main: { title: "Titre" },
+          main: { title: "عنوان" },
           bogus: [1, 2],
         }),
       })),

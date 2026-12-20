@@ -196,6 +196,14 @@
   "account_settings_modal": {
     "title": "Account Settings"
   },
+  "atlas_command": {
+    "signal_one": "EXPAND",
+    "signal_three": "DOMINATE",
+    "signal_two": "DEVELOP",
+    "status": "GLOBAL STRATEGY NETWORK",
+    "subtitle": "Build your nation. Forge alliances. Rewrite the map.",
+    "title": "THE WORLD IS YOURS TO SHAPE"
+  },
   "ban_notice": {
     "appeal_prompt": "Think this is a mistake or want to appeal?",
     "category": {
@@ -1653,6 +1661,8 @@
     "ocean_color_label": "Ocean color",
     "plains_color_desc": "Base color for lowland terrain.",
     "plains_color_label": "Plains color",
+    "preset_atlas_classic": "Atlas Classic",
+    "preset_atlas_classic_desc": "The familiar OpenFront map, with clearer territory colors and subtler grid lines.",
     "preset_colorblind": "Colorblind",
     "preset_colorblind_desc": "Colorblind-friendly territory and border colors",
     "preset_custom": "Custom",
@@ -1687,9 +1697,7 @@
     "territory_alpha_desc": "How opaque the territory fill is (lower lets terrain show through)",
     "territory_alpha_label": "Territory opacity",
     "territory_sat_desc": "How vivid the territory fill colors are (lower mutes them)",
-    "territory_sat_label": "Territory saturation",
-    "preset_atlas_classic": "Atlas Classic",
-    "preset_atlas_classic_desc": "The familiar OpenFront map, with clearer territory colors and subtler grid lines."
+    "territory_sat_label": "Territory saturation"
   },
   "heads_up_message": {
     "choose_spawn": "Choose a starting location",
@@ -1804,6 +1812,8 @@
   "host_modal": {
     "anonymous_players": "Anonymous players",
     "assigned_teams": "Assigned Teams",
+    "atlas_summary_description": "Review the key settings before starting.",
+    "atlas_summary_title": "Match Overview",
     "auto_start_timer": "Time until the game starts automatically",
     "crowd_control": "Crowd Control",
     "crowded": "Crowded modifier",
@@ -1859,9 +1869,7 @@
     "view_subscriptions": "View Subscriptions",
     "visibility_private": "Private",
     "visibility_public": "Public",
-    "waiting": "Waiting for players...",
-    "atlas_summary_title": "Match Overview",
-    "atlas_summary_description": "Review the key settings before starting."
+    "waiting": "Waiting for players..."
   },
   "inventory": {
     "browse_store": "Browse the Store",
@@ -2422,8 +2430,7 @@
     "yangtzeriver": "Yangtze River",
     "yellowsea": "Yellow Sea",
     "yenisei": "Yenisei",
-    "zealandia": "Zealandia",
-    "recent": "Recent"
+    "zealandia": "Zealandia"
   },
   "map_categories": {
     "africa": "Africa",
@@ -2440,11 +2447,11 @@
     "new": "New",
     "north_america": "North America",
     "oceania": "Oceania",
+    "recent": "Recently selected",
     "south_america": "South America",
     "special": "Special",
     "tournament": "Tournament",
-    "world": "World",
-    "recent": "Recently selected"
+    "world": "World"
   },
   "map_component": {
     "atlas_continental": "Continental",
@@ -2456,6 +2463,7 @@
     "favorites_empty": "Click the star on any map to favourite it",
     "info": "Map info",
     "no_results": "No maps found",
+    "recent_empty": "Maps you select will appear here.",
     "search_maps": "Search maps...",
     "search_results": "Search Results",
     "stat_land": "{percent}% land",
@@ -2463,8 +2471,7 @@
     "stat_players": "~{count} players",
     "unfavorite": "Remove from favourites",
     "zoom_in": "Zoom in",
-    "zoom_out": "Zoom out",
-    "recent_empty": "Maps you select will appear here."
+    "zoom_out": "Zoom out"
   },
   "map_description": {
     "aegean": "The sea between Greece and Anatolia with a large number of islands in between, the origin of the term archipelago. Return back in time to Ancient Greece, fight against Trojans and Spartans, and most importantly, beware the island players!",
@@ -2790,6 +2797,10 @@
     "look_saved": "Saved",
     "look_saved_hint": "{name}'s look is saved for after the game. Click to remove it",
     "moderation": "Moderation",
+    "rail_demand": "City and port demand",
+    "rail_economy": "Rail economy",
+    "rail_economy_hint": "Totals for this player's rail-connected buildings. Each connected rail market is priced separately.",
+    "rail_supply": "Factory supply",
     "report": "Report",
     "report_reason_botting": "Botting",
     "report_reason_griefing": "Griefing",
@@ -2810,11 +2821,7 @@
     "target": "Target",
     "trading": "Trading",
     "traitor": "Traitor",
-    "troops": "Troops",
-    "rail_economy": "Rail economy",
-    "rail_supply": "Factory supply",
-    "rail_demand": "City and port demand",
-    "rail_economy_hint": "Totals for this player's rail-connected buildings. Each connected rail market is priced separately."
+    "troops": "Troops"
   },
   "player_profile": {
     "current_run": "Current run",
@@ -4306,8 +4313,32 @@
     "tab_gameplay": "Gameplay",
     "tab_graphics": "Graphics",
     "tab_keybinds": "Keybinds",
+    "tab_theme": "Theme Studio",
     "target_player": "Target Player",
     "target_player_desc": "Mark the player whose tile is under your cursor as a target for you and your allies.",
+    "theme_abyss": "Abyss",
+    "theme_abyss_desc": "Deep navy with a bright sea-glass signal.",
+    "theme_accent_desc": "Used for highlights, active controls and key interface accents.",
+    "theme_accent_label": "Accent color",
+    "theme_custom": "Custom palette",
+    "theme_preview_button": "COMMAND READY",
+    "theme_preview_desc": "A live sample of your selected palette.",
+    "theme_preview_progress": "Territory influence",
+    "theme_preview_section": "GLOBAL STATUS",
+    "theme_preview_title": "Command center preview",
+    "theme_reset": "Reset to preset",
+    "theme_selected": "SELECTED",
+    "theme_solaris": "Solaris",
+    "theme_solaris_desc": "Warm amber accents over a midnight surface.",
+    "theme_studio_desc": "Shape the look of your command center. Your choice is saved automatically.",
+    "theme_studio_presets": "Curated themes",
+    "theme_studio_title": "Atlas Theme Studio",
+    "theme_surface_desc": "Changes the deep background tone used by Atlas Reign surfaces.",
+    "theme_surface_label": "Surface color",
+    "theme_tidal": "Tidal",
+    "theme_tidal_desc": "Ocean blue with a crisp coastal glow.",
+    "theme_verdant": "Verdant",
+    "theme_verdant_desc": "A calm green command palette.",
     "title": "Settings",
     "toggle_terrain": "Toggle Terrain",
     "toggle_view": "Toggle View",
@@ -4319,31 +4350,7 @@
     "zoom_in": "Zoom In",
     "zoom_in_desc": "Zoom in the map.",
     "zoom_out": "Zoom Out",
-    "zoom_out_desc": "Zoom out the map.",
-    "tab_theme": "Theme Studio",
-    "theme_studio_title": "Atlas Theme Studio",
-    "theme_studio_desc": "Shape the look of your command center. Your choice is saved automatically.",
-    "theme_studio_presets": "Curated themes",
-    "theme_abyss": "Abyss",
-    "theme_abyss_desc": "Deep navy with a bright sea-glass signal.",
-    "theme_tidal": "Tidal",
-    "theme_tidal_desc": "Ocean blue with a crisp coastal glow.",
-    "theme_solaris": "Solaris",
-    "theme_solaris_desc": "Warm amber accents over a midnight surface.",
-    "theme_verdant": "Verdant",
-    "theme_verdant_desc": "A calm green command palette.",
-    "theme_custom": "Custom palette",
-    "theme_selected": "SELECTED",
-    "theme_accent_label": "Accent color",
-    "theme_accent_desc": "Used for highlights, active controls and key interface accents.",
-    "theme_surface_label": "Surface color",
-    "theme_surface_desc": "Changes the deep background tone used by Atlas Reign surfaces.",
-    "theme_preview_title": "Command center preview",
-    "theme_preview_desc": "A live sample of your selected palette.",
-    "theme_preview_section": "GLOBAL STATUS",
-    "theme_preview_progress": "Territory influence",
-    "theme_preview_button": "COMMAND READY",
-    "theme_reset": "Reset to preset"
+    "zoom_out_desc": "Zoom out the map."
   },
   "username": {
     "account_invalid_chars": "Username can only contain letters, numbers, underscores, hyphens, and single spaces between words.",
@@ -4482,13 +4489,5 @@
     "refresh_failed": "Couldn't load your boosters. They may already be active.",
     "retry": "Retry",
     "size": "{matches, plural, one {# match} other {# matches}}"
-  },
-  "atlas_command": {
-    "status": "GLOBAL STRATEGY NETWORK",
-    "title": "THE WORLD IS YOURS TO SHAPE",
-    "subtitle": "Build your nation. Forge alliances. Rewrite the map.",
-    "signal_one": "EXPAND",
-    "signal_two": "DEVELOP",
-    "signal_three": "DOMINATE"
   }
 }

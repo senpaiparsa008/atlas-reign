@@ -597,6 +597,24 @@ describe("HostLobbyModal nation counts", () => {
 
 describe("HostLobbyModal Atlas setup summary", () => {
   it("reflects the selected map, mode, difficulty, player limit, and privacy", () => {
+    const selector = document.createElement("lang-selector") as HTMLElement & {
+      currentLang: string;
+      translations: Record<string, string>;
+      defaultTranslations: Record<string, string>;
+    };
+    selector.currentLang = "en";
+    selector.translations = {
+      "map.map": "Map",
+      "map.world": "World",
+      "game_mode.ffa": "Free for All",
+      "difficulty.difficulty": "Nation difficulty",
+      "difficulty.hard": "Hard",
+      "host_modal.mode": "Mode",
+      "host_modal.players": "Players",
+      "host_modal.visibility_private": "Private",
+    };
+    selector.defaultTranslations = selector.translations;
+    document.body.appendChild(selector);
     const modal = new HostLobbyModal() as any;
     modal.selectedMap = GameMapType.World;
     modal.gameMode = GameMode.FFA;
