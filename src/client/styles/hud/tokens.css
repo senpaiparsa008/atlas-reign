@@ -13,7 +13,7 @@
      and the HUD under them must not show through. */
   --color-hud-modal: var(--color-surface);
   /* The 1px edge of a surface; fades with it. */
-  --color-hud-line: rgb(255 255 255 / calc(0.1 * var(--hud-opacity, 1)));
+  --color-hud-line: rgb(255 255 255 / calc(var(--hud-panel-line-opacity, 0.1) * var(--hud-opacity, 1)));
 
   --shadow-hud-panel:
     0 4px 16px rgb(0 0 0 / calc(0.4 * var(--hud-opacity, 1))),
