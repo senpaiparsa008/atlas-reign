@@ -235,7 +235,8 @@ describe("TradeShipExecution", () => {
 
     tradeShipExecution.tick(1);
 
-    // Combined supply = 2 and demand = 4, so the 5% scarcity bonus pays\n    // 1,025 gold.
+    // Combined supply = 2 and demand = 4, so the 5% scarcity bonus pays
+    // 1,025 gold.
     expect(origOwner.addGold).toHaveBeenCalledWith(1_025n, srcPort.tile());
     expect(dstOwner.addGold).toHaveBeenCalledWith(1_025n, dstPort.tile());
   });
