@@ -4357,7 +4357,16 @@
     "zoom_in": "Zoom In",
     "zoom_in_desc": "Zoom in the map.",
     "zoom_out": "Zoom Out",
-    "zoom_out_desc": "Zoom out the map."
+    "zoom_out_desc": "Zoom out the map.",
+    "panel_studio_title": "Panel Studio",
+    "panel_studio_desc": "Shape the look of floating game panels. Changes are saved on this device.",
+    "panel_preset_balanced": "Balanced",
+    "panel_preset_glass": "Glass",
+    "panel_preset_compact": "Compact",
+    "panel_fill": "Panel opacity",
+    "panel_blur": "Background blur",
+    "panel_radius": "Corner roundness",
+    "panel_tint": "Accent tint"
   },
   "username": {
     "account_invalid_chars": "Username can only contain letters, numbers, underscores, hyphens, and single spaces between words.",
