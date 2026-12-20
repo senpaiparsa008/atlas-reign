@@ -4446,5 +4446,13 @@
     "refresh_failed": "Couldn't load your boosters. They may already be active.",
     "retry": "Retry",
     "size": "{matches, plural, one {# match} other {# matches}}"
+  },
+  "atlas_command": {
+    "status": "GLOBAL STRATEGY NETWORK",
+    "title": "THE WORLD IS YOURS TO SHAPE",
+    "subtitle": "Build your nation. Forge alliances. Rewrite the map.",
+    "signal_one": "EXPAND",
+    "signal_two": "DEVELOP",
+    "signal_three": "DOMINATE"
   }
 }
