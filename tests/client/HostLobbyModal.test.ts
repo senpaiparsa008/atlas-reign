@@ -608,11 +608,23 @@ describe("HostLobbyModal Atlas setup summary", () => {
     const container = document.createElement("div");
     render(modal.renderAtlasLobbySummary(), container);
 
-    expect(container.querySelector("[data-atlas-lobby-summary]")).not.toBeNull();
-    expect(container.querySelector('[data-atlas-summary="map"]')?.textContent).toContain("World");
-    expect(container.querySelector('[data-atlas-summary="mode"]')?.textContent).toContain("Free for All");
-    expect(container.querySelector('[data-atlas-summary="difficulty"]')?.textContent).toContain("Hard");
-    expect(container.querySelector('[data-atlas-summary="players"]')?.textContent).toContain("1 / 80");
-    expect(container.querySelector("[data-atlas-summary-visibility]")?.textContent).toContain("Private");
+    expect(
+      container.querySelector("[data-atlas-lobby-summary]"),
+    ).not.toBeNull();
+    expect(
+      container.querySelector('[data-atlas-summary="map"]')?.textContent,
+    ).toContain("World");
+    expect(
+      container.querySelector('[data-atlas-summary="mode"]')?.textContent,
+    ).toContain("Free for All");
+    expect(
+      container.querySelector('[data-atlas-summary="difficulty"]')?.textContent,
+    ).toContain("Hard");
+    expect(
+      container.querySelector('[data-atlas-summary="players"]')?.textContent,
+    ).toContain("1 / 80");
+    expect(
+      container.querySelector("[data-atlas-summary-visibility]")?.textContent,
+    ).toContain("Private");
   });
 });
