@@ -112,7 +112,15 @@ const ATLAS_THEME_KEY = "settings.atlasTheme";
 const ATLAS_THEME_ACCENT_KEY = "settings.atlasThemeAccent";
 const ATLAS_THEME_SURFACE_KEY = "settings.atlasThemeSurface";
 
-export type AtlasThemeId = "abyss" | "tidal" | "solaris" | "verdant" | "custom";
+export type AtlasThemeId =
+  | "abyss"
+  | "tidal"
+  | "solaris"
+  | "verdant"
+  | "emerald"
+  | "crimson"
+  | "amethyst"
+  | "custom";
 
 const ATLAS_THEME_DEFAULT_ACCENT = "#37D9D0";
 const ATLAS_THEME_DEFAULT_SURFACE = "#071522";
@@ -839,13 +847,33 @@ export class UserSettings {
 
   atlasTheme(): AtlasThemeId {
     const value = this.getString(ATLAS_THEME_KEY, "abyss");
-    return ["abyss", "tidal", "solaris", "verdant", "custom"].includes(value)
+    return [
+      "abyss",
+      "tidal",
+      "solaris",
+      "verdant",
+      "emerald",
+      "crimson",
+      "amethyst",
+      "custom",
+    ].includes(value)
       ? (value as AtlasThemeId)
       : "abyss";
   }
 
-  setAtlasTheme(theme: AtlasThemeId) {
-    if (["abyss", "tidal", "solaris", "verdant", "custom"].includes(theme)) {
+  setAtlasTheme(theme: AtlasThemeId): void {
+    if (
+      [
+        "abyss",
+        "tidal",
+        "solaris",
+        "verdant",
+        "emerald",
+        "crimson",
+        "amethyst",
+        "custom",
+      ].includes(theme)
+    ) {
       this.setString(ATLAS_THEME_KEY, theme);
     }
   }
