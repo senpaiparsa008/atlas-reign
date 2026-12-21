@@ -1,6 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import "../../src/client/Store";
+import { fetchCosmetics } from "../../src/client/Cosmetics";
 import type { StoreModal } from "../../src/client/Store";
+
+vi.mock("../../src/client/Cosmetics", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../src/client/Cosmetics")>()),
+  fetchCosmetics: vi.fn(async () => null),
+}));
 
 vi.mock("../../src/client/Utils", async (importOriginal) => {
   const actual =
@@ -56,5 +62,6 @@ describe("StoreModal coming soon surface", () => {
     expect(config.tabs ?? []).toEqual([]);
     expect(shell?.tabs).toEqual([]);
     expect(store.querySelector("cosmetic-card")).toBeNull();
+    expect(fetchCosmetics).not.toHaveBeenCalled();
   });
 });
