@@ -1221,9 +1221,3 @@ o-modal :is(button, [role="button"], a):not(:disabled):focus-visible {
   box-shadow: 0 0 0 5px var(--atlas-hover-glow);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #page-play :is(button, [role="button"], a),
-  o-modal :is(button, [role="button"], a) {
-    transition: none;
-  }
-}
