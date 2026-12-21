@@ -507,6 +507,10 @@ export class StoreModal extends BaseModal {
    * whether Featured shows, before BaseModal reads the tabs.
    */
   public open(args?: Record<string, unknown>): void {
+    if (this.comingSoonSurface) {
+      super.open(args);
+      return;
+    }
     if (!this.isModalOpen) {
       // The shared cache is at least as new as the store's own copy, which
       // nothing updates while the store is closed.
@@ -582,6 +586,7 @@ export class StoreModal extends BaseModal {
 
   connectedCallback() {
     super.connectedCallback();
+    if (this.comingSoonSurface) return;
     // The store loads on demand, usually after Main's broadcast went out.
     const last = lastUserMeResponse();
     if (last !== null) void this.onUserMe(last.response);
@@ -633,6 +638,7 @@ export class StoreModal extends BaseModal {
 
   protected updated(changed: PropertyValues) {
     super.updated(changed);
+    if (this.comingSoonSurface) return;
     this.observeProducts();
     this.observeFlashExposure();
     this.recordFeaturedLayoutExposure();
@@ -789,6 +795,7 @@ export class StoreModal extends BaseModal {
   private alignFrame: number | null = null;
 
   async onUserMe(userMeResponse: UserMeResponse | false) {
+    if (this.comingSoonSurface) return;
     this.userMeResponse = userMeResponse;
     this.authSettled = true;
     // Show the new account (the balance in the header) now, not after the
@@ -3634,6 +3641,7 @@ export class StoreModal extends BaseModal {
   }
 
   protected async onOpen(args?: Record<string, unknown>) {
+    if (this.comingSoonSurface) return;
     this.tracker ??= new StoreTracker();
     this.tracker.beginPageView();
     this.noteOpenSource(args);
