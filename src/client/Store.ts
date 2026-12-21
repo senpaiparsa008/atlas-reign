@@ -3325,26 +3325,26 @@ export class StoreModal extends BaseModal {
   protected renderHeaderSlot() {
     if (this.comingSoonSurface) return null;
     return html`${this.renderHeader()} ${this.renderSaleBanner()}
-      ${
-        this.previewingCosmetic
-          ? html`<cosmetic-preview-modal
-              .resolved=${this.previewingCosmetic}
-              .action=${
-                this.previewFromStarterPack
-                  ? undefined
-                  : this.renderPreviewAction(this.previewingCosmetic.key)
-              }
-              @close-preview=${() => {
-                this.previewingCosmetic = null;
-                this.requestUpdate();
-              }}
-              @top-up=${() => {
-                this.previewingCosmetic = null;
-                this.requestUpdate();
-              }}
-            ></cosmetic-preview-modal>`
-          : ""
-      }`;
+    ${
+      this.previewingCosmetic
+        ? html`<cosmetic-preview-modal
+            .resolved=${this.previewingCosmetic}
+            .action=${
+              this.previewFromStarterPack
+                ? undefined
+                : this.renderPreviewAction(this.previewingCosmetic.key)
+            }
+            @close-preview=${() => {
+              this.previewingCosmetic = null;
+              this.requestUpdate();
+            }}
+            @top-up=${() => {
+              this.previewingCosmetic = null;
+              this.requestUpdate();
+            }}
+          ></cosmetic-preview-modal>`
+        : ""
+    }`;
   }
 
   protected renderBody(key: string): TemplateResult {

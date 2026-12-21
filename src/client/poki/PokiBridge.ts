@@ -79,10 +79,7 @@ function listen(): void {
 
 // Requests carry nothing secret, and the wrapper's origin (a Poki CDN host)
 // isn't known up front, hence "*". Replies are only taken from our parent.
-function call<T>(
-  method: string,
-  args: unknown[] = [],
-): Promise<T> {
+function call<T>(method: string, args: unknown[] = []): Promise<T> {
   listen();
   const id = `${pageId}:${++nextId}`;
   return new Promise<T>((resolve, reject) => {
