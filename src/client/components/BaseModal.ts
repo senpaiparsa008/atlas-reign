@@ -159,7 +159,7 @@ export abstract class BaseModal extends LitElement {
         ?sidePanel=${cfg.sidePanel ?? false}
         ?showScrollToTop=${cfg.showScrollToTop ?? false}
         ?stableScrollbar=${cfg.stableScrollbar ?? false}
-        ?glass=${cfg.glass ?? false}
+        ?glass=${cfg.glass ?? true}
         .tabs=${cfg.hideTabs ? [] : tabs}
         .activeTab=${this.activeTab}
         .onTabChange=${(key: string) => this.setActiveTab(key)}

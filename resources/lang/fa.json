@@ -3374,6 +3374,7 @@
     "buy_on_steam": "خرید OpenFront در استیم"
   },
   "store": {
+    "coming_soon": "به‌زودی",
     "already_owned": "شما از قبل مالک این آیتم هستید. هیچ هزینه‌ای از شما کسر نشد.",
     "already_subscribed": "از قبل مشترک هستید.",
     "bundles": "بسته‌ها",

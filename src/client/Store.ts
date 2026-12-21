@@ -23,7 +23,7 @@ import { html, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { keyed } from "lit/directives/keyed.js";
 import { CATALOG_END_JITTER_MS, CatalogEndRefetch } from "./CatalogEndRefetch";
-import { BaseModal } from "./components/BaseModal";
+import { BaseModal, type ModalConfig } from "./components/BaseModal";
 import { isCardItemType } from "./components/card/CardItems";
 import {
   type CardStoreGrid,
@@ -461,45 +461,12 @@ export class StoreModal extends BaseModal {
     signature: () => swapSignature(this.cosmetics),
   });
 
-  protected modalConfig() {
-    if (this.affiliateCode) {
-      // Affiliate mode: hide tabs, show only items associated with the code.
-      return { showScrollToTop: true };
-    }
+  protected modalConfig(): ModalConfig {
     return {
-      showScrollToTop: true,
-      tabs: [
-        ...(this.featuredVisible
-          ? [
-              {
-                key: "featured" as const,
-                label: translateText("store.featured"),
-              },
-            ]
-          : []),
-        ...(this.seasonVisible
-          ? [
-              {
-                key: "season" as const,
-                label: translateText("store.season_tab"),
-              },
-            ]
-          : []),
-        ...(this.lastChanceVisible
-          ? [
-              {
-                key: "last_chance" as const,
-                label: translateText("store.last_chance"),
-              },
-            ]
-          : []),
-        { key: "packs", label: translateText("store.packs") },
-        { key: "subscriptions", label: translateText("store.subscriptions") },
-        { key: "bundles", label: translateText("store.bundles") },
-        { key: "cosmetics", label: translateText("store.cosmetics") },
-        { key: "effects", label: translateText("store.effects") },
-        { key: "tribes", label: translateText("store.tribes") },
-      ] satisfies { key: StoreTab; label: string }[],
+      hideHeader: true,
+      hideTabs: true,
+      hideCloseButton: true,
+      showScrollToTop: false,
     };
   }
 
@@ -3317,58 +3284,17 @@ export class StoreModal extends BaseModal {
   }
 
   protected renderHeaderSlot() {
-    return html`${this.renderHeader()} ${this.renderSaleBanner()}
-    ${
-      this.previewingCosmetic
-        ? html`<cosmetic-preview-modal
-            .resolved=${this.previewingCosmetic}
-            .action=${
-              this.previewFromStarterPack
-                ? undefined
-                : this.renderPreviewAction(this.previewingCosmetic.key)
-            }
-            @close-preview=${() => {
-              this.previewingCosmetic = null;
-              this.requestUpdate();
-            }}
-            @top-up=${() => {
-              // "Get Plutonium" goes to Packs, which the preview would cover.
-              this.previewingCosmetic = null;
-              this.requestUpdate();
-            }}
-          ></cosmetic-preview-modal>`
-        : ""
-    }`;
+    return null;
   }
 
-  protected renderBody(key: string): TemplateResult {
-    this.scheduleCatalogEnd();
-    if (this.affiliateCode) {
-      return this.renderAffiliateGrid();
-    }
-    switch (key as StoreTab) {
-      case "season":
-      case "last_chance":
-        return this.renderSeasonSurface(key as "season" | "last_chance");
-      case "featured":
-        // Never sat on while hidden (onOpen moves it to Packs); a fallback.
-        return this.featuredVisible
-          ? this.renderFeatured()
-          : this.renderPackGrid();
-      case "cosmetics":
-        return this.renderCosmeticsPanel();
-      case "bundles":
-        return this.renderBundleGrid();
-      case "effects":
-        return this.renderEffectGrid();
-      case "subscriptions":
-        return this.renderSubscriptionGrid();
-      case "tribes":
-        return this.renderTribeGrid();
-      case "packs":
-      default:
-        return this.renderPackGrid();
-    }
+  protected renderBody(_key: string): TemplateResult {
+    return html`
+      <div class="flex min-h-[55vh] w-full items-center justify-center px-6 py-10 text-center">
+        <h1 class="text-2xl font-black tracking-widest text-white">
+          ${translateText("store.coming_soon")}
+        </h1>
+      </div>
+    `;
   }
 
   /**
