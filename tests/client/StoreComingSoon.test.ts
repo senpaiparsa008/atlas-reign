@@ -27,9 +27,11 @@ describe("StoreModal coming soon surface", () => {
   afterEach(() => {
     store?.remove();
     store = undefined;
+    vi.unstubAllEnvs();
   });
 
   it("shows only the Coming Soon message without the legacy store chrome", async () => {
+    vi.stubEnv("MODE", "production");
     store = document.createElement("store-modal") as StoreModal;
     store.inline = true;
     document.body.appendChild(store);
