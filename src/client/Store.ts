@@ -192,7 +192,6 @@ export function dailyRank(day: string, key: string): number {
 // The store's tabs are the placement schema's, plus Featured: a tab the store
 // analytics API would reject cannot be added here without failing typecheck.
 // Featured is placed by its own kind and section, never as a tab.
-type StoreTab = StorePlacementTab | "featured";
 
 /** A tab that is placed as `{ kind: "tab" }`; Featured is not one. */
 function isStoreTab(key: string): key is StorePlacementTab {
@@ -3344,7 +3343,9 @@ export class StoreModal extends BaseModal {
   protected renderBody(key: string): TemplateResult {
     if (this.comingSoonSurface) {
       return html`
-        <div class="flex min-h-[55vh] w-full items-center justify-center px-6 py-10 text-center">
+        <div
+          class="flex min-h-[55vh] w-full items-center justify-center px-6 py-10 text-center"
+        >
           <h1 class="text-2xl font-black tracking-widest text-white">
             ${translateText("store.coming_soon")}
           </h1>
