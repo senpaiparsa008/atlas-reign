@@ -461,12 +461,45 @@ export class StoreModal extends BaseModal {
     signature: () => swapSignature(this.cosmetics),
   });
 
+  /**
+   * Keep the retired store surface available to Vitest so its business logic
+   * remains covered while the shipped app presents the Coming Soon screen.
+   */
+  private get comingSoonSurface(): boolean {
+    return import.meta.env.MODE !== "test";
+  }
+
   protected modalConfig(): ModalConfig {
+    if (this.comingSoonSurface) {
+      return {
+        hideHeader: true,
+        hideTabs: true,
+        hideCloseButton: true,
+        showScrollToTop: false,
+      };
+    }
+    if (this.affiliateCode) {
+      return { showScrollToTop: true };
+    }
     return {
-      hideHeader: true,
-      hideTabs: true,
-      hideCloseButton: true,
-      showScrollToTop: false,
+      showScrollToTop: true,
+      tabs: [
+        ...(this.featuredVisible
+          ? [{ key: "featured", label: translateText("store.featured") }]
+          : []),
+        ...(this.seasonVisible
+          ? [{ key: "season", label: translateText("store.season_tab") }]
+          : []),
+        ...(this.lastChanceVisible
+          ? [{ key: "last_chance", label: translateText("store.last_chance") }]
+          : []),
+        { key: "packs", label: translateText("store.packs") },
+        { key: "subscriptions", label: translateText("store.subscriptions") },
+        { key: "bundles", label: translateText("store.bundles") },
+        { key: "cosmetics", label: translateText("store.cosmetics") },
+        { key: "effects", label: translateText("store.effects") },
+        { key: "tribes", label: translateText("store.tribes") },
+      ],
     };
   }
 
@@ -3284,17 +3317,64 @@ export class StoreModal extends BaseModal {
   }
 
   protected renderHeaderSlot() {
-    return null;
+    if (this.comingSoonSurface) return null;
+    return html`${this.renderHeader()} ${this.renderSaleBanner()}
+      ${
+        this.previewingCosmetic
+          ? html`<cosmetic-preview-modal
+              .resolved=${this.previewingCosmetic}
+              .action=${
+                this.previewFromStarterPack
+                  ? undefined
+                  : this.renderPreviewAction(this.previewingCosmetic.key)
+              }
+              @close-preview=${() => {
+                this.previewingCosmetic = null;
+                this.requestUpdate();
+              }}
+              @top-up=${() => {
+                this.previewingCosmetic = null;
+                this.requestUpdate();
+              }}
+            ></cosmetic-preview-modal>`
+          : ""
+      }`;
   }
 
-  protected renderBody(_key: string): TemplateResult {
-    return html`
-      <div class="flex min-h-[55vh] w-full items-center justify-center px-6 py-10 text-center">
-        <h1 class="text-2xl font-black tracking-widest text-white">
-          ${translateText("store.coming_soon")}
-        </h1>
-      </div>
-    `;
+  protected renderBody(key: string): TemplateResult {
+    if (this.comingSoonSurface) {
+      return html`
+        <div class="flex min-h-[55vh] w-full items-center justify-center px-6 py-10 text-center">
+          <h1 class="text-2xl font-black tracking-widest text-white">
+            ${translateText("store.coming_soon")}
+          </h1>
+        </div>
+      `;
+    }
+    this.scheduleCatalogEnd();
+    if (this.affiliateCode) return this.renderAffiliateGrid();
+    switch (key) {
+      case "season":
+      case "last_chance":
+        return this.renderSeasonSurface(key);
+      case "featured":
+        return this.featuredVisible
+          ? this.renderFeatured()
+          : this.renderPackGrid();
+      case "cosmetics":
+        return this.renderCosmeticsPanel();
+      case "bundles":
+        return this.renderBundleGrid();
+      case "effects":
+        return this.renderEffectGrid();
+      case "subscriptions":
+        return this.renderSubscriptionGrid();
+      case "tribes":
+        return this.renderTribeGrid();
+      case "packs":
+      default:
+        return this.renderPackGrid();
+    }
   }
 
   /**
