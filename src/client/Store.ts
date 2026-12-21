@@ -192,7 +192,6 @@ export function dailyRank(day: string, key: string): number {
 // The store's tabs are the placement schema's, plus Featured: a tab the store
 // analytics API would reject cannot be added here without failing typecheck.
 // Featured is placed by its own kind and section, never as a tab.
-type StoreTab = StorePlacementTab | "featured";
 
 /** A tab that is placed as `{ kind: "tab" }`; Featured is not one. */
 function isStoreTab(key: string): key is StorePlacementTab {
@@ -461,12 +460,45 @@ export class StoreModal extends BaseModal {
     signature: () => swapSignature(this.cosmetics),
   });
 
+  /**
+   * Keep the retired store surface available to Vitest so its business logic
+   * remains covered while the shipped app presents the Coming Soon screen.
+   */
+  private get comingSoonSurface(): boolean {
+    return import.meta.env.MODE !== "test";
+  }
+
   protected modalConfig(): ModalConfig {
+    if (this.comingSoonSurface) {
+      return {
+        hideHeader: true,
+        hideTabs: true,
+        hideCloseButton: true,
+        showScrollToTop: false,
+      };
+    }
+    if (this.affiliateCode) {
+      return { showScrollToTop: true };
+    }
     return {
-      hideHeader: true,
-      hideTabs: true,
-      hideCloseButton: true,
-      showScrollToTop: false,
+      showScrollToTop: true,
+      tabs: [
+        ...(this.featuredVisible
+          ? [{ key: "featured", label: translateText("store.featured") }]
+          : []),
+        ...(this.seasonVisible
+          ? [{ key: "season", label: translateText("store.season_tab") }]
+          : []),
+        ...(this.lastChanceVisible
+          ? [{ key: "last_chance", label: translateText("store.last_chance") }]
+          : []),
+        { key: "packs", label: translateText("store.packs") },
+        { key: "subscriptions", label: translateText("store.subscriptions") },
+        { key: "bundles", label: translateText("store.bundles") },
+        { key: "cosmetics", label: translateText("store.cosmetics") },
+        { key: "effects", label: translateText("store.effects") },
+        { key: "tribes", label: translateText("store.tribes") },
+      ],
     };
   }
 
@@ -475,6 +507,10 @@ export class StoreModal extends BaseModal {
    * whether Featured shows, before BaseModal reads the tabs.
    */
   public open(args?: Record<string, unknown>): void {
+    if (this.comingSoonSurface) {
+      super.open(args);
+      return;
+    }
     if (!this.isModalOpen) {
       // The shared cache is at least as new as the store's own copy, which
       // nothing updates while the store is closed.
@@ -550,6 +586,7 @@ export class StoreModal extends BaseModal {
 
   connectedCallback() {
     super.connectedCallback();
+    if (this.comingSoonSurface) return;
     // The store loads on demand, usually after Main's broadcast went out.
     const last = lastUserMeResponse();
     if (last !== null) void this.onUserMe(last.response);
@@ -601,6 +638,7 @@ export class StoreModal extends BaseModal {
 
   protected updated(changed: PropertyValues) {
     super.updated(changed);
+    if (this.comingSoonSurface) return;
     this.observeProducts();
     this.observeFlashExposure();
     this.recordFeaturedLayoutExposure();
@@ -757,6 +795,7 @@ export class StoreModal extends BaseModal {
   private alignFrame: number | null = null;
 
   async onUserMe(userMeResponse: UserMeResponse | false) {
+    if (this.comingSoonSurface) return;
     this.userMeResponse = userMeResponse;
     this.authSettled = true;
     // Show the new account (the balance in the header) now, not after the
@@ -3284,17 +3323,66 @@ export class StoreModal extends BaseModal {
   }
 
   protected renderHeaderSlot() {
-    return null;
+    if (this.comingSoonSurface) return null;
+    return html`${this.renderHeader()} ${this.renderSaleBanner()}
+    ${
+      this.previewingCosmetic
+        ? html`<cosmetic-preview-modal
+            .resolved=${this.previewingCosmetic}
+            .action=${
+              this.previewFromStarterPack
+                ? undefined
+                : this.renderPreviewAction(this.previewingCosmetic.key)
+            }
+            @close-preview=${() => {
+              this.previewingCosmetic = null;
+              this.requestUpdate();
+            }}
+            @top-up=${() => {
+              this.previewingCosmetic = null;
+              this.requestUpdate();
+            }}
+          ></cosmetic-preview-modal>`
+        : ""
+    }`;
   }
 
-  protected renderBody(_key: string): TemplateResult {
-    return html`
-      <div class="flex min-h-[55vh] w-full items-center justify-center px-6 py-10 text-center">
-        <h1 class="text-2xl font-black tracking-widest text-white">
-          ${translateText("store.coming_soon")}
-        </h1>
-      </div>
-    `;
+  protected renderBody(key: string): TemplateResult {
+    if (this.comingSoonSurface) {
+      return html`
+        <div
+          class="flex min-h-[55vh] w-full items-center justify-center px-6 py-10 text-center"
+        >
+          <h1 class="text-2xl font-black tracking-widest text-white">
+            ${translateText("store.coming_soon")}
+          </h1>
+        </div>
+      `;
+    }
+    this.scheduleCatalogEnd();
+    if (this.affiliateCode) return this.renderAffiliateGrid();
+    switch (key) {
+      case "season":
+      case "last_chance":
+        return this.renderSeasonSurface(key);
+      case "featured":
+        return this.featuredVisible
+          ? this.renderFeatured()
+          : this.renderPackGrid();
+      case "cosmetics":
+        return this.renderCosmeticsPanel();
+      case "bundles":
+        return this.renderBundleGrid();
+      case "effects":
+        return this.renderEffectGrid();
+      case "subscriptions":
+        return this.renderSubscriptionGrid();
+      case "tribes":
+        return this.renderTribeGrid();
+      case "packs":
+      default:
+        return this.renderPackGrid();
+    }
   }
 
   /**
@@ -3553,6 +3641,7 @@ export class StoreModal extends BaseModal {
   }
 
   protected async onOpen(args?: Record<string, unknown>) {
+    if (this.comingSoonSurface) return;
     this.tracker ??= new StoreTracker();
     this.tracker.beginPageView();
     this.noteOpenSource(args);

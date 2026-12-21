@@ -1110,7 +1110,6 @@ body.in-game .unit-display-root {
   transition: none !important;
 }
 
-
 /* Atlas Reign — unified glass surfaces.
    Applied to page panels and in-game panels; controls and map artwork stay crisp. */
 :root {
@@ -1139,14 +1138,20 @@ body.in-game .graphics-panel-surface,
 body.in-game .hud-panel {
   background: var(--atlas-glass-fill);
   border: 1px solid var(--atlas-glass-border);
-  box-shadow: var(--atlas-glass-shadow), inset 0 1px var(--atlas-glass-highlight);
+  box-shadow:
+    var(--atlas-glass-shadow),
+    inset 0 1px var(--atlas-glass-highlight);
   -webkit-backdrop-filter: saturate(160%) blur(var(--atlas-glass-blur));
   backdrop-filter: saturate(160%) blur(var(--atlas-glass-blur));
 }
 
 #page-play .atlas-brief {
   background:
-    radial-gradient(ellipse at 82% 50%, rgba(53, 197, 189, 0.16), transparent 42%),
+    radial-gradient(
+      ellipse at 82% 50%,
+      rgba(53, 197, 189, 0.16),
+      transparent 42%
+    ),
     linear-gradient(120deg, rgba(42, 34, 70, 0.54), rgba(38, 48, 78, 0.38)) !important;
   border-color: rgba(255, 255, 255, 0.2);
 }
@@ -1181,11 +1186,14 @@ body.in-game .hud-panel {
   }
 }
 
-
 /* Atlas Reign — theme-aware hover feedback */
 :root {
   --atlas-hover-accent: var(--atlas-theme-accent, #35c5bd);
-  --atlas-hover-glow: color-mix(in srgb, var(--atlas-hover-accent) 32%, transparent);
+  --atlas-hover-glow: color-mix(
+    in srgb,
+    var(--atlas-hover-accent) 32%,
+    transparent
+  );
 }
 
 #page-play :is(button, [role="button"], a),
@@ -1213,9 +1221,3 @@ o-modal :is(button, [role="button"], a):not(:disabled):focus-visible {
   box-shadow: 0 0 0 5px var(--atlas-hover-glow);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #page-play :is(button, [role="button"], a),
-  o-modal :is(button, [role="button"], a) {
-    transition: none;
-  }
-}

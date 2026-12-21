@@ -1,8 +1,8 @@
 ﻿import { html, LitElement } from "lit";
 import { customElement, state } from "lit/decorators.js";
+import type { GraphicsOverrides } from "../render/gl/GraphicsOverrides";
 import { UserSettings } from "../UserSettings";
 import { translateText } from "../Utils";
-import type { GraphicsOverrides } from "../render/gl/GraphicsOverrides";
 
 const BACKUP_KEY = "atlas.graphics.fpsBoostBackup";
 
@@ -75,7 +75,9 @@ export class GraphicsPerformanceMode extends LitElement {
 
   render() {
     return html`
-      <section class="rounded-xl border border-cyan-300/25 bg-cyan-300/[0.06] p-4">
+      <section
+        class="rounded-xl border border-cyan-300/25 bg-cyan-300/[0.06] p-4"
+      >
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="min-w-0 flex-1">
             <div class="font-semibold text-white">
@@ -89,14 +91,18 @@ export class GraphicsPerformanceMode extends LitElement {
             type="button"
             id="atlas-fps-boost-toggle"
             aria-pressed=${this.enabled}
-            class="rounded-lg border px-4 py-2 text-sm font-semibold transition-colors ${this.enabled
-              ? "border-emerald-300/40 bg-emerald-400/15 text-emerald-200"
-              : "border-cyan-300/40 bg-cyan-300/10 text-cyan-100 hover:bg-cyan-300/20"}"
+            class="rounded-lg border px-4 py-2 text-sm font-semibold transition-colors ${
+              this.enabled
+                ? "border-emerald-300/40 bg-emerald-400/15 text-emerald-200"
+                : "border-cyan-300/40 bg-cyan-300/10 text-cyan-100 hover:bg-cyan-300/20"
+            }"
             @click=${this.toggle}
           >
-            ${this.enabled
-              ? translateText("graphics.fps_boost_enabled")
-              : translateText("graphics.fps_boost_enable")}
+            ${
+              this.enabled
+                ? translateText("graphics.fps_boost_enabled")
+                : translateText("graphics.fps_boost_enable")
+            }
           </button>
         </div>
       </section>
